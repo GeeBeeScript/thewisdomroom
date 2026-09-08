@@ -6,6 +6,7 @@ import AskAQuestionSection from "@/app/main/[components]/AskAQuestionSection";
 import MainPopularQuestions from "@/app/main/[components]/MainPopularQuestions";
 import MainTeachings from "@/app/main/[components]/MainTeachings";
 import MainTopicsSection from "@/app/main/[components]/MainTopicsSection";
+import MobileShareQuestion from "@/app/main/[components]/MobileShareQuestion";
 import { WordSection } from "@/app/main/[components]/WordSection";
 import YouTubeVideoSection from "@/app/main/[components]/YouTubeVideoSection";
 import { useRouter } from "next/navigation";
@@ -21,6 +22,7 @@ const MainPageContent = () => {
       <MainTopicsSection />
       <div className="max-w-290 mx-auto w-full">
         <MainTeachings />
+        <MobileShareQuestion />
         <YouTubeVideoSection />
         <MainPopularQuestions />
         <AboutUsSection />

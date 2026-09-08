@@ -45,14 +45,14 @@ const MainTeachings = () => {
     getTeaching();
   }, []);
   return (
-    <section className="w-full font-manrope bg-gray-100">
+    <section className="w-full font-manrope bg-gray-100 mb-4">
       {/* Header */}
       <div className="w-full">
         <Link
           href="/main/ViewTeachings/"
           className="flex justify-between items-center px-5 py-3 my-3"
         >
-          <p className="font-bold text-[#222] text-xl font-hanken">Inspired Messages</p>
+          <p className="font-bold text-[#222] text-xl font-hanken">Questions, Teachings & Insights</p>
           <MoveRight />
         </Link>
       </div>

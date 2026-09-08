@@ -11,6 +11,7 @@ import { Spinner } from "@/components/ui/spinner";
 import IndexNavigation from "@/components/IndexNavigation";
 import CommentSection from "../../[components]/CommentSection";
 import { TeachingItemPageLoader } from "../../[components]/LoadingComp";
+import GoHomeSection from "../(components)/GoHomeSection";
 
 interface particularTeachingItem {
   id: string;
@@ -62,6 +63,7 @@ const ViewTeachingPage = ({ params }: viewTeachingPageProps) => {
     <>
       <IndexNavigation />
       <main className="min-h-screen flex flex-col items-center gap-10 font-chivo">
+        <GoHomeSection />
         {error && !loading && (
           <div className="flex-1 w-full h-full flex justify-center items-center">
             <p className="flex items-center gap-2 font-bold">
@@ -73,7 +75,7 @@ const ViewTeachingPage = ({ params }: viewTeachingPageProps) => {
           <TeachingItemPageLoader />
         )}
         {!error && !loading && (
-          <section className="relative flex-1 w-full flex flex-col items-center px-10 py-4 sm:my-4">
+          <section className="relative flex-1 w-full flex flex-col items-center px-10 pb-4 sm:my-2">
             <div className="w-full flex flex-col items-start">
               <h1 className="scroll-m-20 text-center text-4xl font-extrabold tracking-tight text-balance">
                 {teachingItems?.title}

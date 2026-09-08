@@ -25,7 +25,7 @@ const MobileShareQuestion = () => {
     }
   };
   return (
-    <section className="w-full lg:hidden mt-8 mb-10 px-2">
+    <section className="w-full md:hidden mt-8 mb-10 px-2">
       <div className="bg-gray-100/90 rounded-lg px-3 sm:px-7 py-3 flex flex-col gap-2 justify-center items-start font-manrope w-full">
         <p className="font-bold text-[1.2rem] text-[#555]">
           Curious? Share a question

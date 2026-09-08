@@ -34,7 +34,7 @@ const MainTopicsSection = () => {
   };
 
   return (
-    <section className="mt-3 mb-5 px-2">
+    <section className="sm:mt-3 sm:mb-5 px-2">
       <div className="my-2">
         <h1 className="font-bold font-hanken text-[1.2rem] py-2 ml-2">
           Major Topics
@@ -49,7 +49,7 @@ const MainTopicsSection = () => {
               What is the Word?
             </p>
             <div
-              className={`px-2 relative max-md:hidden ${mainExpandStatus ? "" : "line-clamp-15"}`}
+              className={`px-2 relative max-md:hidden ${mainExpandStatus ? "" : "line-clamp-20"}`}
             >
               What is The Word? Jesus said: “Ye do err, not knowing the
               scriptures, nor the power of God.” Notice something. Jesus
@@ -172,7 +172,7 @@ const MainTopicsSection = () => {
               )}
             </div>
             <div
-              className={`px-2 relative md:hidden ${mainExpandStatus ? "" : "line-clamp-3"}`}
+              className={`px-2 relative md:hidden ${mainExpandStatus ? "" : "line-clamp-2"}`}
             >
               What is The Word? Jesus said: “Ye do err, not knowing the
               scriptures, nor the power of God.” Notice something. Jesus
@@ -303,7 +303,7 @@ const MainTopicsSection = () => {
             </div>
           </div>
         </div>
-        <div className="max-lg:hidden bg-gray-200/40 rounded-lg px-5 py-3 flex justify-center items-center font-manrope">
+        <div className="max-md:hidden bg-gray-200/40 rounded-lg px-5 py-3 flex justify-center items-center font-manrope">
           <Link
             href="/main/ViewTeachings/cmny4nxu10001i0wf2wd4ninn"
             className="flex flex-col justify-between items-start gap-2"
@@ -391,7 +391,7 @@ const MainTopicsSection = () => {
                 What did Jesus Himself say about Mary’s motherhood?
               </h3>
               <div className="relative text-sm text-[#444]">
-                <div className="line-clamp-2 md:line-clamp-2">
+                <div className="line-clamp-1 md:line-clamp-2">
                   I want to share two very important instances where Jesus
                   addressed this very issue. First, consider the moment when
                   Mary and His brothers came looking for Jesus. Someone told
@@ -520,7 +520,7 @@ const MainTopicsSection = () => {
             </div>
           </Link>
         </div>
-        <div className="max-lg:hidden bg-gray-100/90 rounded-lg px-3 sm:px-7 py-3 flex flex-col gap-2 justify-center items-start font-manrope w-full">
+        <div className="max-md:hidden bg-gray-100/90 rounded-lg px-3 sm:px-7 py-3 flex flex-col gap-2 justify-center items-start font-manrope w-full">
           <p className="font-bold text-[1.2rem] text-[#555]">
             Curious? Share a question
           </p>

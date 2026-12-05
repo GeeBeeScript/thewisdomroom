@@ -6,10 +6,14 @@ import { useEffect, useState } from "react";
 import MainNavMenu from "./MainNavMenu";
 import Link from "next/link";
 import { UserAuth } from "@/app/context/auth-context";
+import { paths } from "@/app/paths";
+import { useTranslations } from "next-intl";
 
 const MainNavigation = () => {
   const [menuIsOpen, setMenuIsOpen] = useState<boolean>(false);
   const { user, isLoading, verifyUserStatus } = UserAuth()
+
+  const t = useTranslations("IndexNavigation")
 
   const onCloseMenu = () => {
     setMenuIsOpen(false);
@@ -35,16 +39,16 @@ const MainNavigation = () => {
 
         <li className="hidden md:flex justify-between items-center gap-4 mx-4">
           <p className="hover:text-gray-400 transition-all duration-75 ease-in">
-            <Link href="/main/videos">Videos</Link>
+            <Link href={paths.main.videos()}>{t('videos')}</Link>
           </p>
           <p className="hover:text-gray-400 transition-all duration-75 ease-in">
-            <Link href="/main/Questions">Questions</Link>
+            <Link href={paths.main.questions()}>{t('questions')}</Link>
           </p>
           <p className="hover:text-gray-400 transition-all duration-75 ease-in">
-            <Link href="/main/AskAQuestion">Ask A Question</Link>
+            <Link href={paths.main.askAQuestion()}>{t('chats')}</Link>
           </p>
           <p className="hover:text-gray-400 transition-all duration-75 ease-in">
-            <Link href="/main/ViewTeachings">View Teachings</Link>
+            <Link href={paths.main.viewTeachings()}>{t('inspiredTeachings')}</Link>
           </p>
         </li>
 

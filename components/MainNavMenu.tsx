@@ -7,6 +7,8 @@ import { cn } from "@/lib/utils"; // Ensure you have cn utility (standard in sha
 import { UserAuth } from "@/app/context/auth-context";
 import { redirect } from "next/navigation";
 import { useEffect } from "react";
+import { paths } from "@/app/paths";
+import { useTranslations } from "next-intl";
 
 interface MainNavMenuProps {
   isOpen: boolean;
@@ -31,8 +33,10 @@ const MainNavMenu = ({ isOpen, onClose }: MainNavMenuProps) => {
     onClose();
     logOut();
     localStorage.removeItem("adminStatus");
-    redirect("/login");
+    redirect(paths.loginPage());
   };
+
+  const t = useTranslations("IndexNavigation")
 
   return (
     // Full viewport overlay with dark semi-transparent bg
@@ -76,13 +80,13 @@ const MainNavMenu = ({ isOpen, onClose }: MainNavMenuProps) => {
 
         {/* Scrollable Content Section */}
         <div className="flex-1 overflow-y-auto py-4 px-6">
-          <p className="text-sm font-medium text-gray-500 mb-3 pl-1">Go To</p>
+          <p className="text-sm font-medium text-gray-500 mb-3 pl-1">{t('goTo')}</p>
           <nav className="flex flex-col space-y-1">
             {[
-              { href: "/main/ViewTeachings", label: "Inspired Teachings" },
-              { href: "/main/videos", label: "Videos" },
-              { href: "/main/Questions", label: "Questions" },
-              { href: "/main/AskAQuestion", label: "Chat" },
+              { href: paths.main.viewTeachings(), label: t('inspiredTeachings') },
+              { href: paths.main.videos(), label: t('videos') },
+              { href: paths.main.questions(), label: t('questions') },
+              { href: paths.main.askAQuestion(), label: t('chats') },
             ].map((item) => (
               <Link
                 key={item.href}
@@ -103,10 +107,10 @@ const MainNavMenu = ({ isOpen, onClose }: MainNavMenuProps) => {
 
         <div>
           <Link
-            href="/main/aboutus"
+            href={paths.main.aboutUsPage()}
             className="my-5 text-gray-500 hover:bg-gray-50 hover:text-gray-900 flex justify-start items-center py-3 px-4 rounded-lg text-[1.1rem]"
           >
-            About Us
+           {t('aboutUs')}
           </Link>
         </div>
 
@@ -118,15 +122,15 @@ const MainNavMenu = ({ isOpen, onClose }: MainNavMenuProps) => {
               className="w-full py-6 text-base font-medium"
               onClick={logUserOut}
             >
-              Log Out
+              {t('logOut')}
             </Button>
           ) : (
             <Button
               variant="outline"
               className="bg-black w-full py-6 text-base font-medium text-white"
             >
-              <Link href="/login" className="w-full">
-                Sign up
+              <Link href={paths.loginPage()} className="w-full">
+                {t('signUp')}
               </Link>
             </Button>
           )}

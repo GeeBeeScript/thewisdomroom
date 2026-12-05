@@ -7,8 +7,8 @@ import { Button } from "./ui/button";
 import Link from "next/link";
 import Image from "next/image";
 import { UserAuth } from "@/app/context/auth-context"
-import SearchPage from "@/app/main/[components]/SearchPage";
-
+import { paths } from "@/app/paths";
+import SearchPage from "@/app/[locale]/main/[components]/SearchPage";
 
 const TeacherNavigation = () => {
     const [menuIsOpen, setMenuIsOpen] = useState<boolean>(false)
@@ -52,7 +52,7 @@ const TeacherNavigation = () => {
             </div>
             <div className="bg-black/80 w-[0.1rem] h-6 max-[300px]:hidden"></div>
             <Link
-              href="/"
+              href={paths.homePage()}
               className="font-bold max-[310px]:text-[1rem] text-[1.2rem] font-fraunces"
             >
               TheWisdomRoom
@@ -62,27 +62,27 @@ const TeacherNavigation = () => {
 
         <li className="hidden md:flex justify-between items-center gap-5 mx-4 font-fira">
           <p className="hover:text-gray-400 transition-all duration-75 ease-in">
-            <Link href="/main/ViewTeachings">Inspired Teachings</Link>
+            <Link href={paths.main.viewTeachings()}>Inspired Teachings</Link>
           </p>
           <p className="hover:text-gray-400 transition-all duration-75 ease-in">
-            <Link href="/main/videos">Videos</Link>
+            <Link href={paths.main.videos()}>Videos</Link>
           </p>
           <p className="hover:text-gray-400 transition-all duration-75 ease-in">
-            <Link href="/main/Questions">Questions</Link>
+            <Link href={paths.main.questions()}>Questions</Link>
           </p>
           <p className="hover:text-gray-400 transition-all duration-75 ease-in">
-            <Link href="/main/AskAQuestion">Chat</Link>
+            <Link href={paths.main.askAQuestion()}>Chat</Link>
           </p>
         </li>
 
         <li className="flex justify-between items-center max-md:gap-2 gap-5 font-fira">
           <div className="flex gap-2 max-lg:hidden">
-            <Link href="/main/aboutus">
+            <Link href={paths.main.aboutUsPage()}>
               <Button variant="link" className="cursor-pointer">
                 About us
               </Button>
             </Link>
-            <Link href="/login">
+            <Link href={paths.loginPage()}>
               <Button
                 variant="outline"
                 className="cursor-pointer bg-zinc-950 text-white px-5"

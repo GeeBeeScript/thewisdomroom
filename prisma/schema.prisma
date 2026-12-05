@@ -26,6 +26,7 @@ model Users {
 model Teachings {
   id String @id @default(cuid())
   title String
+  slug String?
   image String?
   bannerColour String?
   description String
@@ -36,6 +37,7 @@ model Teachings {
   priority String?
   priorityRank Int?
   usersComments Json? @default("[]")
+  transactionGroupId String?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
@@ -43,23 +45,600 @@ model Teachings {
 model Questions {
   id String @id @default(cuid())
   title String
+  slug String?
   content String
   linkId String?
   priority String?
   priorityRank Int?
+  transactionGroupId String?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
 
-model HindiUsers {
+// French models
+
+model FrenchTeachings {
   id String @id @default(cuid())
-  userProviderId String
-  name String 
-  email String @unique
-  provider String
+  title String
+  slug String?
+  englishSlug String?
+  image String?
+  bannerColour String?
+  description String
+  mainContent String @db.Text
+  comment String
+  teacherId String?
+  teacherName String?
+  priority String?
+  priorityRank Int?
+  usersComments Json? @default("[]")
+  transactionGroupId String?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
+
+model FrenchQuestions {
+  id String @id @default(cuid())
+  title String
+  slug String?
+  englishSlug String?
+  content String
+  linkId String?
+  priority String?
+  priorityRank Int?
+  transactionGroupId String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Spanish models
+
+model SpanishTeachings {
+  id String @id @default(cuid())
+  title String
+  slug String?
+  englishSlug String?
+  image String?
+  bannerColour String?
+  description String
+  mainContent String @db.Text
+  comment String
+  teacherId String?
+  teacherName String?
+  priority String?
+  priorityRank Int?
+  usersComments Json? @default("[]")
+  transactionGroupId String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model SpanishQuestions {
+  id String @id @default(cuid())
+  title String
+  slug String?
+  englishSlug String?
+  content String
+  linkId String?
+  priority String?
+  priorityRank Int?
+  transactionGroupId String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Arabic models
+
+model ArabicTeachings {
+  id String @id @default(cuid())
+  title String
+  slug String?
+  englishSlug String?
+  image String?
+  bannerColour String?
+  description String
+  mainContent String @db.Text
+  comment String
+  teacherId String?
+  teacherName String?
+  priority String?
+  priorityRank Int?
+  usersComments Json? @default("[]")
+  transactionGroupId String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model ArabicQuestions {
+  id String @id @default(cuid())
+  title String?
+  slug String?
+  englishSlug String
+  content String
+  linkId String?
+  priority String?
+  priorityRank Int?
+  transactionGroupId String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Portuguese models
+
+model PortugueseTeachings {
+  id String @id @default(cuid())
+  title String
+  slug String?
+  englishSlug String?
+  image String?
+  bannerColour String?
+  description String
+  mainContent String @db.Text
+  comment String
+  teacherId String?
+  teacherName String?
+  priority String?
+  priorityRank Int?
+  usersComments Json? @default("[]")
+  transactionGroupId String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model PortugueseQuestions {
+  id String @id @default(cuid())
+  title String
+  slug String?
+  englishSlug String?
+  content String
+  linkId String?
+  priority String?
+  priorityRank Int?
+  transactionGroupId String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// German models
+
+model GermanTeachings {
+  id String @id @default(cuid())
+  title String
+  slug String?
+  englishSlug String?
+  image String?
+  bannerColour String?
+  description String
+  mainContent String @db.Text
+  comment String
+  teacherId String?
+  teacherName String?
+  priority String?
+  priorityRank Int?
+  usersComments Json? @default("[]")
+  transactionGroupId String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model GermanQuestions {
+  id String @id @default(cuid())
+  title String
+  slug String?
+  englishSlug String?
+  content String
+  linkId String?
+  priority String?
+  priorityRank Int?
+  transactionGroupId String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Russian models
+
+model RussianTeachings {
+  id String @id @default(cuid())
+  title String
+  slug String?
+  englishSlug String?
+  image String?
+  bannerColour String?
+  description String
+  mainContent String @db.Text
+  comment String
+  teacherId String?
+  teacherName String?
+  priority String?
+  priorityRank Int?
+  usersComments Json? @default("[]")
+  transactionGroupId String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model RussianQuestions {
+  id String @id @default(cuid())
+  title String
+  slug String?
+  englishSlug String?
+  content String
+  linkId String?
+  priority String?
+  priorityRank Int?
+  transactionGroupId String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Malaysian models
+
+model MalayTeachings {
+  id String @id @default(cuid())
+  title String
+  slug String?
+  englishSlug String?
+  image String?
+  bannerColour String?
+  description String
+  mainContent String @db.Text
+  comment String
+  teacherId String?
+  teacherName String?
+  priority String?
+  priorityRank Int?
+  usersComments Json? @default("[]")
+  transactionGroupId String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model MalayQuestions {
+  id String @id @default(cuid())
+  title String
+  slug String?
+  englishSlug String?
+  content String
+  linkId String?
+  priority String?
+  priorityRank Int?
+  transactionGroupId String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Swahili models
+
+model SwahiliTeachings {
+  id String @id @default(cuid())
+  title String
+  slug String?
+  englishSlug String?
+  image String?
+  bannerColour String?
+  description String
+  mainContent String @db.Text
+  comment String
+  teacherId String?
+  teacherName String?
+  priority String?
+  priorityRank Int?
+  usersComments Json? @default("[]")
+  transactionGroupId String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model SwahiliQuestions {
+  id String @id @default(cuid())
+  title String
+  slug String?
+  englishSlug String?
+  content String
+  linkId String?
+  priority String?
+  priorityRank Int?
+  transactionGroupId String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+
+// Italian models
+
+model ItalianTeachings {
+  id String @id @default(cuid())
+  title String
+  slug String?
+  englishSlug String?
+  image String?
+  bannerColour String?
+  description String
+  mainContent String @db.Text
+  comment String
+  teacherId String?
+  teacherName String?
+  priority String?
+  priorityRank Int?
+  usersComments Json? @default("[]")
+  transactionGroupId String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model ItalianQuestions {
+  id String @id @default(cuid())
+  title String
+  slug String?
+  englishSlug String?
+  content String
+  linkId String?
+  priority String?
+  priorityRank Int?
+  transactionGroupId String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Dutch models
+
+model DutchTeachings {
+  id String @id @default(cuid())
+  title String
+  slug String?
+  englishSlug String?
+  image String?
+  bannerColour String?
+  description String
+  mainContent String @db.Text
+  comment String
+  teacherId String?
+  teacherName String?
+  priority String?
+  priorityRank Int?
+  usersComments Json? @default("[]")
+  transactionGroupId String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model DutchQuestions {
+  id String @id @default(cuid())
+  title String
+  slug String?
+  englishSlug String?
+  content String
+  linkId String?
+  priority String?
+  priorityRank Int?
+  transactionGroupId String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+
+// Japanese models
+
+model JapaneseTeachings {
+  id String @id @default(cuid())
+  title String
+  slug String?
+  englishSlug String?
+  image String?
+  bannerColour String?
+  description String
+  mainContent String @db.Text
+  comment String
+  teacherId String?
+  teacherName String?
+  priority String?
+  priorityRank Int?
+  usersComments Json? @default("[]")
+  transactionGroupId String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model JapaneseQuestions {
+  id String @id @default(cuid())
+  title String
+  slug String?
+  englishSlug String?
+  content String
+  linkId String?
+  priority String?
+  priorityRank Int?
+  transactionGroupId String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Korean models
+
+model KoreanTeachings {
+  id String @id @default(cuid())
+  title String
+  slug String?
+  englishSlug String?
+  image String?
+  bannerColour String?
+  description String
+  mainContent String @db.Text
+  comment String
+  teacherId String?
+  teacherName String?
+  priority String?
+  priorityRank Int?
+  usersComments Json? @default("[]")
+  transactionGroupId String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model KoreanQuestions {
+  id String @id @default(cuid())
+  title String
+  slug String?
+  englishSlug String?
+  content String
+  linkId String?
+  priority String?
+  priorityRank Int?
+  transactionGroupId String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Mandarin models
+
+model MandarinTeachings {
+  id String @id @default(cuid())
+  title String
+  slug String?
+  englishSlug String?
+  image String?
+  bannerColour String?
+  description String
+  mainContent String @db.Text
+  comment String
+  teacherId String?
+  teacherName String?
+  priority String?
+  priorityRank Int?
+  usersComments Json? @default("[]")
+  transactionGroupId String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model MandarinQuestions {
+  id String @id @default(cuid())
+  title String
+  slug String?
+  englishSlug String?
+  content String
+  linkId String?
+  priority String?
+  priorityRank Int?
+  transactionGroupId String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+
+// Hindi models
+
+model HindiTeachings {
+  id String @id @default(cuid())
+  title String
+  slug String?
+  englishSlug String?
+  image String?
+  bannerColour String?
+  description String
+  mainContent String @db.Text
+  comment String
+  teacherId String?
+  teacherName String?
+  priority String?
+  priorityRank Int?
+  usersComments Json? @default("[]")
+  transactionGroupId String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model HindiQuestions {
+  id String @id @default(cuid())
+  title String
+  slug String?
+  englishSlug String?
+  content String
+  linkId String?
+  priority String?
+  priorityRank Int?
+  transactionGroupId String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+
+// Bengali models
+
+model BengaliTeachings {
+  id String @id @default(cuid())
+  title String
+  slug String?
+  englishSlug String?
+  image String?
+  bannerColour String?
+  description String
+  mainContent String @db.Text
+  comment String
+  teacherId String?
+  teacherName String?
+  priority String?
+  priorityRank Int?
+  usersComments Json? @default("[]")
+  transactionGroupId String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model BengaliQuestions {
+  id String @id @default(cuid())
+  title String
+  slug String?
+  englishSlug String?
+  content String
+  linkId String?
+  priority String?
+  priorityRank Int?
+  transactionGroupId String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Turkish models
+
+model TurkishTeachings {
+  id String @id @default(cuid())
+  title String
+  slug String?
+  englishSlug String?
+  image String?
+  bannerColour String?
+  description String
+  mainContent String @db.Text
+  comment String
+  teacherId String?
+  teacherName String?
+  priority String?
+  priorityRank Int?
+  usersComments Json? @default("[]")
+  transactionGroupId String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model TurkishQuestions {
+  id String @id @default(cuid())
+  title String
+  slug String?
+  englishSlug String?
+  content String
+  linkId String?
+  priority String?
+  priorityRank Int?
+  transactionGroupId String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+
+
+
+// Old Teachings for dedicated hindi site
 
 model TeachingsHindi {
   id String @id @default(cuid())
@@ -72,6 +651,18 @@ model TeachingsHindi {
   teacherId String?
   teacherName String?
   usersComments Json? @default("[]")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Old structure
+
+model HindiUsers {
+  id String @id @default(cuid())
+  userProviderId String
+  name String 
+  email String @unique
+  provider String
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }

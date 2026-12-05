@@ -18,6 +18,7 @@ import {
 } from "firebase/auth";
 import { auth } from "../firebase/client";
 import { redirect, useRouter } from "next/navigation";
+import { paths } from "../paths";
 
 interface AuthContextType {
   user: User | null;
@@ -72,13 +73,13 @@ export const AuthContextProvider = ({ children }: AuthContextProviderProps) => {
 
   const adminLogoutHandler = () => {
     if (!user && !isLoading) {
-      router.push("/login");
+      router.push(paths.loginPage());
     }
   };
 
   const verifyUserStatus = () => {
     if (!user && !isLoading) {
-      router.push("/login");
+      router.push(paths.loginPage());
     }
   };
 
@@ -115,7 +116,7 @@ export const AuthContextProvider = ({ children }: AuthContextProviderProps) => {
     );
 
     if (!userIsAdmin) {
-      router.push("/teacher/secure"); // ✅ use router, not redirect
+      router.push(paths.teacher.teacherSecurePage()); // ✅ use router, not redirect
     }
     return userIsAdmin
   };

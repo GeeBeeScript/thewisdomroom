@@ -1,0 +1,116 @@
+{
+  "IndexNavigation": {
+    "inspiredTeachings": "Inspired Teachings",
+    "videos": "Videos",
+    "questions": "Questions",
+    "chats": "Chats",
+    "aboutUs": "About us",
+    "signUp": "Sign Up",
+    "goTo": "Go To",
+    "logOut": "Log Out"
+  },
+  "HomePage": {
+    "majorTopics": "Major Topics",
+    "popular": "Popular",
+    "readMore": "Read more",
+    "readLess": "Read less",
+    "exploreQuestions": "Explore Questions & Insights",
+    "curious": "Curious? Share a question",
+    "yourName": "Your name",
+    "askAway": "Ask Away",
+    "addAName": "Kindly add a name",
+    "directedToChat": "You'll be directed to a chat window"
+  },
+  "QuestionsComp": {
+    "title": "Questions, Teachings & Insights",
+    "openTeaching": "Open Teaching"
+  },
+  "QuestionsPage": {
+    "title": "Questions",
+    "readLess": "Read less",
+    "readMore": "Read more"
+  },
+  "VideosComp": {
+    "videos": "Videos"
+  },
+  "PopularQuestions": {
+    "title": "Popular Questions",
+    "seeMore": "See more",
+    "seeLess": "See less",
+    "seeAll": "See all"
+  },
+  "ChatSection": {
+    "hello": "Hello",
+    "conversations": "Conversations",
+    "noConversations": "No Conversations Yet",
+    "typeInQuestion": "Type In Your First Question",
+    "typeMessage": "Type a message",
+    "backHome": "Back Home"
+  },
+  "TeachingSearchComp": {
+    "searchForTeaching": "Search for a teaching",
+    "typeToSearch": "Type to Search",
+    "noTeachingsMatchSearch": "No Teachings match your search"
+  },
+  "ViewTeachingPage": {
+    "goHome": "Go Home",
+    "questionsComments": "Questions / Comments",
+    "leaveComment": "Leave a comment",
+    "post": "Post",
+    "noTeachingsPresent": "No Teachings Present",
+    "itemDoesNotExist": "Item does not exist",
+    "loginToAddComment": "Login to add comments",
+    "quicklyLogin": "Quickly login or register to add a comment",
+    "submit": "Submit",
+    "cancel": "Cancel"
+  },
+  "LoadingComp": {
+    "loading": "Loading"
+  },
+  "AboutUsPage": {
+    "links": "Links"
+  },
+  "LoginPage": {
+    "signUp": "Sign up",
+    "logIn": "Login",
+    "welcomeBack": "Welcome back",
+    "email": "E-mail",
+    "exampleEmail": "example@gmail.com",
+    "chooseUniqueEmail": "Choose a unique email for your account.",
+    "password": "Password",
+    "characterLength": "Must be at least 8 characters long.",
+    "submit": "Submit",
+    "continueWithGoogle": "Continue With Google",
+    "signUpInstead": "Sign up instead"
+  },
+  "SignUpPage": {
+    "signUp": "Sign up",
+    "logIn": "Login",
+    "welcome": "Welcome!",
+    "name": "Name",
+    "nameExample": "e.g, John Doe",
+    "chooseUniqueName": "Choose a unique name for your account.",
+    "email": "E-mail",
+    "exampleEmail": "example@gmail.com",
+    "chooseUniqueEmail": "Choose a unique email for your account.",
+    "password": "Password",
+    "characterLength": "Must be at least 8 characters long.",
+    "submit": "Submit",
+    "continueWithGoogle": "Continue With Google",
+    "logInInstead": "Log-in instead"
+  },
+  "FooterComp": {
+    "about": "About",
+    "aboutUs": "About us",
+    "ourapi": "Our APIs",
+    "mission": "Mission",
+    "reachOut": "Reach Out",
+    "reachUs": "Reach us via E-mail",
+    "askAquestion": "Ask A Question",
+    "ourVideos": "Our Videos",
+    "ourSiteSections": "Our Site Sections",
+    "teachings": "Teachings",
+    "viewPopularQuestions": "View Popular Questions",
+    "logOut": "Log Out"
+  }
+}

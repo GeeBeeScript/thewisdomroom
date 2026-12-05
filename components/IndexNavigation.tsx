@@ -7,11 +7,15 @@ import MainNavMenu from "./MainNavMenu";
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "./ui/button";
-import SearchPage from "@/app/main/[components]/SearchPage";
+import { paths } from "@/app/paths";
+import SearchPage from "@/app/[locale]/main/[components]/SearchPage";
+import { useTranslations } from "next-intl";
 
 const IndexNavigation = () => {
   const [menuIsOpen, setMenuIsOpen] = useState<boolean>(false);
   const [searchIsOpen, setSearchIsOpen] = useState<boolean>(false);
+
+  const t = useTranslations("IndexNavigation")
 
   const onCloseMenu = () => {
     setMenuIsOpen(false);
@@ -31,7 +35,7 @@ const IndexNavigation = () => {
 
   return (
     <nav className="w-[90%] max-sm:w-[95%] mx-auto lg:w-[85%] px-2 py-2  h-[20%] border-b border-b-gray-300 shadow-[-1px_3px_4px_-4px_rgba(0,0,0,0.19)]">
-      <ul className="max-w-full m-auto flex justify-between items-center ">
+      <ul className="max-w-full m-auto flex justify-between items-center">
         <li>
           <div className="flex justify-between items-center max-[350px]:gap-1 gap-3">
             <div className="max-[300px]:hidden shrink-0">
@@ -45,7 +49,7 @@ const IndexNavigation = () => {
             </div>
             <div className="bg-black/80 w-[0.1rem] h-6 max-[300px]:hidden"></div>
             <Link
-              href="/"
+              href={paths.homePage()}
               className="font-bold max-[310px]:text-[1rem] text-[1.2rem] font-fraunces"
             >
               TheWisdomRoom
@@ -55,32 +59,32 @@ const IndexNavigation = () => {
 
         <li className="hidden md:flex justify-between items-center gap-5 mx-4 font-fira">
           <p className="hover:text-gray-400 transition-all duration-75 ease-in">
-            <Link href="/main/ViewTeachings">Inspired Teachings</Link>
+            <Link href={paths.main.viewTeachings()}>{t('inspiredTeachings')}</Link>
           </p>
           <p className="hover:text-gray-400 transition-all duration-75 ease-in">
-            <Link href="/main/videos">Videos</Link>
+            <Link href={paths.main.videos()}>{t('videos')}</Link>
           </p>
           <p className="hover:text-gray-400 transition-all duration-75 ease-in">
-            <Link href="/main/Questions">Questions</Link>
+            <Link href={paths.main.questions()}>{t('questions')}</Link>
           </p>
           <p className="hover:text-gray-400 transition-all duration-75 ease-in">
-            <Link href="/main/AskAQuestion">Chat</Link>
+            <Link href={paths.main.askAQuestion()}>{t('chats')}</Link>
           </p>
         </li>
 
         <li className="flex justify-between items-center max-md:gap-2 gap-5 font-fira">
           <div className="flex gap-2 max-lg:hidden">
-            <Link href="/main/aboutus">
+            <Link href={paths.main.aboutUsPage()}>
               <Button variant="link" className="cursor-pointer">
-                About us
+               {t('aboutUs')}
               </Button>
             </Link>
-            <Link href="/login">
+            <Link href={paths.loginPage()}>
               <Button
                 variant="outline"
                 className="cursor-pointer bg-zinc-950 text-white px-5"
               >
-                Sign Up
+                {t('signUp')}
               </Button>
             </Link>
           </div>

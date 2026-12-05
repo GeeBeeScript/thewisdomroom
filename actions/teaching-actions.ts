@@ -1,8 +1,15 @@
 "use server";
 
+import { paths } from "@/app/paths";
 import db from "@/lib/db";
+import { getLocale } from "next-intl/server";
 import { revalidatePath } from "next/cache";
-import { title } from "process";
+import type { Teachings } from "@/lib/generated/prisma/client";
+import crypto from 'node:crypto'
+import { createSlug, languages } from "./action-helpers";
+import { GoogleGenAI } from "@google/genai";
+import { geminiTranslationRequest } from "@/ai/gemini";
+import { groqTranslationRequest } from "@/ai/groq";
 
 interface createTeachingParams {
   title: string;
@@ -33,6 +40,167 @@ interface addQuestionParams {
   linkId?: string;
   priority?: string;
   priorityRank?: number;
+}
+
+
+
+const availableTeachings = [
+  {
+    code: "en",
+    dbTable: db.teachings,
+  },
+  {
+    code: "fr",
+    dbTable: db.frenchTeachings,
+  },
+  {
+    code: "es",
+    dbTable: db.spanishTeachings,
+  },
+  {
+    code: "ar",
+    dbTable: db.arabicTeachings,
+  },
+  {
+    code: "pt",
+    dbTable: db.portugueseTeachings,
+  },
+  {
+    code: "de",
+    dbTable: db.germanTeachings,
+  },
+  {
+    code: "ru",
+    dbTable: db.russianTeachings,
+  },
+  {
+    code: "ms",
+    dbTable: db.malayTeachings,
+  },
+  {
+    code: "sw",
+    dbTable: db.swahiliTeachings,
+  },
+  {
+    code: "it",
+    dbTable: db.italianTeachings,
+  },
+  {
+    code: "nl",
+    dbTable: db.dutchTeachings,
+  },
+  {
+    code: "ja",
+    dbTable: db.japaneseTeachings,
+  },
+  {
+    code: "ko",
+    dbTable: db.koreanTeachings,
+  },
+  {
+    code: "zh",
+    dbTable: db.mandarinTeachings,
+  },
+  {
+    code: "hi",
+    dbTable: db.hindiTeachings,
+  },
+  {
+    code: "bn",
+    dbTable: db.bengaliTeachings,
+  },
+  {
+    code: "tr",
+    dbTable: db.turkishTeachings,
+  },
+]
+
+
+const getLocaleValue = async () => {
+  const localeValue = await getLocale()
+  return localeValue
+}
+
+const teachingTable = async () => {
+  const localeValue = await getLocale()
+  const particularTable = availableTeachings.find((availableTeaching) => ( availableTeaching.code === localeValue))?.dbTable
+  if (!particularTable) return
+
+  return await particularTable
+}
+
+export const getTeachingsWithoutValues = async () => {
+  const teachingsWithoutValues = await db.teachings.findMany({
+    where: {
+      slug: null,
+      transactionGroupId: null,
+    },
+    orderBy: {
+      updatedAt: 'asc'
+    }
+  })
+  return teachingsWithoutValues
+}
+
+export const testAction = async () => {
+  const first = await geminiTranslationRequest(languages.slice(0, 4))
+  const second = await geminiTranslationRequest(languages.slice(4, 8))
+  const third = await geminiTranslationRequest(languages.slice(8, 12))
+  const fourth = await geminiTranslationRequest(languages.slice(12, 16))
+
+  // const first = await groqTranslationRequest(languages.slice(0, 2))
+  // const second = await groqTranslationRequest(languages.slice(2, 4))
+  // const third = await groqTranslationRequest(languages.slice(4, 6))
+  // const fourth = await groqTranslationRequest(languages.slice(6, 8))
+
+  // return [first, second, third, fourth]
+  console.log(first, second, third, fourth)
+}
+
+export const makeTeachingMods = async (teaching: Teachings) => {
+  const englishSlug = createSlug(teaching.title)
+  const transactionId = crypto.randomBytes(4).toString('hex')
+  const bannerColor = teaching.bannerColour
+  console.log(transactionId)
+
+  const translationProperties = Object.fromEntries(
+  languages.map(({ name }) => [
+    name,
+    {
+      type: "object",
+      properties: {
+        title: { type: "string" },
+        description: { type: "string" },
+        content: { type: "string" }
+      },
+      required: ["title", "description"],
+    },
+  ])
+);
+
+const responseSchema = {
+  type: "object",
+  properties: translationProperties,
+  required: languages.map(({ name }) => name),
+};
+
+
+  try {
+    const updateTeaching = await db.teachings.update({
+    where: {
+      id: teaching.id,
+    },
+    data: {
+      slug: englishSlug,
+      transactionGroupId: transactionId
+    }
+  })
+  
+
+
+  } catch (err: any) {
+    console.log(err.message)
+  }
 }
 
 export const addQuestion = async (questionValues: addQuestionParams) => {
@@ -178,5 +346,6 @@ export const deleteTeaching = async (id: string) => {
       id: id,
     },
   });
-  revalidatePath("/teacher");
+  revalidatePath(paths.teacher.teacherPage());
 };
+

@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
-import MainFooter from "./main/[components]/MainFooter";
-import MainPageContent from "./teacher/[components]/MainPageContent";
+import MainPageContent from "./[locale]/teacher/[components]/MainPageContent";
 import IndexNavigation from "@/components/IndexNavigation";
+import MainFooter from "./[locale]/main/[components]/MainFooter";
 
 export default function Home() {
   return (

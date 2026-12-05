@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
+import { paths } from "./paths";
 
 const ErrorPage = () => {
   return (
@@ -19,7 +20,7 @@ const ErrorPage = () => {
         </div>
         <div className="w-full flex justify-center items-center gap-3">
           <div>There was an error</div>
-          <Link className="underline underline-offset-2 text-gray-500" href="/">
+          <Link className="underline underline-offset-2 text-gray-500" href={paths.homePage()}>
             Go back home
           </Link>
         </div>

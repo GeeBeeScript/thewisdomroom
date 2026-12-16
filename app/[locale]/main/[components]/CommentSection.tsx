@@ -56,11 +56,10 @@ const CommentSection = ({ teachingId }: { teachingId: string }) => {
       usercomment: commentValue,
       createdAt: currentDate.toISOString(),
     };
+    await addComment(teachingId, commentData);
     setClientCommentArr((prevState) => {
       return [...prevState, commentData]
     })
-
-    await addComment(teachingId, commentData);
     form.reset();
   };
 
@@ -132,7 +131,7 @@ const CommentSection = ({ teachingId }: { teachingId: string }) => {
         </form>
         <div className="w-full flex flex-col justify-between gap-3 items-start sm:px-5 px-1">
           {userComments?.map((item) => (
-             <CommentItem key={Math.random()} {...item}/>
+             <CommentItem key={`${item.userid}-${item.createdAt}`} {...item}/>
           ))}
         </div>
       </div>

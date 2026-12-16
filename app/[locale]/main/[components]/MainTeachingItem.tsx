@@ -69,8 +69,8 @@ const MainTeachingItem = ({ id, title, description, mainContent, bannerColour }:
       </CardHeader>
 
       <CardFooter className="w-full">
-        <Button className="w-full">
-          <Link href={paths.main.viewTeaching(id)} className="w-full">{t('openTeaching')}</Link>
+        <Button asChild className="w-full">
+          <Link href={paths.main.viewTeaching(id)}>{t('openTeaching')}</Link>
         </Button>
       </CardFooter>
     </Card>

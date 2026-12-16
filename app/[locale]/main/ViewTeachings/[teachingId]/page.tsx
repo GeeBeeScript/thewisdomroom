@@ -33,7 +33,6 @@ interface viewTeachingPageProps {
 
 const ViewTeachingPage = ({ params }: viewTeachingPageProps) => {
   const { tag, teachingId } = use(params);
-  let particularTeaching: particularTeachingItem | null;
 
   const [error, setError] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(true);
@@ -45,7 +44,7 @@ const ViewTeachingPage = ({ params }: viewTeachingPageProps) => {
   useEffect(() => {
     const getField = async () => {
       setLoading(true);
-      particularTeaching = await getTeaching(teachingId);
+      const particularTeaching = await getTeaching(teachingId);
       setLoading(false);
 
       if (!particularTeaching) {
@@ -56,7 +55,7 @@ const ViewTeachingPage = ({ params }: viewTeachingPageProps) => {
     };
 
     getField();
-  }, []);
+  }, [teachingId]);
 
   return (
     <>

@@ -33,14 +33,14 @@ const AuthNavigation = () => {
         </li>
 
         <li className="max-[450px]:hidden flex justify-between items-center gap-5">
-          <Link href={paths.signupPage()}>
-            <Button>{t('signUp')}</Button>
-          </Link>
-          <Link href={paths.loginPage()}>
-            <Button variant="outline" className="border-zinc-950 text-zinc-950">
+          <Button asChild>
+            <Link href={paths.signupPage()}>{t('signUp')}</Link>
+          </Button>
+          <Button asChild variant="outline" className="border-zinc-950 text-zinc-950">
+            <Link href={paths.loginPage()}>
               {t('logIn')}
-            </Button>
-          </Link>
+            </Link>
+          </Button>
         </li>
       </ul>
     </nav>

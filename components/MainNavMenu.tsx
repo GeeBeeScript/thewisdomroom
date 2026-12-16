@@ -5,7 +5,7 @@ import { Button } from "./ui/button";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils"; // Ensure you have cn utility (standard in shadcn)
 import { UserAuth } from "@/app/context/auth-context";
-import { redirect } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { paths } from "@/app/paths";
 import { useTranslations } from "next-intl";
@@ -16,6 +16,10 @@ interface MainNavMenuProps {
 }
 
 const MainNavMenu = ({ isOpen, onClose }: MainNavMenuProps) => {
+  const { logOut, user } = UserAuth();
+  const router = useRouter();
+  const t = useTranslations("IndexNavigation")
+
   useEffect(() => {
     if (isOpen) {
       document.body.classList.add("overflow-hidden");
@@ -27,16 +31,13 @@ const MainNavMenu = ({ isOpen, onClose }: MainNavMenuProps) => {
   }, [isOpen]);
 
   if (!isOpen) return null;
-  const { logOut, user } = UserAuth();
 
-  const logUserOut = () => {
+  const logUserOut = async () => {
     onClose();
-    logOut();
+    await logOut();
     localStorage.removeItem("adminStatus");
-    redirect(paths.loginPage());
+    router.push(paths.loginPage());
   };
-
-  const t = useTranslations("IndexNavigation")
 
   return (
     // Full viewport overlay with dark semi-transparent bg

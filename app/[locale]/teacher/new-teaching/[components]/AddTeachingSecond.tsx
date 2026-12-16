@@ -31,8 +31,8 @@ import { useRouter } from "next/navigation";
 import { paths } from "@/app/paths";
 
 interface AddTeachingSecondProps {
-  switchPage: (value: Boolean) => void;
-  firstPageEnded: Boolean;
+  switchPage: (value: boolean) => void;
+  firstPageEnded: boolean;
 }
 
 const AddTeachingSecond = (props: AddTeachingSecondProps) => {

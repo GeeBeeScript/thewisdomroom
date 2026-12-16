@@ -8,7 +8,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { getTranslations } from "next-intl/server";
+import { useTranslations } from "next-intl";
 import Link from "next/link";
 
 interface ViewTeachingsItemProps {
@@ -39,8 +39,8 @@ function limitWords(text: string, maxWords: number) {
   return text;
 }
 
-const ViewTeachingsItem = async ({ id, title, description, mainContent, bannerColour }: ViewTeachingsItemProps) => {
-  const t = await getTranslations("QuestionsComp")
+const ViewTeachingsItem = ({ id, title, description, mainContent, bannerColour }: ViewTeachingsItemProps) => {
+  const t = useTranslations("QuestionsComp")
   return (
     <Card
       className="
@@ -62,8 +62,8 @@ const ViewTeachingsItem = async ({ id, title, description, mainContent, bannerCo
       </CardHeader>
 
       <CardFooter className="w-full">
-        <Button className="w-full">
-          <Link href={paths.main.viewTeaching(id)} className="w-full">{t('openTeaching')}</Link>
+        <Button asChild className="w-full">
+          <Link href={paths.main.viewTeaching(id)}>{t('openTeaching')}</Link>
         </Button>
       </CardFooter>
     </Card>

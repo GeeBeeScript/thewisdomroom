@@ -45,8 +45,8 @@ const LoginSection = () => {
       // console.log(response)
       emailInputRef.current.value = "";
       passwordInputRef.current.value = "";
-    } catch (error: any) {
-      console.log(error.message);
+    } catch (error) {
+      console.log(error instanceof Error ? error.message : error);
     }
   };
 

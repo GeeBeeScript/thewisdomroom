@@ -24,7 +24,7 @@ interface AuthContextType {
   user: User | null;
   googleSignIn: () => Promise<void>;
   logOut: () => Promise<void>;
-  isLoading: Boolean | null;
+  isLoading: boolean | null;
   adminLogoutHandler: () => void;
   logTeacherIn: () => void;
   verifyTeacherStatus: () => boolean;
@@ -41,7 +41,7 @@ interface AuthContextProviderProps {
 
 export const AuthContextProvider = ({ children }: AuthContextProviderProps) => {
   const [user, setUser] = useState<User | null>(null);
-  const [isLoading, setIsLoading] = useState<Boolean | null>(true);
+  const [isLoading, setIsLoading] = useState<boolean | null>(true);
   const router = useRouter();
   // console.log("user ", user, isLoading);
 
@@ -121,7 +121,6 @@ export const AuthContextProvider = ({ children }: AuthContextProviderProps) => {
     return userIsAdmin
   };
   useEffect(() => {
-    setIsLoading(true);
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
       setIsLoading(false);

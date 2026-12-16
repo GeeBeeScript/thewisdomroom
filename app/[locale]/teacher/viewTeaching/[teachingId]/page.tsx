@@ -4,11 +4,10 @@ import { use, useState, useEffect } from "react";
 
 import { getTeaching } from "@/actions/teaching-actions";
 import { Separator } from "@/components/ui/separator";
-import MainFooter from "@/app/main/[components]/MainFooter";
+import MainFooter from "@/app/[locale]/main/[components]/MainFooter";
 import TeacherNavigation from "@/components/TeacherNavigation";
-import AskAQuestion from "@/app/main/[components]/AskAQuestion";
 import { Spinner } from "@/components/ui/spinner";
-import CommentSection from "@/app/main/[components]/CommentSection";
+import CommentSection from "@/app/[locale]/main/[components]/CommentSection";
 
 interface particularTeachingItem {
   id: string;
@@ -33,7 +32,6 @@ interface viewTeachingPageProps {
 
 const ViewTeachingPage = ({ params }: viewTeachingPageProps) => {
   const { tag, teachingId } = use(params);
-  let particularTeaching: particularTeachingItem | null;
 
   const [error, setError] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(true);
@@ -43,7 +41,7 @@ const ViewTeachingPage = ({ params }: viewTeachingPageProps) => {
   useEffect(() => {
     const getField = async () => {
       setLoading(true);
-      particularTeaching = await getTeaching(teachingId);
+      const particularTeaching = await getTeaching(teachingId);
       setLoading(false);
 
       if (!particularTeaching) {
@@ -54,7 +52,7 @@ const ViewTeachingPage = ({ params }: viewTeachingPageProps) => {
     };
 
     getField();
-  }, []);
+  }, [teachingId]);
 
   return (
     <main className="min-h-screen flex flex-col items-center gap-10">

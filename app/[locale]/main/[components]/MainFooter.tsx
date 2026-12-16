@@ -1,10 +1,10 @@
 import Link from 'next/link'
 import LogoutLink from './LogoutLink'
 import { paths } from '@/app/paths'
-import { getTranslations } from 'next-intl/server'
+import { useTranslations } from 'next-intl'
 
-const MainFooter = async () => {
-  const t = await getTranslations("FooterComp")
+const MainFooter = () => {
+  const t = useTranslations("FooterComp")
   return (
     <footer className='bg-zinc-950 text-white px-5 py-3 w-full mt-10'>
       <div className='mx-auto flex flex-col justify-between items-center gap-5 py-3 max-w-200 mb-5'>

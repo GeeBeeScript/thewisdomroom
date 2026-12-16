@@ -41,6 +41,7 @@ const SearchPage = ({ isOpen, onClose }: SearchPageProps) => {
 }, [isOpen]);
 
   useEffect(() => {
+    if (!isOpen) return
     const searchTeaching = async () => {
       const searchFields = await getTeachingsTitleandDesc()
       setSearchStore(searchFields)
@@ -49,9 +50,9 @@ const SearchPage = ({ isOpen, onClose }: SearchPageProps) => {
   }, [isOpen])
 
   const onSearch = (text: string) => {
-    const regExpSearchInput = new RegExp(text, "i")
+    const query = text.toLowerCase()
     const filteredSearch = searchStore?.filter((item) => (
-      item.title.search(regExpSearchInput) !== -1 || item.description.search(regExpSearchInput) !== -1
+      item.title.toLowerCase().includes(query) || item.description.toLowerCase().includes(query)
     ))
 
     if (!filteredSearch) return
@@ -91,7 +92,7 @@ const SearchPage = ({ isOpen, onClose }: SearchPageProps) => {
         aria-label="Main navigation menu"
       >
         {/* Header Section */}
-        <form className="gap-5 py-4 border-b w-full bg-white">
+        <form onSubmit={(e) => e.preventDefault()} className="gap-5 py-4 border-b w-full bg-white">
           <div className="w-full flex items-center gap-4 max-w-290 mx-auto px-2">
             <div className="cursor-pointer" onClick={onClose}>
               <ArrowLeft className="text-gray-500 size-6" />
@@ -146,8 +147,10 @@ const SearchPage = ({ isOpen, onClose }: SearchPageProps) => {
                     </div>
                 </div>
               
-                <Button size="icon" className="px-2 py-2 rounded-md bg-gray-300/20">
+                <Button asChild size="icon" className="px-2 py-2 rounded-md bg-gray-300/20">
+                  <span>
                     <SquareArrowOutUpRightIcon className="size-6 text-gray-500"/>
+                  </span>
                 </Button>
                 {/* {item.label} */}
               </Link>

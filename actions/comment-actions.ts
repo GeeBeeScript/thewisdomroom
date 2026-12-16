@@ -40,7 +40,7 @@ export const updateComment = async(teachingId: string, userId: string, comment: 
 
     const usersComments = (teaching?.usersComments as unknown as UserComment[]) ?? []
 
-    const updated = usersComments.map((item: any) => {
+    const updated = usersComments.map((item: UserComment) => {
         if (item.userid === userId) {
             return {...item, usercomment: comment}
         } else {
@@ -52,7 +52,7 @@ export const updateComment = async(teachingId: string, userId: string, comment: 
             id: teachingId
         },
         data: {
-            usersComments: updated
+            usersComments: updated as unknown as Prisma.InputJsonValue
         }
     })
 }

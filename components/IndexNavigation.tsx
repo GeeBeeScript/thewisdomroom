@@ -74,19 +74,20 @@ const IndexNavigation = () => {
 
         <li className="flex justify-between items-center max-md:gap-2 gap-5 font-fira">
           <div className="flex gap-2 max-lg:hidden">
-            <Link href={paths.main.aboutUsPage()}>
-              <Button variant="link" className="cursor-pointer">
+            <Button asChild variant="link" className="cursor-pointer">
+              <Link href={paths.main.aboutUsPage()}>
                {t('aboutUs')}
-              </Button>
-            </Link>
-            <Link href={paths.loginPage()}>
-              <Button
-                variant="outline"
-                className="cursor-pointer bg-zinc-950 text-white px-5"
-              >
+              </Link>
+            </Button>
+            <Button
+              asChild
+              variant="outline"
+              className="cursor-pointer bg-zinc-950 text-white px-5"
+            >
+              <Link href={paths.loginPage()}>
                 {t('signUp')}
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </div>
           <div className="cursor-pointer max-lg:hidden ">
             <Search className="max-sm:size-6" onClick={onOpenSearch} />

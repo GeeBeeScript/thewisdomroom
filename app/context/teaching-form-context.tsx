@@ -8,7 +8,7 @@ import {
 } from "react";
 
 interface TeacherFormType {
-  isPosted: Boolean | null;
+  isPosted: boolean | null;
   postInitialContent: ({
     title,
     imageUrl,
@@ -58,7 +58,7 @@ interface TeachingFormData {
 export const TeacherFormContextProvider = ({
   children,
 }: TeacherFormContextProviderProps) => {
-  const [isPosted, setIsPosted] = useState<Boolean | null>(null);
+  const [isPosted, setIsPosted] = useState<boolean | null>(null);
   const [postContent, setPostContent] = useState<Partial<TeachingFormData>>({});
 
   const postInitialContent = ({

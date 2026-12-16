@@ -17,7 +17,7 @@ import { Input } from "@/components/ui/input";
 
 import { Textarea } from "@/components/ui/textarea";
 import { MoveRight } from "lucide-react";
-import { redirect } from "next/navigation";
+import { useRouter } from "next/navigation";
 
 import { useRef, useState } from "react";
 import { SELECTOPTIONS } from "../../new-question/page";
@@ -29,8 +29,8 @@ function randomHexColor(): string {
 }
 
 interface AddTeachingFirstProps {
-  switchPage: (value: Boolean) => void;
-  firstPageEnded: Boolean;
+  switchPage: (value: boolean) => void;
+  firstPageEnded: boolean;
 }
 
 const AddTeachingFirst = (props: AddTeachingFirstProps) => {
@@ -40,6 +40,7 @@ const AddTeachingFirst = (props: AddTeachingFirstProps) => {
   const descriptionRef = useRef<HTMLInputElement>(null);
   const [checked, setChecked] = useState<boolean>(true);
   const [priorityValue, setPriorityValue] = useState<number>(2);
+  const router = useRouter();
 
   // console.log(props.firstPageEnded)
 
@@ -47,8 +48,8 @@ const AddTeachingFirst = (props: AddTeachingFirstProps) => {
     setPriorityValue(+e.target.value);
   };
 
-  const handleFileChange = (event: any) => {
-    setImageFile(event?.target.files[0]);
+  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setImageFile(event.target.files?.[0] ?? null);
   };
 
   const onProceedClickHandler = () => {
@@ -68,7 +69,7 @@ const AddTeachingFirst = (props: AddTeachingFirstProps) => {
   };
 
   const onCloseHandler = () => {
-    redirect(paths.teacher.teacherPage());
+    router.push(paths.teacher.teacherPage());
   };
 
   return (
@@ -140,7 +141,7 @@ const AddTeachingFirst = (props: AddTeachingFirstProps) => {
                     htmlFor="checkout-7j9-same-as-shipping-wgm"
                     className="font-normal"
                   >
-                    Set as Today's Word
+                    Set as Today&apos;s Word
                   </FieldLabel>
                 </Field>
               </FieldGroup>

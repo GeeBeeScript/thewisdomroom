@@ -13,9 +13,9 @@ import MainFooter from "../../main/[components]/MainFooter"
 const NewTeaching = () => {
     const { verifyTeacherStatus } = UserAuth()
 
-  const [firstPageEnded, setFirstPageEnded] = useState<Boolean>(false)
+  const [firstPageEnded, setFirstPageEnded] = useState<boolean>(false)
   
-  const pageSwitchHandler = (value: Boolean) => {
+  const pageSwitchHandler = (value: boolean) => {
     setFirstPageEnded(value)
   }
 

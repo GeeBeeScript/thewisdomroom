@@ -11,6 +11,7 @@ import {
 import { Input } from "@/components/ui/input";
 import Image from "next/image";
 import { UserAuth } from "@/app/context/auth-context";
+import { updateProfile } from "firebase/auth";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { paths } from "@/app/paths";
@@ -19,6 +20,7 @@ import { useTranslations } from "next-intl";
 
 const SignupSection = () => {
   const { user, googleSignIn, logOut, emailPasswordSignup } = UserAuth();
+  const nameInputRef = useRef<HTMLInputElement | null>(null)
   const emailInputRef = useRef<HTMLInputElement | null>(null)
   const passwordInputRef = useRef<HTMLInputElement | null>(null)
   const router = useRouter();
@@ -37,13 +39,18 @@ const SignupSection = () => {
   const emailPasswordSignUpHandler = async () => {
    if (!emailInputRef.current?.value || !passwordInputRef.current?.value) return
 
+    const displayName = nameInputRef.current?.value.trim()
+
     try {
       const response = await emailPasswordSignup(emailInputRef.current?.value, passwordInputRef.current?.value)
+      if (displayName) {
+        await updateProfile(response, { displayName })
+      }
       console.log(response)
       emailInputRef.current.value = ""
       passwordInputRef.current.value = ""
-    } catch(error: any) {
-      console.log(error.message)
+    } catch(error) {
+      console.log(error instanceof Error ? error.message : error)
     }
   }
 
@@ -72,7 +79,7 @@ const SignupSection = () => {
       <FieldGroup className="space-y-1 gap-3 sm:max-2xl:gap-4">
         <Field>
           <FieldLabel htmlFor="name">{t('name')}</FieldLabel>
-          <Input id="name" type="name" placeholder={t('nameExample')} />
+          <Input id="name" type="text" placeholder={t('nameExample')} ref={nameInputRef} />
           <FieldDescription>
             {t('chooseUniqueName')}
           </FieldDescription>

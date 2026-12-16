@@ -21,7 +21,7 @@ import {
 export function WordSection() {
   return (
     <section className="w-full my-2 py-2 px-3 sm:max-2xl:px-0 flex flex-col justify-between start">
-      <div className="w-full font-bold text-[1.1rem] md:px-5">Today's Word</div>
+      <div className="w-full font-bold text-[1.1rem] md:px-5">Today&apos;s Word</div>
       <Card className="w-full sm:max-2xl:w-[95%] sm:max-2xl:mx-auto my-3 bg-linear-to-br from-gray-50 to-gray-100">
         <CardHeader>
           <CardTitle>The Word, understood</CardTitle>

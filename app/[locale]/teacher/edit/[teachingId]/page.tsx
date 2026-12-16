@@ -1,7 +1,7 @@
 "use client";
 
 import TeacherNavigation from "@/components/TeacherNavigation";
-import MainFooter from "@/app/main/[components]/MainFooter";
+import MainFooter from "@/app/[locale]/main/[components]/MainFooter";
 
 import {
   Field,
@@ -66,7 +66,6 @@ function randomHexColor(): string {
 
 const EditTeaching = ({ params }: editPageProps) => {
   const { tag, teachingId } = use(params);
-  let particularTeaching: particularTeachingItem | null;
 
   const [imageFile, setImageFile] = useState<File | null>(null);
   const titleRef = useRef<HTMLInputElement>(null);
@@ -87,8 +86,8 @@ const EditTeaching = ({ params }: editPageProps) => {
     setPriorityValue(+e.target.value);
   };
 
-  const handleFileChange = (event: any) => {
-    setImageFile(event?.target.files[0]);
+  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setImageFile(event.target.files?.[0] ?? null);
   };
 
   const teachingEditHandler = async () => {
@@ -118,7 +117,7 @@ const EditTeaching = ({ params }: editPageProps) => {
   useEffect(() => {
     const getField = async () => {
       setLoading(true);
-      particularTeaching = await getTeaching(teachingId);
+      const particularTeaching = await getTeaching(teachingId);
       setLoading(false);
 
       if (!particularTeaching) {
@@ -126,10 +125,11 @@ const EditTeaching = ({ params }: editPageProps) => {
         return;
       }
       setTeachingItems(particularTeaching);
+      setPriorityValue(particularTeaching.priorityRank ?? 2);
     };
 
     getField();
-  }, []);
+  }, [teachingId]);
 
   console.log(`error: ${error}`);
 
@@ -223,7 +223,7 @@ const EditTeaching = ({ params }: editPageProps) => {
                           htmlFor="checkout-7j9-same-as-shipping-wgm"
                           className="font-normal"
                         >
-                          Set as Today's Word
+                          Set as Today&apos;s Word
                         </FieldLabel>
                       </Field>
                     </FieldGroup>

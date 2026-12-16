@@ -299,8 +299,8 @@ const MainTopicsSection = () => {
               )}
             </div>
             <div className="my-3">
-              <Button className="px-7">
-                <Link href={paths.main.viewTeachings()} className="w-full">
+              <Button asChild className="px-7">
+                <Link href={paths.main.viewTeachings()}>
                   {t('exploreQuestions')}
                 </Link>
               </Button>

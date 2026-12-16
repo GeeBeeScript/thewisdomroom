@@ -3,15 +3,16 @@
 import { UserAuth } from "@/app/context/auth-context";
 import { paths } from "@/app/paths";
 import { useTranslations } from "next-intl";
-import { redirect } from "next/navigation";
+import { useRouter } from "next/navigation";
 
 const LogoutLink = () => {
   const { logOut } = UserAuth();
+  const router = useRouter();
 
-  const logUserOut = () => {
-    logOut();
+  const logUserOut = async () => {
+    await logOut();
     localStorage.removeItem("adminStatus");
-    redirect(paths.loginPage())
+    router.push(paths.loginPage())
   };
 
   const t = useTranslations("FooterComp")

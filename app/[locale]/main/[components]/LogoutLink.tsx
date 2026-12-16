@@ -20,7 +20,7 @@ const LogoutLink = () => {
   return (
     <button
       onClick={logUserOut}
-      className="hover:text-gray-500 transition-all duration-100 ease-in pointer"
+      className="hover:text-white transition-colors cursor-pointer"
     >
       {t('logOut')}
     </button>

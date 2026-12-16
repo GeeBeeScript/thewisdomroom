@@ -48,10 +48,10 @@ const ViewTeachingsItem = ({ id, title, description, mainContent, bannerColour }
         max-[300px]:w-65 w-72
         shrink-0
         sm:w-full sm:shrink
-        flex flex-col justify-between items-center
+        flex flex-col justify-between items-center overflow-hidden pt-0 transition-shadow hover:shadow-md
       "
     >
-      <div style={{ backgroundColor: bannerColour ? bannerColour : "pink" }} className="w-full h-25"></div>
+      <div style={{ backgroundColor: bannerColour ? bannerColour : "pink" }} className="w-full h-20"></div>
 
       <CardHeader className="w-full">
         <CardAction />

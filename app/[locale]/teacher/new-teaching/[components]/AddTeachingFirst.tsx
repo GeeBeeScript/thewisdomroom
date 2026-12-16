@@ -1,6 +1,5 @@
 "use client";
 
-import { UserAuth } from "@/app/context/auth-context";
 import { TeacherForm } from "@/app/context/teaching-form-context";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -9,19 +8,15 @@ import {
   FieldDescription,
   FieldGroup,
   FieldLabel,
-  FieldLegend,
-  FieldSeparator,
-  FieldSet,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-
-import { Textarea } from "@/components/ui/textarea";
 import { MoveRight } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 import { useRef, useState } from "react";
 import { SELECTOPTIONS } from "../../new-question/page";
 import { paths } from "@/app/paths";
+import { FormCard, selectClassName } from "../../[components]/TeacherUi";
 
 function randomHexColor(): string {
   const randomNumber = Math.floor(Math.random() * 0xffffff);
@@ -35,14 +30,12 @@ interface AddTeachingFirstProps {
 
 const AddTeachingFirst = (props: AddTeachingFirstProps) => {
   const [imageFile, setImageFile] = useState<File | null>(null);
-  const { isPosted, postInitialContent } = TeacherForm();
+  const { postInitialContent } = TeacherForm();
   const titleRef = useRef<HTMLInputElement>(null);
   const descriptionRef = useRef<HTMLInputElement>(null);
   const [checked, setChecked] = useState<boolean>(true);
   const [priorityValue, setPriorityValue] = useState<number>(2);
   const router = useRouter();
-
-  // console.log(props.firstPageEnded)
 
   const onSelectOptionChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     setPriorityValue(+e.target.value);
@@ -73,130 +66,102 @@ const AddTeachingFirst = (props: AddTeachingFirstProps) => {
   };
 
   return (
-    <section
-      className={`w-[85%] sm:max-2xl:w-[80%] my-5 flex justify-center items-center transition-all duration-500 ease-in-out
-        ${
-          !props.firstPageEnded
-            ? "translate-x-0 opacity-100 pointer-events-auto"
-            : "-translate-x-full opacity-0 pointer-events-none hidden"
-        }`}
+    <div
+      className={`w-full transition-all duration-500 ease-in-out ${
+        !props.firstPageEnded ? "opacity-100" : "hidden opacity-0"
+      }`}
     >
-      <div className="w-full max-w-md">
-        <form>
+      <FormCard
+        title="Set Details"
+        description="The title and description appear on the teaching cards across the site."
+      >
+        <form onSubmit={(e) => e.preventDefault()}>
           <FieldGroup>
-            <FieldSet>
-              <FieldLegend className="w-full text-center">
-                Set Details
-              </FieldLegend>
-              <FieldGroup>
-                <Field>
-                  <FieldLabel htmlFor="checkout-7j9-card-name-43j">
-                    Title
-                  </FieldLabel>
-                  <Input
-                    id="checkout-7j9-card-name-43j"
-                    placeholder="e.g, The Meaning of Man "
-                    ref={titleRef}
-                    required
-                  />
-                </Field>
-                <Field>
-                  <FieldLabel htmlFor="checkout-7j9-card-number-uw1">
-                    Thumbnail
-                  </FieldLabel>
-                  <Input
-                    id="checkout-7j9-card-number-uw1"
-                    required
-                    type="file"
-                    onChange={handleFileChange}
-                  />
-                  <FieldDescription>
-                    Your image will be displayed as the banner for this teaching
-                  </FieldDescription>
-                </Field>
-                <Field>
-                  <FieldLabel htmlFor="checkout-7j9-card-number-uw1">
-                    Description
-                  </FieldLabel>
-                  <Input
-                    id="checkout-7j9-card-number-uw1"
-                    placeholder="A brief description of This Teaching"
-                    ref={descriptionRef}
-                    required
-                  />
-                </Field>
-              </FieldGroup>
-            </FieldSet>
-            <FieldSeparator />
-            <FieldSet>
-              <FieldGroup>
-                <Field orientation="horizontal" className="pl-1">
-                  <Checkbox
-                    id="checkout-7j9-same-as-shipping-wgm"
-                    defaultChecked
-                    checked={checked}
-                    onCheckedChange={(value) => setChecked(!!value)}
-                  />
-                  <FieldLabel
-                    htmlFor="checkout-7j9-same-as-shipping-wgm"
-                    className="font-normal"
-                  >
-                    Set as Today&apos;s Word
-                  </FieldLabel>
-                </Field>
-              </FieldGroup>
-            </FieldSet>
+            <Field>
+              <FieldLabel htmlFor="new-teaching-title">Title</FieldLabel>
+              <Input
+                id="new-teaching-title"
+                placeholder="e.g, The Meaning of Man "
+                ref={titleRef}
+                required
+              />
+            </Field>
+            <Field>
+              <FieldLabel htmlFor="new-teaching-description">Description</FieldLabel>
+              <Input
+                id="new-teaching-description"
+                placeholder="A brief description of This Teaching"
+                ref={descriptionRef}
+                required
+              />
+            </Field>
+            <Field>
+              <FieldLabel htmlFor="new-teaching-thumbnail">Thumbnail</FieldLabel>
+              <Input
+                id="new-teaching-thumbnail"
+                type="file"
+                accept="image/*"
+                onChange={handleFileChange}
+                className="cursor-pointer"
+              />
+              <FieldDescription>
+                {imageFile
+                  ? `Selected: ${imageFile.name}`
+                  : "Your image will be displayed as the banner for this teaching"}
+              </FieldDescription>
+            </Field>
 
-            <FieldSet>
-              <FieldGroup>
-                <Field>
-                  <FieldLabel htmlFor="checkout-7j9-question-link">
-                    Display Priority
-                  </FieldLabel>
-                  <div>
-                    <select
-                      value={priorityValue}
-                      onChange={onSelectOptionChange}
-                      className="border border-zinc-400 px-2 py-3 rounded-sm"
-                    >
-                      {SELECTOPTIONS.map(({ priority, priorityRank }) => (
-                        <option key={priorityRank} value={priorityRank}>
-                          {priority}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                </Field>
-              </FieldGroup>
-            </FieldSet>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 rounded-lg bg-gray-200/40 p-4">
+              <Field>
+                <FieldLabel htmlFor="new-teaching-priority">Display Priority</FieldLabel>
+                <select
+                  id="new-teaching-priority"
+                  value={priorityValue}
+                  onChange={onSelectOptionChange}
+                  className={`${selectClassName} bg-white`}
+                >
+                  {SELECTOPTIONS.map(({ priority, priorityRank }) => (
+                    <option key={priorityRank} value={priorityRank}>
+                      {priority}
+                    </option>
+                  ))}
+                </select>
+              </Field>
+              <Field orientation="horizontal" className="sm:self-end sm:h-9">
+                <Checkbox
+                  id="new-teaching-todays-word"
+                  checked={checked}
+                  onCheckedChange={(value) => setChecked(!!value)}
+                  className="bg-white"
+                />
+                <FieldLabel htmlFor="new-teaching-todays-word" className="font-normal">
+                  Set as Today&apos;s Word
+                </FieldLabel>
+              </Field>
+            </div>
 
-            <Field
-              orientation="horizontal"
-              className="w-full flex justify-between items-center px-5"
-            >
-              <Button
-                type="submit"
-                className="w-[40%]"
-                onClick={onProceedClickHandler}
-              >
-                Proceed{" "}
-                <span>
-                  <MoveRight />
-                </span>
-              </Button>
+            <div className="flex flex-col-reverse sm:flex-row sm:justify-between gap-3 pt-2">
               <Button
                 variant="outline"
                 type="button"
-                className="w-[40%]"
+                className="sm:w-36"
                 onClick={onCloseHandler}
               >
                 Cancel
               </Button>
-            </Field>
+              <Button
+                type="button"
+                className="sm:w-36"
+                onClick={onProceedClickHandler}
+              >
+                Proceed
+                <MoveRight />
+              </Button>
+            </div>
           </FieldGroup>
         </form>
-      </div>
-    </section>
+      </FormCard>
+    </div>
   );
 };
 

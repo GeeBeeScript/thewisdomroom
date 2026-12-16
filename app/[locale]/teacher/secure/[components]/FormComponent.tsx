@@ -9,7 +9,7 @@ import {
   FieldSet,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { useRouter, redirect } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { UserAuth } from "@/app/context/auth-context";
 import { paths } from "@/app/paths";
@@ -31,10 +31,11 @@ const FormComponent = () => {
   });
   const { user, isLoading } = UserAuth();
 
-  if (!user && !isLoading) {
-      redirect(paths.loginPage());
+  useEffect(() => {
+    if (!user && !isLoading) {
+      router.push(paths.loginPage());
     }
-
+  }, [user, isLoading, router]);
 
   useEffect(() => {
     const userIsAdmin = JSON.parse(

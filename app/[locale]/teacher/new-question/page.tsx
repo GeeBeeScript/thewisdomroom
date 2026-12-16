@@ -6,9 +6,6 @@ import {
   FieldDescription,
   FieldGroup,
   FieldLabel,
-  FieldLegend,
-  FieldSeparator,
-  FieldSet,
 } from "@/components/ui/field";
 import {
   AlertDialog,
@@ -31,6 +28,8 @@ import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { addQuestion } from "@/actions/teaching-actions";
 import { paths } from "@/app/paths";
+import MainFooter from "../../main/[components]/MainFooter";
+import { FormCard, TeacherPageHeader, selectClassName } from "../[components]/TeacherUi";
 
 export const SELECTOPTIONS = [
   {
@@ -100,97 +99,79 @@ const NewQuestion = () => {
   };
 
   return (
-    <main className="min-h-screen w-full flex flex-col items-center gap-10 bg-gray-50">
+    <main className="min-h-screen w-full flex flex-col font-manrope">
       <TeacherNavigation />
-      <section className="relative flex-1 px-5 mx-auto mb-10 w-[90%] sm:w-[70%] flex flex-col items-center">
-        <h1 className="w-full flex justify-center items-center font-bold text-2xl text-[#555] mb-5">
-          Add a Question
-        </h1>
-        <section className="w-full">
-          <form>
+      <div className="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-10 flex flex-col gap-8">
+        <TeacherPageHeader
+          backHref={paths.teacher.teacherPage()}
+          eyebrow="New question"
+          title="Add a Question"
+          description="Questions appear in the Popular Questions list on the home page and on the Questions page, ordered by priority."
+        />
+        <FormCard title="Values" description="Title, content and link ID are all required.">
+          <form onSubmit={(e) => e.preventDefault()}>
             <FieldGroup>
-              <FieldSet>
-                <FieldLegend className="w-full text-center">Values</FieldLegend>
-              </FieldSet>
-              <FieldSeparator />
+              <Field>
+                <FieldLabel htmlFor="new-question-title">Title</FieldLabel>
+                <Input
+                  id="new-question-title"
+                  placeholder="e.g, Who is Man?"
+                  ref={titleRef}
+                  required
+                />
+              </Field>
 
-              <FieldSet>
-                <FieldGroup>
-                  <Field>
-                    <FieldLabel htmlFor="checkout-7j9-question-title">
-                      Title
-                    </FieldLabel>
-                    <Input
-                      id="checkout-7j9-question-title"
-                      placeholder="e.g, Who is Man?"
-                      ref={titleRef}
-                      required
-                    />
-                  </Field>
-                </FieldGroup>
-              </FieldSet>
+              <Field>
+                <FieldLabel htmlFor="new-question-content">Content</FieldLabel>
+                <Textarea
+                  id="new-question-content"
+                  placeholder="Man became three in Genesis 2:7 ..."
+                  className="resize-y min-h-60 max-h-[60vh] overflow-y-auto leading-7"
+                  ref={contentRef}
+                  required
+                />
+              </Field>
 
-              <FieldSet>
-                <FieldGroup>
-                  <Field>
-                    <FieldLabel htmlFor="checkout-7j9-question-content">
-                      Content
-                    </FieldLabel>
-                    <Textarea
-                      id="checkout-7j9-question-content"
-                      placeholder="Man became three in Genesis 2:7 ..."
-                      className="resize-none min-h-75 font-mono"
-                      ref={contentRef}
-                    />
-                  </Field>
-                </FieldGroup>
-              </FieldSet>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 rounded-lg bg-gray-200/40 p-4">
+                <Field>
+                  <FieldLabel htmlFor="new-question-link">Link Id</FieldLabel>
+                  <Input
+                    id="new-question-link"
+                    className="font-mono bg-white"
+                    ref={linkIdRef}
+                    required
+                  />
+                  <FieldDescription>The ID of the related teaching.</FieldDescription>
+                </Field>
+                <Field>
+                  <FieldLabel htmlFor="new-question-priority">Display Priority</FieldLabel>
+                  <select
+                    id="new-question-priority"
+                    value={priorityValue}
+                    onChange={onSelectOptionChange}
+                    className={`${selectClassName} bg-white`}
+                  >
+                    {SELECTOPTIONS.map(({ priority, priorityRank }) => (
+                      <option key={priorityRank} value={priorityRank}>
+                        {priority}
+                      </option>
+                    ))}
+                  </select>
+                </Field>
+              </div>
 
-              <FieldSet>
-                <FieldGroup>
-                  <Field>
-                    <FieldLabel htmlFor="checkout-7j9-question-link">
-                      Link Id
-                    </FieldLabel>
-                    <Input
-                      id="checkout-7j9-question-link"
-                      className="resize-none font-mono"
-                      ref={linkIdRef}
-                    />
-                  </Field>
-                </FieldGroup>
-              </FieldSet>
-
-              <FieldSet>
-                <FieldGroup>
-                  <Field>
-                    <FieldLabel htmlFor="checkout-7j9-question-link">
-                      Display Priority
-                    </FieldLabel>
-                    <div>
-                      <select
-                        value={priorityValue}
-                        onChange={onSelectOptionChange}
-                        className="border border-zinc-400 px-2 py-3 rounded-sm"
-                      >
-                        {SELECTOPTIONS.map(({ priority, priorityRank }) => (
-                          <option key={priorityRank} value={priorityRank}>
-                            {priority}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                  </Field>
-                </FieldGroup>
-              </FieldSet>
-
-              <Field
-                orientation="horizontal"
-                className="w-full flex justify-between items-center px-5"
-              >
+              <div className="flex flex-col-reverse sm:flex-row sm:justify-between gap-3 pt-2">
+                <Button
+                  variant="outline"
+                  type="button"
+                  className="sm:w-36"
+                  onClick={goBackHandler}
+                >
+                  Go Back
+                </Button>
                 <AlertDialog>
                   <AlertDialogTrigger asChild>
-                    <Button type="button" className="w-[45%]">
+                    <Button type="button" className="sm:w-36">
                       Submit
                     </Button>
                   </AlertDialogTrigger>
@@ -210,19 +191,12 @@ const NewQuestion = () => {
                     </AlertDialogFooter>
                   </AlertDialogContent>
                 </AlertDialog>
-                <Button
-                  variant="outline"
-                  type="button"
-                  className="w-[45%]"
-                  onClick={goBackHandler}
-                >
-                  Go Back
-                </Button>
-              </Field>
+              </div>
             </FieldGroup>
           </form>
-        </section>
-      </section>
+        </FormCard>
+      </div>
+      <MainFooter />
     </main>
   );
 };

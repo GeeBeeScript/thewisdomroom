@@ -49,7 +49,7 @@ const MainTeachingItem = ({ id, title, description, mainContent, bannerColour }:
         w-[230px]
         shrink-0
         md:w-full md:shrink
-        flex flex-col justify-between items-center
+        flex flex-col justify-between items-center overflow-hidden pt-0 transition-shadow hover:shadow-md
       "
     >
       {/* <img

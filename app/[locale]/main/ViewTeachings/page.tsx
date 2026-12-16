@@ -31,6 +31,7 @@ const ViewTeachings = () => {
   const [loading, setLoading] = useState<boolean>(true);
 
   const t = useTranslations("ViewTeachingPage")
+  const tList = useTranslations("QuestionsComp")
 
   useEffect(() => {
     const getTeaching = async () => {
@@ -52,6 +53,14 @@ const ViewTeachings = () => {
     <>
       <IndexNavigation />
       <section className="w-full flex-1 px-2 py-4 max-w-290 mx-auto font-manrope">
+        <div className="px-5 pt-4 pb-2 flex items-baseline gap-3">
+          <h1 className="font-bold font-hanken text-2xl text-[#222]">{tList('title')}</h1>
+          {!loading && !error && teachings && (
+            <span className="text-sm font-semibold text-[#666] bg-gray-100 border border-gray-200 rounded-full px-2.5 py-0.5">
+              {teachings.length}
+            </span>
+          )}
+        </div>
         {/* Scroll wrapper */}
         <div className="w-full my-2">
           <div

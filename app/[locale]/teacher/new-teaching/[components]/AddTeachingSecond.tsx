@@ -1,13 +1,9 @@
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
 import {
   Field,
   FieldDescription,
   FieldGroup,
   FieldLabel,
-  FieldLegend,
-  FieldSeparator,
-  FieldSet,
 } from "@/components/ui/field";
 
 import {
@@ -22,13 +18,14 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 
-
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 import { TeacherForm } from "@/app/context/teaching-form-context";
 import { useRef } from "react";
 import { useRouter } from "next/navigation";
 import { paths } from "@/app/paths";
+import { MoveLeft } from "lucide-react";
+import { FormCard } from "../../[components]/TeacherUi";
 
 interface AddTeachingSecondProps {
   switchPage: (value: boolean) => void;
@@ -36,7 +33,7 @@ interface AddTeachingSecondProps {
 }
 
 const AddTeachingSecond = (props: AddTeachingSecondProps) => {
-  const { isPosted, postSecondContent, submitPostContent } = TeacherForm()
+  const { postSecondContent, submitPostContent } = TeacherForm()
   const contentRef = useRef<HTMLTextAreaElement>(null)
   const commentRef = useRef<HTMLTextAreaElement>(null)
   const router = useRouter()
@@ -60,62 +57,51 @@ const AddTeachingSecond = (props: AddTeachingSecondProps) => {
     router.push(paths.teacher.teacherPage())
   };
   return (
-    <section
-      className={`w-[85%] sm:max-2xl:w-[80%] my-5 flex justify-center items-center animate-in slide-in-from-right-5 duration-300
-        ${
-          props.firstPageEnded
-            ? "translate-x-0 opacity-100 pointer-events-auto"
-            : "hidden translate-x-full opacity-0 pointer-events-none"
-        }`}
+    <div
+      className={`w-full animate-in fade-in slide-in-from-right-5 duration-300 ${
+        props.firstPageEnded ? "" : "hidden"
+      }`}
     >
-      <div className="w-full max-w-md">
-        <form>
+      <FormCard
+        title="Almost done..."
+        description="Add the full teaching. Line breaks are kept exactly as you type them."
+      >
+        <form onSubmit={(e) => e.preventDefault()}>
           <FieldGroup>
-            <FieldSet>
-              <FieldLegend className="w-full text-center">
-                Almost done...
-              </FieldLegend>
-            </FieldSet>
-            <FieldSeparator />
+            <Field>
+              <FieldLabel htmlFor="new-teaching-content">Content</FieldLabel>
+              <Textarea
+                id="new-teaching-content"
+                placeholder="Add your main content here"
+                className="resize-y min-h-75 max-h-[65vh] overflow-y-auto leading-7"
+                ref={contentRef}
+              />
+            </Field>
 
-            <FieldSet>
-              <FieldGroup>
-                <Field>
-                  <FieldLabel htmlFor="checkout-7j9-optional-comments">
-                    Content
-                  </FieldLabel>
-                  <Textarea
-                    id="checkout-7j9-optional-comments"
-                    placeholder="Add your main content here"
-                    className="resize-none min-h-75 font-mono"
-                    ref={contentRef}
-                  />
-                </Field>
-              </FieldGroup>
-            </FieldSet>
+            <Field>
+              <FieldLabel htmlFor="new-teaching-comments">Comments</FieldLabel>
+              <Textarea
+                id="new-teaching-comments"
+                placeholder="You can add any reminders to yourself here (only visible to you)"
+                className="resize-y min-h-24 bg-gray-200/40"
+                ref={commentRef}
+              />
+              <FieldDescription>Private note, shown only on your teacher pages.</FieldDescription>
+            </Field>
 
-            <FieldSet>
-              <FieldGroup>
-                <Field>
-                  <FieldLabel htmlFor="checkout-7j9-optional-comments">
-                    Comments
-                  </FieldLabel>
-                  <Textarea
-                    id="checkout-7j9-optional-comments"
-                    placeholder="You can add any reminders to yourself here (only visible to you)"
-                    className="resize-none"
-                    ref={commentRef}
-                  />
-                </Field>
-              </FieldGroup>
-            </FieldSet>
-            <Field
-              orientation="horizontal"
-              className="w-full flex justify-between items-center px-5"
-            >
+            <div className="flex flex-col-reverse sm:flex-row sm:justify-between gap-3 pt-2">
+              <Button
+                variant="outline"
+                type="button"
+                className="sm:w-36"
+                onClick={goBackHandler}
+              >
+                <MoveLeft />
+                Go Back
+              </Button>
               <AlertDialog>
                 <AlertDialogTrigger asChild>
-                  <Button type="button" className="w-[40%]" onClick={handleSecondPost}>
+                  <Button type="button" className="sm:w-36" onClick={handleSecondPost}>
                     Submit
                   </Button>
                 </AlertDialogTrigger>
@@ -135,19 +121,11 @@ const AddTeachingSecond = (props: AddTeachingSecondProps) => {
                   </AlertDialogFooter>
                 </AlertDialogContent>
               </AlertDialog>
-              <Button
-                variant="outline"
-                type="button"
-                className="w-[40%]"
-                onClick={goBackHandler}
-              >
-                Go Back
-              </Button>
-            </Field>
+            </div>
           </FieldGroup>
         </form>
-      </div>
-    </section>
+      </FormCard>
+    </div>
   );
 };
 

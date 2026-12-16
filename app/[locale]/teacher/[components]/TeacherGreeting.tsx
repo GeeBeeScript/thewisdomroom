@@ -2,8 +2,12 @@
 
 import { UserAuth } from "@/app/context/auth-context";
 import { paths } from "@/app/paths";
+import { Button } from "@/components/ui/button";
+import { MessageCircleQuestion, Plus } from "lucide-react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { TeacherPageHeader } from "./TeacherUi";
 
 const TeacherGreeting = () => {
   const { user, isLoading } = UserAuth();
@@ -26,60 +30,33 @@ const TeacherGreeting = () => {
   }, [user, userIsAdmin, isLoading, router]);
 
   return (
-    <section className="w-full my-3 py-2 px-3 sm:max-2xl:px-0 flex justify-start items-center text-[#333]">
-      <div className="font-bold text-[1.1rem]">
-        <span>Hi, </span> <span>{user?.displayName}</span>
-      </div>
-    </section>
+    <TeacherPageHeader
+      eyebrow="Teacher dashboard"
+      title={
+        <>
+          <span>Hi</span>
+          {user?.displayName && <span>, {user.displayName}</span>}
+        </>
+      }
+      description="Manage your teachings and questions, check what is live, and keep everything up to date."
+      actions={
+        <>
+          <Button asChild className="px-5">
+            <Link href={paths.teacher.newTeachingPage()}>
+              <Plus />
+              <span>Add Teaching</span>
+            </Link>
+          </Button>
+          <Button asChild variant="outline" className="px-5">
+            <Link href={paths.teacher.newQuestionPage()}>
+              <MessageCircleQuestion />
+              <span>Add Question</span>
+            </Link>
+          </Button>
+        </>
+      }
+    />
   );
 };
 
 export default TeacherGreeting;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// "use client";
-
-// import { UserAuth } from "@/app/context/auth-context";
-// import { useRouter, redirect } from "next/navigation";
-// import { useEffect } from "react";
-
-// const TeacherGreeting = () => {
-//   const { user, isLoading } = UserAuth();
-//   const userIsAdmin = JSON.parse(
-//     localStorage.getItem("adminStatus") ?? "false",
-//   );
-
-//   // useEffect(() => {
-//   //   if (!user && !isLoading) {
-//   //     router.push("/signup")
-//   //   }
-//   // }, [user, router])
-
-//   if (!user && !userIsAdmin && !isLoading) {
-//     redirect("/teacher/secure");
-//   }
-
-//   return (
-//     <section className="w-full my-3 py-2 px-3 sm:max-2xl:px-0 flex justify-start items-center text-[#333]">
-//       <div className="font-bold text-[1.1rem]">
-//         <span>Hi, </span> <span>{user?.displayName}</span>
-//       </div>
-//     </section>
-//   );
-// };
-
-// export default TeacherGreeting;

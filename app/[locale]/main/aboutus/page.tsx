@@ -11,28 +11,27 @@ const AboutUsPage = async () => {
     <>
       <IndexNavigation />
       <div className="flex-1 max-w-290 max-2xl:px-5 mx-auto w-full flex flex-col gap-5 items-center font-manrope">
-        <div className="w-full flex flex-col gap-5 my-5">
-          <h1 className="w-full text-center text-3xl font-bold font-fraunces">
+        <div className="w-full max-w-4xl flex flex-col gap-6 mt-8 mb-5">
+          <h1 className="w-full text-center text-3xl sm:text-4xl font-bold font-fraunces">
             TheWisdomRoom
           </h1>
-          <div className="flex justify-between items-center md:space-x-8 max-md:flex-col max-md:space-y-8">
-            <div className="max-sm:w-60 w-100 max-md:flex max-md:justify-center">
-              <Image
-                src="/icon.png"
-                width="100"
-                height="100"
-                alt="TheWisdomroom logo"
-              />
-            </div>
-            <div className="">
+          <div className="bg-gray-200/40 rounded-xl px-5 py-6 sm:px-8 sm:py-8 flex flex-col md:flex-row items-center md:items-start gap-6 md:gap-8">
+            <Image
+              src="/icon.png"
+              width="100"
+              height="100"
+              alt="TheWisdomroom logo"
+              className="shrink-0 rounded-lg shadow-sm"
+            />
+            <div className="leading-8 text-[#444]">
              <AboutUsContent />
             </div>
           </div>
         </div>
 
-        <div className="flex flex-col gap-6 w-full">
-          <h2 className="font-bold text-2xl w-full text-center">{t('links')}</h2>
-          <div className="w-full my-4 flex flex-col justify-between items-center space-y-7">
+        <div className="flex flex-col gap-6 w-full mb-6">
+          <h2 className="font-bold font-hanken text-2xl w-full text-center">{t('links')}</h2>
+          <div className="w-full my-4 flex flex-col sm:flex-row sm:flex-wrap justify-center items-center gap-5 sm:gap-4 [&>a]:transition-opacity [&>a:hover]:opacity-80">
             <Link
               href="https://youtube.com/@thewisdomroom?si=E9f7si1zQbI1P0El"
               className="flex justify-center items-center gap-2 px-4 rounded-[2rem] font-bold bg-red-300"

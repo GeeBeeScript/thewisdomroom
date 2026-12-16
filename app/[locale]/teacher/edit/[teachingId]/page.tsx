@@ -8,9 +8,6 @@ import {
   FieldDescription,
   FieldGroup,
   FieldLabel,
-  FieldLegend,
-  FieldSeparator,
-  FieldSet,
 } from "@/components/ui/field";
 
 import {
@@ -27,6 +24,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
+import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "sonner";
 
 import { useState, useRef, useEffect, use } from "react";
@@ -34,9 +32,16 @@ import { useState, useRef, useEffect, use } from "react";
 import { Textarea } from "@/components/ui/textarea";
 import { getTeaching, updateTeaching } from "@/actions/teaching-actions";
 import { useRouter } from "next/navigation";
-import { Spinner } from "@/components/ui/spinner";
 import { SELECTOPTIONS } from "../../new-question/page";
 import { paths } from "@/app/paths";
+import Link from "next/link";
+import { ExternalLink, Eye } from "lucide-react";
+import {
+  FormCard,
+  TeacherPageHeader,
+  formatDate,
+  selectClassName,
+} from "../../[components]/TeacherUi";
 
 interface editPageProps {
   params: Promise<{
@@ -45,27 +50,10 @@ interface editPageProps {
   }>;
 }
 
-interface particularTeachingItem {
-  id: string;
-  title: string;
-  image: string | null;
-  bannerColour: string | null;
-  description: string;
-  mainContent: string;
-  comment: string;
-  teacherId: string | null;
-  teacherName: string | null;
-  createdAt: Date;
-  updatedAt: Date;
-}
-
-function randomHexColor(): string {
-  const randomNumber = Math.floor(Math.random() * 0xffffff);
-  return `#${randomNumber.toString(16).padStart(6, "0")}`;
-}
+type particularTeachingItem = NonNullable<Awaited<ReturnType<typeof getTeaching>>>;
 
 const EditTeaching = ({ params }: editPageProps) => {
-  const { tag, teachingId } = use(params);
+  const { teachingId } = use(params);
 
   const [imageFile, setImageFile] = useState<File | null>(null);
   const titleRef = useRef<HTMLInputElement>(null);
@@ -95,7 +83,7 @@ const EditTeaching = ({ params }: editPageProps) => {
       id: teachingItems?.id,
       title: titleRef?.current?.value,
       description: descriptionRef?.current?.value,
-      image: titleRef?.current?.value,
+      image: teachingItems?.image ?? undefined,
       priority: SELECTOPTIONS.find(
         (item) => item.priorityRank === priorityValue,
       )?.priority,
@@ -131,204 +119,209 @@ const EditTeaching = ({ params }: editPageProps) => {
     getField();
   }, [teachingId]);
 
-  console.log(`error: ${error}`);
-
   return (
-    <main className="min-h-screen flex flex-col items-center gap-10">
+    <main className="min-h-screen flex flex-col font-manrope">
       <TeacherNavigation />
-      {error && !loading && (
-        <div className="flex-1 w-full h-full flex justify-center items-center">
-          <p>Item does not exist</p>
-        </div>
-      )}
-      {!error && loading && (
-        <div className="flex-1 w-full h-full flex justify-center items-center">
-          <p className="flex items-center gap-2 font-bold">
-            <span>Loading</span>{" "}
-            <span>
-              <Spinner />
-            </span>
-          </p>
-        </div>
-      )}
-      {!error && !loading && (
-        <section className="relative flex-1 w-full flex flex-col items-center">
-          <h1 className="w-full flex justify-center items-center font-bold text-2xl text-[#555] mb-5">
-            Edit Your Teaching
-          </h1>
+      <div className="flex-1 w-full max-w-290 mx-auto px-4 sm:px-6 py-8 sm:py-10 flex flex-col gap-8">
+        <TeacherPageHeader
+          backHref={paths.teacher.teacherPage()}
+          eyebrow="Edit teaching"
+          title={loading ? "Loading..." : teachingItems?.title ?? "Edit Your Teaching"}
+          actions={
+            teachingItems && (
+              <>
+                <Button asChild variant="outline" size="sm">
+                  <Link href={paths.teacher.viewTeachingPage(teachingItems.id)}>
+                    <Eye />
+                    <span>Preview</span>
+                  </Link>
+                </Button>
+                <Button asChild variant="ghost" size="sm">
+                  <Link href={paths.main.viewTeaching(teachingItems.id)}>
+                    <ExternalLink />
+                    <span>Public page</span>
+                  </Link>
+                </Button>
+              </>
+            )
+          }
+        />
 
-          <div
-            className={`w-[85%] sm:max-2xl:w-[80%] my-5 flex justify-center items-center`}
-          >
-            <div className="w-full max-w-md">
-              <form>
-                <FieldGroup>
-                  <FieldSet>
-                    <FieldLegend className="w-full text-center">
-                      Make Changes
-                    </FieldLegend>
-                    <FieldGroup>
-                      <Field>
-                        <FieldLabel htmlFor="checkout-7j9-card-name-43j">
-                          Title
-                        </FieldLabel>
-                        <Input
-                          id="checkout-7j9-card-name-43j"
-                          placeholder="e.g, The Meaning of Man "
-                          ref={titleRef}
-                          defaultValue={teachingItems?.title}
-                          required
-                        />
-                      </Field>
-                      <Field>
-                        <FieldLabel htmlFor="checkout-7j9-card-number-uw1">
-                          Thumbnail
-                        </FieldLabel>
-                        <Input
-                          id="checkout-7j9-card-number-uw1"
-                          required
-                          type="file"
-                          onChange={handleFileChange}
-                        />
-                        <FieldDescription>
-                          Your image will be displayed as the banner for this
-                          teaching
-                        </FieldDescription>
-                      </Field>
-                      <Field>
-                        <FieldLabel htmlFor="checkout-7j9-card-number-uw1">
-                          Description
-                        </FieldLabel>
-                        <Input
-                          id="checkout-7j9-card-number-uw1"
-                          placeholder="A brief description of This Teaching"
-                          ref={descriptionRef}
-                          defaultValue={teachingItems?.description}
-                          required
-                        />
-                      </Field>
-                    </FieldGroup>
-                  </FieldSet>
-                  <FieldSeparator />
-                  <FieldSet>
-                    <FieldGroup>
-                      <Field orientation="horizontal" className="pl-1">
-                        <Checkbox
-                          id="checkout-7j9-same-as-shipping-wgm"
-                          defaultChecked
-                          checked={checked}
-                          onCheckedChange={(value) => setChecked(!!value)}
-                        />
-                        <FieldLabel
-                          htmlFor="checkout-7j9-same-as-shipping-wgm"
-                          className="font-normal"
-                        >
-                          Set as Today&apos;s Word
-                        </FieldLabel>
-                      </Field>
-                    </FieldGroup>
-                  </FieldSet>
+        {error && !loading && (
+          <div className="bg-white rounded-xl border border-dashed border-gray-300 py-16 px-6 flex flex-col items-center text-center gap-3">
+            <p className="font-hanken font-bold text-lg text-[#333]">Item does not exist</p>
+            <Button variant="outline" onClick={goBackHandler}>
+              Back to dashboard
+            </Button>
+          </div>
+        )}
 
-                  <FieldSet>
-                    <FieldGroup>
-                      <Field>
-                        <FieldLabel htmlFor="checkout-7j9-question-link">
-                          Display Priority
-                        </FieldLabel>
-                        <div>
-                          <select
-                            value={priorityValue}
-                            onChange={onSelectOptionChange}
-                            className="border border-zinc-400 px-2 py-3 rounded-sm"
-                          >
-                            {SELECTOPTIONS.map(({ priority, priorityRank }) => (
-                              <option key={priorityRank} value={priorityRank}>
-                                {priority}
-                              </option>
-                            ))}
-                          </select>
-                        </div>
-                      </Field>
-                    </FieldGroup>
-                  </FieldSet>
-
-                  <FieldSet>
-                    <FieldGroup>
-                      <Field>
-                        <FieldLabel htmlFor="checkout-7j9-optional-comments">
-                          Content
-                        </FieldLabel>
-                        <Textarea
-                          id="checkout-7j9-optional-comments"
-                          placeholder="Add your main content here"
-                          className="resize-none min-h-75"
-                          defaultValue={teachingItems?.mainContent}
-                          ref={contentRef}
-                        />
-                      </Field>
-                    </FieldGroup>
-                  </FieldSet>
-
-                  <FieldSet>
-                    <FieldGroup>
-                      <Field>
-                        <FieldLabel htmlFor="checkout-7j9-optional-comments">
-                          Comments
-                        </FieldLabel>
-                        <Textarea
-                          id="checkout-7j9-optional-comments"
-                          placeholder="You can add any reminders to yourself here (only visible to you)"
-                          className="resize-none"
-                          defaultValue={teachingItems?.comment}
-                          ref={commentRef}
-                        />
-                      </Field>
-                    </FieldGroup>
-                  </FieldSet>
-                  <Field
-                    orientation="horizontal"
-                    className="w-full flex justify-between items-center px-5"
-                  >
-                    <Button
-                      variant="outline"
-                      type="button"
-                      className="w-[40%]"
-                      onClick={goBackHandler}
-                    >
-                      Go Back
-                    </Button>
-
-                    <AlertDialog>
-                      <AlertDialogTrigger asChild>
-                        <Button type="button" className="w-[40%]">
-                          Submit
-                        </Button>
-                      </AlertDialogTrigger>
-                      <AlertDialogContent>
-                        <AlertDialogHeader>
-                          <AlertDialogTitle>
-                            Are you sure you want to make these changes?
-                          </AlertDialogTitle>
-                          <AlertDialogDescription>
-                            This action cannot be undone and will permanently
-                            make modifications.
-                          </AlertDialogDescription>
-                        </AlertDialogHeader>
-                        <AlertDialogFooter>
-                          <AlertDialogCancel>Cancel</AlertDialogCancel>
-                          <AlertDialogAction onClick={teachingEditHandler}>
-                            Continue
-                          </AlertDialogAction>
-                        </AlertDialogFooter>
-                      </AlertDialogContent>
-                    </AlertDialog>
-                  </Field>
-                </FieldGroup>
-              </form>
+        {!error && loading && (
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_20rem] gap-6">
+            <div className="bg-white border rounded-xl p-6 space-y-5">
+              <Skeleton className="h-9 w-full" />
+              <Skeleton className="h-9 w-full" />
+              <Skeleton className="h-80 w-full" />
+            </div>
+            <div className="bg-white border rounded-xl p-6 space-y-4">
+              <Skeleton className="h-16 w-full" />
+              <Skeleton className="h-9 w-full" />
+              <Skeleton className="h-9 w-full" />
             </div>
           </div>
-        </section>
-      )}
+        )}
+
+        {!error && !loading && teachingItems && (
+          <form
+            onSubmit={(e) => e.preventDefault()}
+            className="grid grid-cols-1 lg:grid-cols-[1fr_20rem] gap-6 items-start"
+          >
+            <FormCard title="Make Changes" className="min-w-0">
+              <FieldGroup>
+                <Field>
+                  <FieldLabel htmlFor="edit-teaching-title">Title</FieldLabel>
+                  <Input
+                    id="edit-teaching-title"
+                    placeholder="e.g, The Meaning of Man "
+                    ref={titleRef}
+                    defaultValue={teachingItems.title}
+                    required
+                  />
+                </Field>
+                <Field>
+                  <FieldLabel htmlFor="edit-teaching-description">Description</FieldLabel>
+                  <Input
+                    id="edit-teaching-description"
+                    placeholder="A brief description of This Teaching"
+                    ref={descriptionRef}
+                    defaultValue={teachingItems.description}
+                    required
+                  />
+                </Field>
+                <Field>
+                  <FieldLabel htmlFor="edit-teaching-content">Content</FieldLabel>
+                  <Textarea
+                    id="edit-teaching-content"
+                    placeholder="Add your main content here"
+                    className="resize-y min-h-75 max-h-[70vh] overflow-y-auto leading-7"
+                    defaultValue={teachingItems.mainContent}
+                    ref={contentRef}
+                  />
+                </Field>
+                <Field>
+                  <FieldLabel htmlFor="edit-teaching-comments">Comments</FieldLabel>
+                  <Textarea
+                    id="edit-teaching-comments"
+                    placeholder="You can add any reminders to yourself here (only visible to you)"
+                    className="resize-y min-h-24 bg-gray-200/40"
+                    defaultValue={teachingItems.comment}
+                    ref={commentRef}
+                  />
+                  <FieldDescription>Private note, shown only on your teacher pages.</FieldDescription>
+                </Field>
+              </FieldGroup>
+            </FormCard>
+
+            <aside className="flex flex-col gap-4 lg:sticky lg:top-6">
+              <section className="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
+                <div
+                  className="h-14"
+                  style={{ backgroundColor: teachingItems.bannerColour || "pink" }}
+                />
+                <div className="p-5">
+                  <FieldGroup className="gap-5">
+                    <Field>
+                      <FieldLabel htmlFor="edit-teaching-priority">Display Priority</FieldLabel>
+                      <select
+                        id="edit-teaching-priority"
+                        value={priorityValue}
+                        onChange={onSelectOptionChange}
+                        className={selectClassName}
+                      >
+                        {SELECTOPTIONS.map(({ priority, priorityRank }) => (
+                          <option key={priorityRank} value={priorityRank}>
+                            {priority}
+                          </option>
+                        ))}
+                      </select>
+                    </Field>
+                    <Field orientation="horizontal">
+                      <Checkbox
+                        id="edit-teaching-todays-word"
+                        checked={checked}
+                        onCheckedChange={(value) => setChecked(!!value)}
+                      />
+                      <FieldLabel htmlFor="edit-teaching-todays-word" className="font-normal">
+                        Set as Today&apos;s Word
+                      </FieldLabel>
+                    </Field>
+                    <Field>
+                      <FieldLabel htmlFor="edit-teaching-thumbnail">Thumbnail</FieldLabel>
+                      <Input
+                        id="edit-teaching-thumbnail"
+                        type="file"
+                        accept="image/*"
+                        onChange={handleFileChange}
+                        className="cursor-pointer"
+                      />
+                      <FieldDescription>
+                        {imageFile
+                          ? `Selected: ${imageFile.name}`
+                          : "Your image will be displayed as the banner for this teaching"}
+                      </FieldDescription>
+                    </Field>
+                  </FieldGroup>
+                  <dl className="mt-5 pt-4 border-t border-gray-100 grid grid-cols-2 gap-3 text-xs">
+                    <div>
+                      <dt className="font-chivo font-bold uppercase tracking-wider text-[#888]">Created</dt>
+                      <dd className="text-[#444] mt-0.5">{formatDate(teachingItems.createdAt)}</dd>
+                    </div>
+                    <div>
+                      <dt className="font-chivo font-bold uppercase tracking-wider text-[#888]">Updated</dt>
+                      <dd className="text-[#444] mt-0.5">{formatDate(teachingItems.updatedAt)}</dd>
+                    </div>
+                  </dl>
+                </div>
+              </section>
+
+              <div className="flex flex-col gap-2">
+                <AlertDialog>
+                  <AlertDialogTrigger asChild>
+                    <Button type="button" className="w-full">
+                      Submit
+                    </Button>
+                  </AlertDialogTrigger>
+                  <AlertDialogContent>
+                    <AlertDialogHeader>
+                      <AlertDialogTitle>
+                        Are you sure you want to make these changes?
+                      </AlertDialogTitle>
+                      <AlertDialogDescription>
+                        This action cannot be undone and will permanently
+                        make modifications.
+                      </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                      <AlertDialogCancel>Cancel</AlertDialogCancel>
+                      <AlertDialogAction onClick={teachingEditHandler}>
+                        Continue
+                      </AlertDialogAction>
+                    </AlertDialogFooter>
+                  </AlertDialogContent>
+                </AlertDialog>
+                <Button
+                  variant="outline"
+                  type="button"
+                  className="w-full"
+                  onClick={goBackHandler}
+                >
+                  Go Back
+                </Button>
+              </div>
+            </aside>
+          </form>
+        )}
+      </div>
       <MainFooter />
     </main>
   );

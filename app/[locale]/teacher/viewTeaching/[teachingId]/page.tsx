@@ -3,25 +3,17 @@
 import { use, useState, useEffect } from "react";
 
 import { getTeaching } from "@/actions/teaching-actions";
-import { Separator } from "@/components/ui/separator";
 import MainFooter from "@/app/[locale]/main/[components]/MainFooter";
 import TeacherNavigation from "@/components/TeacherNavigation";
-import { Spinner } from "@/components/ui/spinner";
 import CommentSection from "@/app/[locale]/main/[components]/CommentSection";
+import { TeachingItemPageLoader } from "@/app/[locale]/main/[components]/LoadingComp";
+import { Button } from "@/components/ui/button";
+import { paths } from "@/app/paths";
+import Link from "next/link";
+import { ArrowLeft, ExternalLink, Pencil, StickyNote } from "lucide-react";
+import { PriorityChip, formatDate } from "../../[components]/TeacherUi";
 
-interface particularTeachingItem {
-  id: string;
-  title: string;
-  image: string | null;
-  bannerColour: string | null;
-  description: string;
-  mainContent: string;
-  comment: string;
-  teacherId: string | null;
-  teacherName: string | null;
-  createdAt: Date;
-  updatedAt: Date;
-}
+type particularTeachingItem = NonNullable<Awaited<ReturnType<typeof getTeaching>>>;
 
 interface viewTeachingPageProps {
   params: Promise<{
@@ -31,7 +23,7 @@ interface viewTeachingPageProps {
 }
 
 const ViewTeachingPage = ({ params }: viewTeachingPageProps) => {
-  const { tag, teachingId } = use(params);
+  const { teachingId } = use(params);
 
   const [error, setError] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(true);
@@ -55,46 +47,85 @@ const ViewTeachingPage = ({ params }: viewTeachingPageProps) => {
   }, [teachingId]);
 
   return (
-    <main className="min-h-screen flex flex-col items-center gap-10">
+    <main className="min-h-screen flex flex-col font-manrope">
       <TeacherNavigation />
+      <div className="w-full max-w-290 mx-auto px-4 sm:px-6 pt-6 flex flex-wrap items-center justify-between gap-3">
+        <Link
+          href={paths.teacher.teacherPage()}
+          className="flex items-center gap-1.5 text-sm font-semibold text-[#666] hover:text-[#222] transition-colors"
+        >
+          <ArrowLeft size={16} />
+          <span>Dashboard</span>
+        </Link>
+        {teachingItems && (
+          <div className="flex gap-2">
+            <Button asChild variant="outline" size="sm">
+              <Link href={paths.main.viewTeaching(teachingItems.id)}>
+                <ExternalLink />
+                <span>Public page</span>
+              </Link>
+            </Button>
+            <Button asChild size="sm">
+              <Link href={paths.teacher.editPage(teachingItems.id)}>
+                <Pencil />
+                <span>Edit</span>
+              </Link>
+            </Button>
+          </div>
+        )}
+      </div>
+
       {error && !loading && (
-        <div className="flex-1 w-full h-full flex justify-center items-center">
-          <p className="flex items-center gap-2 font-bold">Item does not exist</p>
+        <div className="flex-1 w-full flex justify-center items-center py-20">
+          <p className="font-hanken font-bold text-lg text-[#333]">Item does not exist</p>
         </div>
       )}
       {!error && loading && (
-        <div className="flex-1 w-full h-full flex justify-center items-center">
-          <p className="flex items-center gap-2 font-bold"><span>Loading</span> <span><Spinner /></span></p>
+        <div className="flex-1 w-full max-w-3xl mx-auto">
+          <TeachingItemPageLoader />
         </div>
       )}
-      {!error && !loading && (
-        <section className="relative flex-1 w-full flex flex-col items-center px-10 py-4">
-          <div className="w-full flex flex-col items-start">
-            <h1 className="scroll-m-20 text-center text-4xl font-extrabold tracking-tight text-balance">
-              {teachingItems?.title}
-            </h1>
-            <div className="mt-3 mb-6">
-              <h2>
-                <blockquote className="mt-6 border-l-2 pl-6 italic">
-                  {teachingItems?.description}
-                </blockquote>
-              </h2>
-            </div>
-            <Separator className="bg-[#999]"/>
+      {!error && !loading && teachingItems && (
+        <article className="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+          <div
+            className="h-2 w-16 rounded-full mb-6"
+            style={{ backgroundColor: teachingItems.bannerColour || "pink" }}
+          />
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-4 text-xs text-[#777]">
+            <PriorityChip
+              priority={teachingItems.priority}
+              priorityRank={teachingItems.priorityRank}
+            />
+            <span>Updated {formatDate(teachingItems.updatedAt)}</span>
+            <span>Created {formatDate(teachingItems.createdAt)}</span>
+          </div>
+          <h1 className="font-hanken text-3xl sm:text-4xl font-extrabold tracking-tight text-balance text-[#222]">
+            {teachingItems.title}
+          </h1>
+          <blockquote className="mt-5 border-l-2 border-gray-400 pl-5 italic text-[#555]">
+            {teachingItems.description}
+          </blockquote>
+
+          {teachingItems.comment?.trim() && (
+            <aside className="mt-8 rounded-lg bg-gray-200/40 border border-gray-200 px-5 py-4">
+              <p className="flex items-center gap-1.5 font-chivo text-xs font-bold uppercase tracking-wider text-[#777] mb-1.5">
+                <StickyNote size={13} />
+                Your private note
+              </p>
+              <p className="text-sm text-[#444] whitespace-pre-wrap">{teachingItems.comment}</p>
+            </aside>
+          )}
+
+          <div className="mt-8 pt-8 border-t border-gray-300">
+            <p className="leading-8 text-[#222] whitespace-pre-wrap">
+              {teachingItems.mainContent}
+            </p>
           </div>
 
-          <div className="mt-8 w-full flex flex-col items-start mb-5">
-            <p className="leading-7 not-first:mt-6 text-[#222] whitespace-pre-wrap" >{teachingItems?.mainContent}</p>
+          <div className="mt-12 pt-8 border-t border-gray-200">
+            <CommentSection teachingId={teachingId} />
           </div>
-
-        <Separator className="bg-[#bebebe]"/>
-        
-          <div className="w-full mt-10 mb-5 flex flex-col justify-start items-start gap-5">
-            <div className="w-full sm:px-5 px-1">
-              <CommentSection teachingId={teachingId}/>
-            </div>
-          </div>
-        </section>
+        </article>
       )}
       <MainFooter />
     </main>

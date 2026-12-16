@@ -60,7 +60,7 @@ const ViewTeachingPage = ({ params }: viewTeachingPageProps) => {
   return (
     <>
       <IndexNavigation />
-      <main className="min-h-screen flex flex-col items-center gap-10 font-chivo">
+      <main className="min-h-screen flex flex-col items-center gap-6 sm:gap-8 font-chivo">
         <GoHomeSection />
         {error && !loading && (
           <div className="flex-1 w-full h-full flex justify-center items-center">
@@ -69,16 +69,16 @@ const ViewTeachingPage = ({ params }: viewTeachingPageProps) => {
             </p>
           </div>
         )}
-        {!error && loading && <TeachingItemPageLoader />}
+        {!error && loading && <div className="w-full max-w-3xl mx-auto"><TeachingItemPageLoader /></div>}
         {!error && !loading && (
-          <section className="relative flex-1 w-full flex flex-col items-center px-10 pb-4 sm:my-2">
+          <section className="relative flex-1 w-full max-w-3xl mx-auto flex flex-col items-center px-5 sm:px-6 pb-4 sm:my-2">
             <div className="w-full flex flex-col items-start">
-              <h1 className="scroll-m-20 text-center text-4xl font-extrabold tracking-tight text-balance">
+              <h1 className="scroll-m-20 text-3xl sm:text-4xl font-extrabold tracking-tight text-balance text-[#222]">
                 {teachingItems?.title}
               </h1>
               <div className="mt-3 mb-6">
                 <h2>
-                  <blockquote className="mt-6 border-l-2 pl-6 italic">
+                  <blockquote className="mt-4 border-l-2 border-gray-400 pl-5 italic text-[#555]">
                     {teachingItems?.description}
                   </blockquote>
                 </h2>
@@ -87,7 +87,7 @@ const ViewTeachingPage = ({ params }: viewTeachingPageProps) => {
             </div>
 
             <div className="mt-8 w-full flex flex-col items-start mb-5">
-              <p className="leading-7 not-first:mt-6 text-[#222] whitespace-pre-wrap">
+              <p className="leading-8 not-first:mt-6 text-[#222] whitespace-pre-wrap">
                 {teachingItems?.mainContent}
               </p>
             </div>
@@ -95,7 +95,7 @@ const ViewTeachingPage = ({ params }: viewTeachingPageProps) => {
             <Separator className="bg-[#bebebe]" />
 
             <div className="w-full mt-10 mb-5 flex flex-col justify-start items-start gap-5">
-              <div className="w-full sm:px-5 px-1">
+              <div className="w-full">
                 <CommentSection teachingId={teachingId} />
               </div>
             </div>

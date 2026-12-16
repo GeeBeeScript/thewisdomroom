@@ -2,43 +2,74 @@
 
 import TeacherNavigation from "@/components/TeacherNavigation"
 import AddTeachingFirst from "./[components]/AddTeachingFirst"
-import { Button } from "@/components/ui/button"
 import AddTeachingSecond from "./[components]/AddTeachingSecond"
 
 import { useState, useEffect } from "react"
 import { UserAuth } from "@/app/context/auth-context"
-import { getAllTeachings } from "@/actions/teaching-actions"
 import MainFooter from "../../main/[components]/MainFooter"
+import { paths } from "@/app/paths"
+import { Check } from "lucide-react"
+import { TeacherPageHeader } from "../[components]/TeacherUi"
+
+const STEPS = ["Details", "Content"]
 
 const NewTeaching = () => {
-    const { verifyTeacherStatus } = UserAuth()
+  const { verifyTeacherStatus } = UserAuth()
 
   const [firstPageEnded, setFirstPageEnded] = useState<boolean>(false)
-  
+
   const pageSwitchHandler = (value: boolean) => {
     setFirstPageEnded(value)
   }
 
-  
   useEffect(() => {
-      verifyTeacherStatus()
-    }, [])
+    verifyTeacherStatus()
+  }, [])
+
+  const currentStep = firstPageEnded ? 1 : 0
+
   return (
-    <main className="min-h-screen flex flex-col items-center gap-10">
+    <main className="min-h-screen flex flex-col font-manrope">
       <TeacherNavigation />
-      <section className="relative flex-1 w-full flex flex-col items-center">
-        <h1 className="w-full flex justify-center items-center font-bold text-2xl text-[#555] mb-5">
-          Add a New Teaching
-        </h1>
-        <section className="w-full flex justify-center items-center">
-          <div className="px-4 flex justify-between gap-8">
-            <Button variant="outline" className={`rounded-lg bg-gray-300 ${firstPageEnded ? 'bg-green-400 text-white' : 'text-gray-500'}`}>1</Button>
-            <Button variant="outline" className="rounded-lg bg-gray-300 text-gray-500" >2</Button>
-          </div>
-        </section>
+      <div className="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-10 flex flex-col gap-8">
+        <TeacherPageHeader
+          backHref={paths.teacher.teacherPage()}
+          eyebrow="New teaching"
+          title="Add a New Teaching"
+          description="Set the details first, then add the main content. Nothing is published until you confirm the submission."
+        />
+        <ol className="flex items-center gap-3" aria-label="Progress">
+          {STEPS.map((label, index) => {
+            const done = index < currentStep
+            const active = index === currentStep
+            return (
+              <li key={label} className="flex items-center gap-3 flex-1 last:flex-none">
+                <div className="flex items-center gap-2" aria-current={active ? "step" : undefined}>
+                  <span
+                    className={`size-8 rounded-full flex items-center justify-center text-sm font-bold transition-colors ${
+                      done
+                        ? "bg-green-600 text-white"
+                        : active
+                          ? "bg-primary text-primary-foreground"
+                          : "bg-gray-200 text-[#777]"
+                    }`}
+                  >
+                    {done ? <Check size={16} /> : index + 1}
+                  </span>
+                  <span className={`text-sm font-semibold ${active || done ? "text-[#222]" : "text-[#888]"}`}>
+                    {label}
+                  </span>
+                </div>
+                {index < STEPS.length - 1 && (
+                  <span className={`h-0.5 flex-1 rounded-full ${done ? "bg-green-600" : "bg-gray-200"}`} />
+                )}
+              </li>
+            )
+          })}
+        </ol>
         <AddTeachingFirst switchPage={pageSwitchHandler} firstPageEnded={firstPageEnded} />
         <AddTeachingSecond switchPage={pageSwitchHandler} firstPageEnded={firstPageEnded} />
-      </section>
+      </div>
       <MainFooter />
     </main>
   )

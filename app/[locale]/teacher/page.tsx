@@ -2,25 +2,17 @@
 
 import TeacherNavigation from "@/components/TeacherNavigation";
 import PreviousTeachings from "./[components]/PreviousTeachings";
-import { Button } from "@/components/ui/button";
-import { Plus } from "lucide-react";
 import TeacherGreeting from "./[components]/TeacherGreeting";
-import { useRouter } from "next/navigation";
+import TeacherQuestions from "./[components]/TeacherQuestions";
 import { UserAuth } from "../../context/auth-context";
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { AdminLoader } from "../main/[components]/LoadingComp";
-import { paths } from "../../paths";
+import MainFooter from "../main/[components]/MainFooter";
 
 const TeacherPage = () => {
-  const router = useRouter();
   const { verifyTeacherStatus } = UserAuth();
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [isAdmin, setIsAdmin] = useState<boolean>(false);
-
-  const addTeacherHandler = () => {
-    router.push(paths.teacher.newTeachingPage());
-  };
 
   useEffect(() => {
     setIsLoading(true);
@@ -33,37 +25,14 @@ const TeacherPage = () => {
     return <AdminLoader />;
   }
   return (
-    <main className="flex flex-col justify-between items-center gap-3 md:gap-5">
+    <main className="min-h-screen flex flex-col font-manrope">
       <TeacherNavigation />
-      <div className="w-full max-w-200">
+      <div className="flex-1 w-full max-w-290 mx-auto px-4 sm:px-6 py-8 sm:py-10 flex flex-col gap-8 sm:gap-10">
         <TeacherGreeting />
         <PreviousTeachings />
-        <section className="w-full px-10 sm:max-2xl:px-0 my-8">
-          <Button
-            className="w-full py-7 cursor-pointer"
-            onClick={addTeacherHandler}
-          >
-            <span>Add Teaching</span>{" "}
-            <span>
-              <Plus />
-            </span>
-          </Button>
-        </section>
-        <section className="w-full px-10 sm:max-2xl:px-0 my-10 space-y-4">
-          <h2 className="font-bold text-2xl w-full text-center">Questions</h2>
-          <Button asChild className="w-full py-7 cursor-pointer">
-            <Link
-              href={paths.teacher.newQuestionPage()}
-              className="w-full flex justify-center items-center gap-1 font-bold"
-            >
-              <span>Add Question</span>{" "}
-              <span>
-                <Plus />
-              </span>
-            </Link>
-          </Button>
-        </section>
+        <TeacherQuestions />
       </div>
+      <MainFooter />
     </main>
   );
 };

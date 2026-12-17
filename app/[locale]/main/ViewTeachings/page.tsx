@@ -15,7 +15,7 @@ interface particularTeachingItem {
   image: string | null;
   description: string;
   mainContent: string;
-  comment: string;
+  comment?: string;
   bannerColour: string | null;
   teacherId: string | null;
   teacherName: string | null;

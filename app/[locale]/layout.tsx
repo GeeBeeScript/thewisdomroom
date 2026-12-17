@@ -12,6 +12,10 @@ import { routing } from "@/i18n/routing";
 // };
 
 
+export const metadata: Metadata = {
+  title: "TheWisdomRoom",
+};
+
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }

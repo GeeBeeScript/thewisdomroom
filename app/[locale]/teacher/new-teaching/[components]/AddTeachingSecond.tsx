@@ -49,7 +49,15 @@ const AddTeachingSecond = (props: AddTeachingSecondProps) => {
   }
 
   const handleFinalSubmit = async () => {
-    await submitPostContent()
+    try {
+      await submitPostContent()
+    } catch {
+      toast.error("Teaching was not added", {
+        description: "Check that every field is filled in. If it still fails, log in again.",
+        position: "top-center"
+      });
+      return
+    }
     toast.success("Event has been created", {
       description: "Your teaching has been submitted",
       position: "top-center"

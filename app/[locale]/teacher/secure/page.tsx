@@ -1,19 +1,16 @@
-import { Button } from "@/components/ui/button"
-import {
-  Field,
-  FieldDescription,
-  FieldGroup,
-  FieldLabel,
-  FieldSet,
-} from "@/components/ui/field"
-import { Input } from "@/components/ui/input"
-import Image from "next/image"
+import { redirect } from "next/navigation"
+import { getLocale } from "next-intl/server"
 
 import TeacherNavigation from "@/components/TeacherNavigation"
 import FormComponent from "./[components]/FormComponent"
+import { getTeacherUid } from "@/lib/teacher-session"
+import { paths } from "@/app/paths"
 
 
-const TeacherLogin = () => {
+const TeacherLogin = async () => {
+  if (await getTeacherUid()) {
+    redirect(`/${await getLocale()}${paths.teacher.teacherPage()}`)
+  }
   return (
     <main className="min-h-screen w-full flex flex-col">
         <TeacherNavigation />
@@ -25,7 +22,3 @@ const TeacherLogin = () => {
 }
 
 export default TeacherLogin
-
-
-
-

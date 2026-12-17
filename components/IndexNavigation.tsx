@@ -10,12 +10,21 @@ import { Button } from "./ui/button";
 import { paths } from "@/app/paths";
 import SearchPage from "@/app/[locale]/main/[components]/SearchPage";
 import { useTranslations } from "next-intl";
+import { UserAuth } from "@/app/context/auth-context";
+import { useRouter } from "next/navigation";
 
 const IndexNavigation = () => {
   const [menuIsOpen, setMenuIsOpen] = useState<boolean>(false);
   const [searchIsOpen, setSearchIsOpen] = useState<boolean>(false);
 
   const t = useTranslations("IndexNavigation")
+  const { user, logOut } = UserAuth();
+  const router = useRouter();
+
+  const logUserOut = async () => {
+    await logOut();
+    router.push(paths.loginPage());
+  };
 
   const onCloseMenu = () => {
     setMenuIsOpen(false);
@@ -79,25 +88,52 @@ const IndexNavigation = () => {
                {t('aboutUs')}
               </Link>
             </Button>
-            <Button
-              asChild
-              variant="outline"
-              className="cursor-pointer bg-zinc-950 text-white px-5"
-            >
-              <Link href={paths.loginPage()}>
-                {t('signUp')}
-              </Link>
-            </Button>
+            {user ? (
+              <Button
+                variant="outline"
+                className="cursor-pointer px-5"
+                onClick={logUserOut}
+              >
+                {t('logOut')}
+              </Button>
+            ) : (
+              <Button
+                asChild
+                variant="outline"
+                className="cursor-pointer bg-zinc-950 text-white px-5 hover:bg-zinc-800 hover:text-white"
+              >
+                <Link href={paths.loginPage()}>
+                  {t('signUp')}
+                </Link>
+              </Button>
+            )}
           </div>
-          <div className="cursor-pointer max-lg:hidden ">
-            <Search className="max-sm:size-6" onClick={onOpenSearch} />
-          </div>
+          <button
+            type="button"
+            aria-label="Search"
+            onClick={onOpenSearch}
+            className="cursor-pointer max-lg:hidden p-1 rounded-md hover:bg-gray-100 transition-colors"
+          >
+            <Search className="max-sm:size-6" />
+          </button>
         </li>
-        <li className="lg:hidden flex justify-center items-center cursor-pointer">
-          <div className="cursor-pointer lg:hidden mx-6">
-            <Search className="max-sm:size-6" onClick={onOpenSearch} />
-          </div>
-          <Menu className="size-6" onClick={onOpenMenu} />
+        <li className="lg:hidden flex justify-center items-center gap-4 sm:gap-6">
+          <button
+            type="button"
+            aria-label="Search"
+            onClick={onOpenSearch}
+            className="cursor-pointer p-1 rounded-md hover:bg-gray-100 transition-colors"
+          >
+            <Search className="max-sm:size-6" />
+          </button>
+          <button
+            type="button"
+            aria-label="Menu"
+            onClick={onOpenMenu}
+            className="cursor-pointer p-1 rounded-md hover:bg-gray-100 transition-colors"
+          >
+            <Menu className="size-6" />
+          </button>
         </li>
       </ul>
       <SearchPage isOpen={searchIsOpen} onClose={onCloseSearch} />

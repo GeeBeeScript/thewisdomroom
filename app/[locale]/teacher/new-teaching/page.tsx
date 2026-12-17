@@ -4,8 +4,7 @@ import TeacherNavigation from "@/components/TeacherNavigation"
 import AddTeachingFirst from "./[components]/AddTeachingFirst"
 import AddTeachingSecond from "./[components]/AddTeachingSecond"
 
-import { useState, useEffect } from "react"
-import { UserAuth } from "@/app/context/auth-context"
+import { useState } from "react"
 import MainFooter from "../../main/[components]/MainFooter"
 import { paths } from "@/app/paths"
 import { Check } from "lucide-react"
@@ -14,17 +13,11 @@ import { TeacherPageHeader } from "../[components]/TeacherUi"
 const STEPS = ["Details", "Content"]
 
 const NewTeaching = () => {
-  const { verifyTeacherStatus } = UserAuth()
-
   const [firstPageEnded, setFirstPageEnded] = useState<boolean>(false)
 
   const pageSwitchHandler = (value: boolean) => {
     setFirstPageEnded(value)
   }
-
-  useEffect(() => {
-    verifyTeacherStatus()
-  }, [])
 
   const currentStep = firstPageEnded ? 1 : 0
 

@@ -2,7 +2,7 @@
 
 import { use, useState, useEffect } from "react";
 
-import { getTeaching } from "@/actions/teaching-actions";
+import { getTeacherTeaching } from "@/actions/teaching-actions";
 import MainFooter from "@/app/[locale]/main/[components]/MainFooter";
 import TeacherNavigation from "@/components/TeacherNavigation";
 import CommentSection from "@/app/[locale]/main/[components]/CommentSection";
@@ -13,7 +13,7 @@ import Link from "next/link";
 import { ArrowLeft, ExternalLink, Pencil, StickyNote } from "lucide-react";
 import { PriorityChip, formatDate } from "../../[components]/TeacherUi";
 
-type particularTeachingItem = NonNullable<Awaited<ReturnType<typeof getTeaching>>>;
+type particularTeachingItem = NonNullable<Awaited<ReturnType<typeof getTeacherTeaching>>>;
 
 interface viewTeachingPageProps {
   params: Promise<{
@@ -33,7 +33,7 @@ const ViewTeachingPage = ({ params }: viewTeachingPageProps) => {
   useEffect(() => {
     const getField = async () => {
       setLoading(true);
-      const particularTeaching = await getTeaching(teachingId);
+      const particularTeaching = await getTeacherTeaching(teachingId);
       setLoading(false);
 
       if (!particularTeaching) {

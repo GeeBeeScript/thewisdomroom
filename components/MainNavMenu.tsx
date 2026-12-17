@@ -48,7 +48,6 @@ const MainNavMenu = ({ isOpen, onClose }: MainNavMenuProps) => {
         "lg:hidden", // Only show overlay on mobile; desktop handled differently
       )}
       onClick={onClose}
-      aria-hidden="true"
     >
       {/* White menu container - 40% width on mobile, full height */}
       <div
@@ -109,7 +108,8 @@ const MainNavMenu = ({ isOpen, onClose }: MainNavMenuProps) => {
         <div>
           <Link
             href={paths.main.aboutUsPage()}
-            className="my-5 text-gray-500 hover:bg-gray-50 hover:text-gray-900 flex justify-start items-center py-3 px-4 rounded-lg text-[1.1rem]"
+            onClick={onClose}
+            className="mx-6 my-5 text-gray-500 hover:bg-gray-50 hover:text-gray-900 flex justify-start items-center py-3 px-4 rounded-lg text-[1.1rem]"
           >
            {t('aboutUs')}
           </Link>
@@ -127,10 +127,11 @@ const MainNavMenu = ({ isOpen, onClose }: MainNavMenuProps) => {
             </Button>
           ) : (
             <Button
+              asChild
               variant="outline"
-              className="bg-black w-full py-6 text-base font-medium text-white"
+              className="bg-black w-full py-6 text-base font-medium text-white hover:bg-zinc-800 hover:text-white"
             >
-              <Link href={paths.loginPage()} className="w-full">
+              <Link href={paths.loginPage()} onClick={onClose}>
                 {t('signUp')}
               </Link>
             </Button>

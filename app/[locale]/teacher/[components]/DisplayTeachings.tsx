@@ -1,6 +1,6 @@
 "use client";
 
-import { getAllTeachings } from "@/actions/teaching-actions";
+import { getTeacherTeachings } from "@/actions/teaching-actions";
 import { paths } from "@/app/paths";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -12,7 +12,7 @@ import TeachingCard from "./TeachingCard";
 import { selectClassName } from "./TeacherUi";
 import { SELECTOPTIONS } from "../new-question/page";
 
-export type TeachingRecord = Awaited<ReturnType<typeof getAllTeachings>>[number];
+export type TeachingRecord = Awaited<ReturnType<typeof getTeacherTeachings>>[number];
 
 const PAGE_SIZE = 9;
 

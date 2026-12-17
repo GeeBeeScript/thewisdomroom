@@ -30,7 +30,7 @@ import { toast } from "sonner";
 import { useState, useRef, useEffect, use } from "react";
 
 import { Textarea } from "@/components/ui/textarea";
-import { getTeaching, updateTeaching } from "@/actions/teaching-actions";
+import { getTeacherTeaching, updateTeaching } from "@/actions/teaching-actions";
 import { useRouter } from "next/navigation";
 import { SELECTOPTIONS } from "../../new-question/page";
 import { paths } from "@/app/paths";
@@ -50,7 +50,7 @@ interface editPageProps {
   }>;
 }
 
-type particularTeachingItem = NonNullable<Awaited<ReturnType<typeof getTeaching>>>;
+type particularTeachingItem = NonNullable<Awaited<ReturnType<typeof getTeacherTeaching>>>;
 
 const EditTeaching = ({ params }: editPageProps) => {
   const { teachingId } = use(params);
@@ -79,6 +79,23 @@ const EditTeaching = ({ params }: editPageProps) => {
   };
 
   const teachingEditHandler = async () => {
+    try {
+      await saveTeaching();
+    } catch {
+      toast.error("Item was not updated", {
+        description: "Your teacher session may have expired. Please log in again.",
+        position: "top-center",
+      });
+      return;
+    }
+    toast.success("Item has been updated", {
+      description: "Your modifications have been made",
+      position: "top-center",
+    });
+    router.push(paths.teacher.teacherPage());
+  };
+
+  const saveTeaching = async () => {
     await updateTeaching({
       id: teachingItems?.id,
       title: titleRef?.current?.value,
@@ -91,11 +108,6 @@ const EditTeaching = ({ params }: editPageProps) => {
       mainContent: contentRef?.current?.value,
       comment: commentRef?.current?.value,
     });
-    toast.success("Item has been updated", {
-      description: "Your modifications have been made",
-      position: "top-center",
-    });
-    router.push(paths.teacher.teacherPage());
   };
 
   const goBackHandler = () => {
@@ -105,7 +117,7 @@ const EditTeaching = ({ params }: editPageProps) => {
   useEffect(() => {
     const getField = async () => {
       setLoading(true);
-      const particularTeaching = await getTeaching(teachingId);
+      const particularTeaching = await getTeacherTeaching(teachingId);
       setLoading(false);
 
       if (!particularTeaching) {

@@ -1,4 +1,4 @@
-import { getAllTeachings } from "@/actions/teaching-actions";
+import { getTeacherTeachings } from "@/actions/teaching-actions";
 import { useState, useEffect } from "react";
 import DisplayTeachings, { TeachingRecord } from "./DisplayTeachings";
 import { formatDate } from "./TeacherUi";
@@ -19,7 +19,7 @@ const PreviousTeachings = () => {
   useEffect(() => {
     const getTeachings = async () => {
       setIsLoading(true);
-      const teachings = await getAllTeachings();
+      const teachings = await getTeacherTeachings();
       setAllTeachings(teachings);
       setIsLoading(false);
     };

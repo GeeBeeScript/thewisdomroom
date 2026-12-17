@@ -10,6 +10,7 @@ import { createSlug, languages } from "./action-helpers";
 import { GoogleGenAI } from "@google/genai";
 import { geminiTranslationRequest } from "@/ai/gemini";
 import { groqTranslationRequest } from "@/ai/groq";
+import { requireTeacher } from "@/lib/teacher-session";
 
 interface createTeachingParams {
   title: string;
@@ -130,6 +131,7 @@ const teachingTable = async () => {
 }
 
 export const getTeachingsWithoutValues = async () => {
+  await requireTeacher();
   const teachingsWithoutValues = await db.teachings.findMany({
     where: {
       slug: null,
@@ -143,6 +145,7 @@ export const getTeachingsWithoutValues = async () => {
 }
 
 export const testAction = async () => {
+  await requireTeacher();
   const first = await geminiTranslationRequest(languages.slice(0, 4))
   const second = await geminiTranslationRequest(languages.slice(4, 8))
   const third = await geminiTranslationRequest(languages.slice(8, 12))
@@ -158,6 +161,7 @@ export const testAction = async () => {
 }
 
 export const makeTeachingMods = async (teaching: Teachings) => {
+  await requireTeacher();
   const englishSlug = createSlug(teaching.title)
   const transactionId = crypto.randomBytes(4).toString('hex')
   const bannerColor = teaching.bannerColour
@@ -204,6 +208,7 @@ const responseSchema = {
 }
 
 export const addQuestion = async (questionValues: addQuestionParams) => {
+  await requireTeacher();
   const { title, content, linkId, priority, priorityRank } = questionValues;
   await db.questions.create({
     data: {
@@ -237,6 +242,7 @@ export const createTeaching = async ({
   content,
   comment,
 }: createTeachingParams) => {
+  await requireTeacher();
   await db.teachings.create({
     data: {
       title: title,
@@ -251,6 +257,25 @@ export const createTeaching = async ({
 };
 
 export const getAllTeachings = async () => {
+  const allTeachings = await db.teachings.findMany({
+    omit: { comment: true },
+    orderBy: [
+      {
+        priorityRank: {
+          sort: "asc",
+          nulls: "last",
+        },
+      },
+      {
+        updatedAt: "desc",
+      },
+    ],
+  });
+  return allTeachings;
+};
+
+export const getTeacherTeachings = async () => {
+  await requireTeacher();
   const allTeachings = await db.teachings.findMany({
     orderBy: [
       {
@@ -289,6 +314,7 @@ export const getTeaching = async (id: string) => {
       where: {
         id: id,
       },
+      omit: { comment: true },
     });
     return particularTeaching;
   } catch (error) {
@@ -296,6 +322,15 @@ export const getTeaching = async (id: string) => {
     console.log(error);
     return particularTeaching;
   }
+};
+
+export const getTeacherTeaching = async (id: string) => {
+  await requireTeacher();
+  return db.teachings.findUnique({
+    where: {
+      id: id,
+    },
+  });
 };
 
 export const updateTeaching = async ({
@@ -308,6 +343,7 @@ export const updateTeaching = async ({
   priorityRank,
   comment,
 }: updateTeachingParams) => {
+  await requireTeacher();
   await db.teachings.update({
     where: {
       id: id,
@@ -328,6 +364,7 @@ export const getTeachingQty = async (quantity: number) => {
   try {
     const fiveTeachings = await db.teachings.findMany({
       take: quantity,
+      omit: { comment: true },
       orderBy: {
         updatedAt: "desc",
       },
@@ -341,6 +378,7 @@ export const getTeachingQty = async (quantity: number) => {
 };
 
 export const deleteTeaching = async (id: string) => {
+  await requireTeacher();
   await db.teachings.delete({
     where: {
       id: id,

@@ -18,9 +18,10 @@ const YouTubeVideoSection = async () => {
           </div>
         </Link>
         <div className="w-full overflow-x-auto md:overflow-visible">
-          <div className="flex gap-4 snap-x snap-mandatory md:flex-wrap">
+          <div className="flex gap-4 snap-x snap-mandatory pb-3 md:grid md:grid-cols-2">
             <iframe
-              className="rounded-xl"
+              className="rounded-xl shrink-0 snap-start w-[85vw] max-w-[500px] md:w-full md:max-w-none h-auto aspect-video bg-black/5"
+              loading="lazy"
               width="500"
               height="315"
               src="https://www.youtube.com/embed/dgF0otWAQrc?si=LIUVS5JlC2EFAj7K"
@@ -29,7 +30,8 @@ const YouTubeVideoSection = async () => {
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             ></iframe>
             <iframe
-              className="rounded-xl"
+              className="rounded-xl shrink-0 snap-start w-[85vw] max-w-[500px] md:w-full md:max-w-none h-auto aspect-video bg-black/5"
+              loading="lazy"
               width="500"
               height="315"
               src="https://www.youtube.com/embed/2D7HJ0M_gD4?si=KGZH3Aq20K-94sdo"
@@ -38,7 +40,8 @@ const YouTubeVideoSection = async () => {
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             ></iframe>
             <iframe
-              className="rounded-xl"
+              className="rounded-xl shrink-0 snap-start w-[85vw] max-w-[500px] md:w-full md:max-w-none h-auto aspect-video bg-black/5"
+              loading="lazy"
               width="500"
               height="315"
               src="https://www.youtube.com/embed/d-OXzLRtd8M?si=illVUqNCIQSpNevu"
@@ -47,7 +50,8 @@ const YouTubeVideoSection = async () => {
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             ></iframe>
             <iframe
-              className="rounded-xl"
+              className="rounded-xl shrink-0 snap-start w-[85vw] max-w-[500px] md:w-full md:max-w-none h-auto aspect-video bg-black/5"
+              loading="lazy"
               width="500"
               height="315"
               src="https://www.youtube.com/embed/filirSvXOYU?si=5PbcY1ilKYPCNdA-"

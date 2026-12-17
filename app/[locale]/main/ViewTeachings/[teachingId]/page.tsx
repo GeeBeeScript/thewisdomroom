@@ -17,7 +17,7 @@ interface particularTeachingItem {
   bannerColour: string | null;
   description: string;
   mainContent: string;
-  comment: string;
+  comment?: string;
   teacherId: string | null;
   teacherName: string | null;
   createdAt: Date;

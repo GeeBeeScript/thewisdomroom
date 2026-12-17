@@ -19,6 +19,7 @@ import {
 import { auth } from "../firebase/client";
 import { redirect, useRouter } from "next/navigation";
 import { paths } from "../paths";
+import { endTeacherSession } from "@/actions/auth-actions";
 
 interface AuthContextType {
   user: User | null;
@@ -26,8 +27,6 @@ interface AuthContextType {
   logOut: () => Promise<void>;
   isLoading: boolean | null;
   adminLogoutHandler: () => void;
-  logTeacherIn: () => void;
-  verifyTeacherStatus: () => boolean;
   emailPasswordSignup: (email: string, password: string) => Promise<User>;
   emailPasswordSignIn: (email: string, password: string) => Promise<User>;
   verifyUserStatus: () => void;
@@ -64,6 +63,7 @@ export const AuthContextProvider = ({ children }: AuthContextProviderProps) => {
   };
 
   const logOut = async (): Promise<void> => {
+    await endTeacherSession();
     await signOut(auth);
 
     if (typeof window !== "undefined") {
@@ -101,25 +101,6 @@ export const AuthContextProvider = ({ children }: AuthContextProviderProps) => {
     }
   };
 
-  const logTeacherIn = () => {
-    if (typeof window !== "undefined") {
-      const adminStatus = { isAdmin: true };
-      localStorage.setItem("adminStatus", JSON.stringify(adminStatus));
-    }
-  };
-
-  const verifyTeacherStatus = () => {
-    if (typeof window === "undefined") return;
-
-    const userIsAdmin = JSON.parse(
-      localStorage.getItem("adminStatus") ?? "false",
-    );
-
-    if (!userIsAdmin) {
-      router.push(paths.teacher.teacherSecurePage()); // ✅ use router, not redirect
-    }
-    return userIsAdmin
-  };
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
@@ -137,8 +118,6 @@ export const AuthContextProvider = ({ children }: AuthContextProviderProps) => {
         logOut,
         isLoading,
         adminLogoutHandler,
-        logTeacherIn,
-        verifyTeacherStatus,
         emailPasswordSignup,
         emailPasswordSignIn,
         verifyUserStatus,

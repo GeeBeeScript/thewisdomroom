@@ -2,17 +2,24 @@
 
 import { useEffect, useState } from "react"
 import MainNavMenu from "./MainNavMenu"
-import { Menu, Search } from "lucide-react"
+import { LayoutDashboard, Menu, Search } from "lucide-react"
 import { Button } from "./ui/button";
 import Link from "next/link";
 import Image from "next/image";
 import { UserAuth } from "@/app/context/auth-context"
 import { paths } from "@/app/paths";
 import SearchPage from "@/app/[locale]/main/[components]/SearchPage";
+import { useRouter } from "next/navigation";
 
 const TeacherNavigation = () => {
     const [menuIsOpen, setMenuIsOpen] = useState<boolean>(false)
-    const { user, isLoading, verifyUserStatus } = UserAuth()
+    const { user, isLoading, verifyUserStatus, logOut } = UserAuth()
+    const router = useRouter()
+
+    const logUserOut = async () => {
+        await logOut()
+        router.push(paths.loginPage())
+    }
     const [searchIsOpen, setSearchIsOpen] = useState<boolean>(false);
 
  
@@ -84,23 +91,52 @@ const TeacherNavigation = () => {
             </Button>
             <Button
               asChild
-              variant="outline"
-              className="cursor-pointer bg-zinc-950 text-white px-5"
+              className="cursor-pointer px-4"
             >
-              <Link href={paths.loginPage()}>
-                Sign Up
+              <Link href={paths.teacher.teacherPage()}>
+                <LayoutDashboard />
+                Dashboard
               </Link>
             </Button>
+            {user && (
+              <Button variant="outline" className="cursor-pointer" onClick={logUserOut}>
+                Log Out
+              </Button>
+            )}
           </div>
-          <div className="cursor-pointer max-lg:hidden ">
-            <Search className="max-sm:size-6" onClick={onOpenSearch} />
-          </div>
+          <button
+            type="button"
+            aria-label="Search"
+            onClick={onOpenSearch}
+            className="cursor-pointer max-lg:hidden p-1 rounded-md hover:bg-gray-100 transition-colors"
+          >
+            <Search className="max-sm:size-6" />
+          </button>
         </li>
-        <li className="lg:hidden flex justify-center items-center cursor-pointer">
-          <div className="cursor-pointer lg:hidden mx-6">
-            <Search className="max-sm:size-6" onClick={onOpenSearch} />
-          </div>
-          <Menu className="size-6" onClick={onOpenMenu} />
+        <li className="lg:hidden flex justify-center items-center gap-4 sm:gap-6">
+          <Link
+            href={paths.teacher.teacherPage()}
+            aria-label="Dashboard"
+            className="p-1 rounded-md hover:bg-gray-100 transition-colors"
+          >
+            <LayoutDashboard className="size-6" />
+          </Link>
+          <button
+            type="button"
+            aria-label="Search"
+            onClick={onOpenSearch}
+            className="cursor-pointer p-1 rounded-md hover:bg-gray-100 transition-colors"
+          >
+            <Search className="max-sm:size-6" />
+          </button>
+          <button
+            type="button"
+            aria-label="Menu"
+            onClick={onOpenMenu}
+            className="cursor-pointer p-1 rounded-md hover:bg-gray-100 transition-colors"
+          >
+            <Menu className="size-6" />
+          </button>
         </li>
       </ul>
       <SearchPage isOpen={searchIsOpen} onClose={onCloseSearch} />

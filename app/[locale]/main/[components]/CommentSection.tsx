@@ -49,14 +49,8 @@ const CommentSection = ({ teachingId }: { teachingId: string }) => {
     const formData = new FormData(e.currentTarget);
     const commentValue = formData.get("comment") as string;
     const form = e.currentTarget;
-    const currentDate = new Date();
-    const commentData = {
-      userid: user?.uid,
-      name: user?.displayName,
-      usercomment: commentValue,
-      createdAt: currentDate.toISOString(),
-    };
-    await addComment(teachingId, commentData);
+    if (!commentValue?.trim()) return;
+    const commentData = await addComment(teachingId, await user.getIdToken(), commentValue);
     setClientCommentArr((prevState) => {
       return [...prevState, commentData]
     })

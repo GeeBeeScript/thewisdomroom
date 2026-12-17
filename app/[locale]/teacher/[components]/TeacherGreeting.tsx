@@ -5,29 +5,10 @@ import { paths } from "@/app/paths";
 import { Button } from "@/components/ui/button";
 import { MessageCircleQuestion, Plus } from "lucide-react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
 import { TeacherPageHeader } from "./TeacherUi";
 
 const TeacherGreeting = () => {
-  const { user, isLoading } = UserAuth();
-  const router = useRouter();
-  const [userIsAdmin, setUserIsAdmin] = useState(false);
-
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      const stored = JSON.parse(
-        localStorage.getItem("adminStatus") ?? "false"
-      );
-      setUserIsAdmin(stored);
-    }
-  }, []);
-
-  useEffect(() => {
-    if (!user && !userIsAdmin && !isLoading) {
-      router.push(paths.teacher.teacherSecurePage());
-    }
-  }, [user, userIsAdmin, isLoading, router]);
+  const { user } = UserAuth();
 
   return (
     <TeacherPageHeader

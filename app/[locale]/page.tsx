@@ -1,6 +1,7 @@
 import IndexNavigation from "@/components/IndexNavigation";
 import MainFooter from "./main/[components]/MainFooter";
 import MainPageContent from "./teacher/[components]/MainPageContent";
+import SermonBanner from "./main/[components]/SermonBanner";
 import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -22,6 +23,7 @@ export default async function LocalePage({
   return (
     <main className="flex flex-col ">
       <IndexNavigation />
+      <SermonBanner />
       <MainPageContent locale={locale} />
       <MainFooter />
     </main>

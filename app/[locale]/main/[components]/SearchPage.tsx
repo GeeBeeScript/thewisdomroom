@@ -39,6 +39,14 @@ const SearchPage = ({ isOpen, onClose }: SearchPageProps) => {
 
   return () => document.body.classList.remove("overflow-hidden");
 }, [isOpen]);
+  useEffect(() => {
+    if (!isOpen) return;
+    const closeOnEscape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [isOpen, onClose]);
 
   useEffect(() => {
     if (!isOpen) return

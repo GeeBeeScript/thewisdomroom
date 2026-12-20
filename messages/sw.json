@@ -1,0 +1,115 @@
+{
+  "IndexNavigation": {
+    "inspiredTeachings": "Mafundisho Yaliyovuviwa",
+    "videos": "Video",
+    "questions": "Maswali",
+    "chats": "Gumzo",
+    "aboutUs": "Kuhusu sisi",
+    "signUp": "Jisajili",
+    "goTo": "Nenda kwa",
+    "logOut": "Toka"
+  },
+  "HomePage": {
+    "majorTopics": "Mada kuu",
+    "popular": "Maarufu",
+    "readMore": "Soma zaidi",
+    "readLess": "Onyesha kidogo",
+    "exploreQuestions": "Gundua maswali na tafakari",
+    "curious": "Una swali? Tuulize",
+    "yourName": "Jina lako",
+    "askAway": "Uliza",
+    "addAName": "Tafadhali weka jina",
+    "directedToChat": "Utapelekwa kwenye dirisha la gumzo"
+  },
+  "QuestionsComp": {
+    "title": "Maswali, mafundisho na tafakari",
+    "openTeaching": "Fungua fundisho"
+  },
+  "QuestionsPage": {
+    "title": "Maswali",
+    "readLess": "Onyesha kidogo",
+    "readMore": "Soma zaidi"
+  },
+  "VideosComp": {
+    "videos": "Video"
+  },
+  "PopularQuestions": {
+    "title": "Maswali maarufu",
+    "seeMore": "Ona zaidi",
+    "seeLess": "Ona kidogo",
+    "seeAll": "Ona yote"
+  },
+  "ChatSection": {
+    "hello": "Habari",
+    "conversations": "Mazungumzo",
+    "noConversations": "Bado hakuna mazungumzo",
+    "typeInQuestion": "Andika swali lako la kwanza",
+    "typeMessage": "Andika ujumbe",
+    "backHome": "Rudi mwanzo"
+  },
+  "TeachingSearchComp": {
+    "searchForTeaching": "Tafuta fundisho",
+    "typeToSearch": "Andika ili kutafuta",
+    "noTeachingsMatchSearch": "Hakuna fundisho linalolingana na utafutaji wako"
+  },
+  "ViewTeachingPage": {
+    "goHome": "Nenda mwanzo",
+    "questionsComments": "Maswali / Maoni",
+    "leaveComment": "Acha maoni",
+    "post": "Chapisha",
+    "noTeachingsPresent": "Hakuna mafundisho kwa sasa",
+    "itemDoesNotExist": "Kipengee hiki hakipo",
+    "loginToAddComment": "Ingia ili kuongeza maoni",
+    "quicklyLogin": "Ingia au jisajili haraka ili kuongeza maoni",
+    "submit": "Wasilisha",
+    "cancel": "Ghairi"
+  },
+  "LoadingComp": {
+    "loading": "Inapakia"
+  },
+  "AboutUsPage": {
+    "links": "Viungo"
+  },
+  "LoginPage": {
+    "signUp": "Jisajili",
+    "logIn": "Ingia",
+    "welcomeBack": "Karibu tena",
+    "email": "Barua pepe",
+    "exampleEmail": "example@gmail.com",
+    "chooseUniqueEmail": "Chagua barua pepe ya kipekee kwa akaunti yako.",
+    "password": "Nenosiri",
+    "characterLength": "Lazima liwe na angalau herufi 8.",
+    "submit": "Wasilisha",
+    "continueWithGoogle": "Endelea na Google",
+    "signUpInstead": "Fungua akaunti"
+  },
+  "SignUpPage": {
+    "signUp": "Jisajili",
+    "logIn": "Ingia",
+    "welcome": "Karibu!",
+    "name": "Jina",
+    "nameExample": "mf. Juma Hassan",
+    "chooseUniqueName": "Chagua jina la kipekee kwa akaunti yako.",
+    "email": "Barua pepe",
+    "exampleEmail": "example@gmail.com",
+    "chooseUniqueEmail": "Chagua barua pepe ya kipekee kwa akaunti yako.",
+    "password": "Nenosiri",
+    "characterLength": "Lazima liwe na angalau herufi 8.",
+    "submit": "Wasilisha",
+    "continueWithGoogle": "Endelea na Google",
+    "logInInstead": "Tayari una akaunti? Ingia"
+  },
+  "FooterComp": {
+    "about": "Kuhusu",
+    "aboutUs": "Kuhusu sisi",
+    "mission": "Dhamira yetu",
+    "reachOut": "Wasiliana nasi",
+    "reachUs": "Wasiliana nasi kupitia gumzo",
+    "askAquestion": "Uliza swali",
+    "ourVideos": "Video zetu",
+    "ourSiteSections": "Sehemu za tovuti",
+    "teachings": "Mafundisho",
+    "viewPopularQuestions": "Tazama maswali maarufu",
+    "logOut": "Toka"
+  }
+}

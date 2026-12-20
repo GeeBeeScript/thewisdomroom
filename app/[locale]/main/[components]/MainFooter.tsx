@@ -17,14 +17,13 @@ const MainFooter = () => {
             <p className='font-bold text-lg'>{t('about')}</p>
             <div className='flex flex-col items-start gap-2 text-sm sm:text-base'>
               <Link href={paths.main.aboutUsPage()} className={linkClass}>{t('aboutUs')}</Link>
-              <Link href={paths.homePage()} className={linkClass}>{t('ourapi')}</Link>
               <Link href={paths.main.aboutUsPage()} className={linkClass}>{t('mission')}</Link>
             </div>
           </div>
           <div className='flex flex-col gap-3'>
             <p className='font-bold text-lg'>{t('reachOut')}</p>
             <div className='flex flex-col items-start gap-2 text-sm sm:text-base'>
-              <Link href={paths.main.aboutUsPage()} className={linkClass}>{t('reachUs')}</Link>
+              <Link href={paths.main.askAQuestion()} className={linkClass}>{t('reachUs')}</Link>
               <Link href={paths.main.askAQuestion()} className={linkClass}>{t('askAquestion')}</Link>
               <Link href={paths.main.videos()} className={linkClass}>{t('ourVideos')}</Link>
             </div>

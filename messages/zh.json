@@ -1,0 +1,115 @@
+{
+  "IndexNavigation": {
+    "inspiredTeachings": "启迪人心的教导",
+    "videos": "视频",
+    "questions": "问题",
+    "chats": "聊天",
+    "aboutUs": "关于我们",
+    "signUp": "注册",
+    "goTo": "前往",
+    "logOut": "退出登录"
+  },
+  "HomePage": {
+    "majorTopics": "主要主题",
+    "popular": "热门",
+    "readMore": "阅读更多",
+    "readLess": "收起",
+    "exploreQuestions": "探索问题与感悟",
+    "curious": "有疑问吗？来提个问题吧",
+    "yourName": "你的名字",
+    "askAway": "提问",
+    "addAName": "请输入名字",
+    "directedToChat": "你将进入聊天窗口"
+  },
+  "QuestionsComp": {
+    "title": "问题、教导与感悟",
+    "openTeaching": "查看教导"
+  },
+  "QuestionsPage": {
+    "title": "问题",
+    "readLess": "收起",
+    "readMore": "阅读更多"
+  },
+  "VideosComp": {
+    "videos": "视频"
+  },
+  "PopularQuestions": {
+    "title": "热门问题",
+    "seeMore": "查看更多",
+    "seeLess": "收起",
+    "seeAll": "查看全部"
+  },
+  "ChatSection": {
+    "hello": "你好",
+    "conversations": "对话",
+    "noConversations": "暂无对话",
+    "typeInQuestion": "输入你的第一个问题",
+    "typeMessage": "输入消息",
+    "backHome": "返回首页"
+  },
+  "TeachingSearchComp": {
+    "searchForTeaching": "搜索教导",
+    "typeToSearch": "输入关键词搜索",
+    "noTeachingsMatchSearch": "没有找到匹配的教导"
+  },
+  "ViewTeachingPage": {
+    "goHome": "返回首页",
+    "questionsComments": "问题 / 评论",
+    "leaveComment": "发表评论",
+    "post": "发布",
+    "noTeachingsPresent": "暂无教导",
+    "itemDoesNotExist": "该内容不存在",
+    "loginToAddComment": "登录后即可评论",
+    "quicklyLogin": "快速登录或注册即可发表评论",
+    "submit": "提交",
+    "cancel": "取消"
+  },
+  "LoadingComp": {
+    "loading": "加载中"
+  },
+  "AboutUsPage": {
+    "links": "链接"
+  },
+  "LoginPage": {
+    "signUp": "注册",
+    "logIn": "登录",
+    "welcomeBack": "欢迎回来",
+    "email": "电子邮箱",
+    "exampleEmail": "example@gmail.com",
+    "chooseUniqueEmail": "请填写一个未被其他账户使用的邮箱。",
+    "password": "密码",
+    "characterLength": "至少需要 8 个字符。",
+    "submit": "提交",
+    "continueWithGoogle": "使用 Google 继续",
+    "signUpInstead": "注册新账户"
+  },
+  "SignUpPage": {
+    "signUp": "注册",
+    "logIn": "登录",
+    "welcome": "欢迎！",
+    "name": "姓名",
+    "nameExample": "例如：张伟",
+    "chooseUniqueName": "请为账户选择一个独一无二的名字。",
+    "email": "电子邮箱",
+    "exampleEmail": "example@gmail.com",
+    "chooseUniqueEmail": "请填写一个未被其他账户使用的邮箱。",
+    "password": "密码",
+    "characterLength": "至少需要 8 个字符。",
+    "submit": "提交",
+    "continueWithGoogle": "使用 Google 继续",
+    "logInInstead": "已有账户？去登录"
+  },
+  "FooterComp": {
+    "about": "关于",
+    "aboutUs": "关于我们",
+    "mission": "我们的使命",
+    "reachOut": "联系我们",
+    "reachUs": "通过聊天联系我们",
+    "askAquestion": "提个问题",
+    "ourVideos": "我们的视频",
+    "ourSiteSections": "网站栏目",
+    "teachings": "教导",
+    "viewPopularQuestions": "查看热门问题",
+    "logOut": "退出登录"
+  }
+}

@@ -1,5 +1,16 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Migration Commands: 
+
+<!-- This creates the migration -->
+npm run db:migration migration-name
+
+<!-- This implements the migration -->
+npm run db:deploy
+
+<!-- Shows which migrations have been applied (read only) -->
+npm run db:status
+
 ## Getting Started
 
 First, run the development server:

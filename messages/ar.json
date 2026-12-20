@@ -1,0 +1,115 @@
+{
+  "IndexNavigation": {
+    "inspiredTeachings": "تعاليم مُلهِمة",
+    "videos": "فيديوهات",
+    "questions": "الأسئلة",
+    "chats": "المحادثات",
+    "aboutUs": "من نحن",
+    "signUp": "إنشاء حساب",
+    "goTo": "انتقل إلى",
+    "logOut": "تسجيل الخروج"
+  },
+  "HomePage": {
+    "majorTopics": "المواضيع الرئيسية",
+    "popular": "الأكثر قراءة",
+    "readMore": "اقرأ المزيد",
+    "readLess": "عرض أقل",
+    "exploreQuestions": "استكشف الأسئلة والتأملات",
+    "curious": "لديك سؤال؟ شاركنا إياه",
+    "yourName": "اسمك",
+    "askAway": "اسأل",
+    "addAName": "يُرجى إدخال اسم",
+    "directedToChat": "سيتم نقلك إلى نافذة المحادثة"
+  },
+  "QuestionsComp": {
+    "title": "أسئلة وتعاليم وتأملات",
+    "openTeaching": "عرض التعليم"
+  },
+  "QuestionsPage": {
+    "title": "الأسئلة",
+    "readLess": "عرض أقل",
+    "readMore": "اقرأ المزيد"
+  },
+  "VideosComp": {
+    "videos": "فيديوهات"
+  },
+  "PopularQuestions": {
+    "title": "الأسئلة الأكثر تداولًا",
+    "seeMore": "عرض المزيد",
+    "seeLess": "عرض أقل",
+    "seeAll": "عرض الكل"
+  },
+  "ChatSection": {
+    "hello": "مرحبًا",
+    "conversations": "المحادثات",
+    "noConversations": "لا توجد محادثات بعد",
+    "typeInQuestion": "اكتب سؤالك الأول",
+    "typeMessage": "اكتب رسالة",
+    "backHome": "العودة إلى الرئيسية"
+  },
+  "TeachingSearchComp": {
+    "searchForTeaching": "ابحث عن تعليم",
+    "typeToSearch": "اكتب للبحث",
+    "noTeachingsMatchSearch": "لا توجد تعاليم تطابق بحثك"
+  },
+  "ViewTeachingPage": {
+    "goHome": "الصفحة الرئيسية",
+    "questionsComments": "أسئلة / تعليقات",
+    "leaveComment": "اترك تعليقًا",
+    "post": "نشر",
+    "noTeachingsPresent": "لا توجد تعاليم حاليًا",
+    "itemDoesNotExist": "هذا العنصر غير موجود",
+    "loginToAddComment": "سجّل الدخول لإضافة تعليق",
+    "quicklyLogin": "سجّل الدخول أو أنشئ حسابًا بسرعة لإضافة تعليق",
+    "submit": "إرسال",
+    "cancel": "إلغاء"
+  },
+  "LoadingComp": {
+    "loading": "جارٍ التحميل"
+  },
+  "AboutUsPage": {
+    "links": "روابط"
+  },
+  "LoginPage": {
+    "signUp": "إنشاء حساب",
+    "logIn": "تسجيل الدخول",
+    "welcomeBack": "مرحبًا بعودتك",
+    "email": "البريد الإلكتروني",
+    "exampleEmail": "example@gmail.com",
+    "chooseUniqueEmail": "اختر بريدًا إلكترونيًا غير مستخدم لحسابك.",
+    "password": "كلمة المرور",
+    "characterLength": "يجب ألا تقل عن 8 أحرف.",
+    "submit": "إرسال",
+    "continueWithGoogle": "المتابعة باستخدام Google",
+    "signUpInstead": "إنشاء حساب جديد"
+  },
+  "SignUpPage": {
+    "signUp": "إنشاء حساب",
+    "logIn": "تسجيل الدخول",
+    "welcome": "أهلًا بك!",
+    "name": "الاسم",
+    "nameExample": "مثال: أحمد محمد",
+    "chooseUniqueName": "اختر اسمًا مميزًا لحسابك.",
+    "email": "البريد الإلكتروني",
+    "exampleEmail": "example@gmail.com",
+    "chooseUniqueEmail": "اختر بريدًا إلكترونيًا غير مستخدم لحسابك.",
+    "password": "كلمة المرور",
+    "characterLength": "يجب ألا تقل عن 8 أحرف.",
+    "submit": "إرسال",
+    "continueWithGoogle": "المتابعة باستخدام Google",
+    "logInInstead": "لديك حساب بالفعل؟ سجّل الدخول"
+  },
+  "FooterComp": {
+    "about": "حول",
+    "aboutUs": "من نحن",
+    "mission": "رسالتنا",
+    "reachOut": "تواصل معنا",
+    "reachUs": "تواصل معنا عبر المحادثة",
+    "askAquestion": "اطرح سؤالًا",
+    "ourVideos": "فيديوهاتنا",
+    "ourSiteSections": "أقسام الموقع",
+    "teachings": "التعاليم",
+    "viewPopularQuestions": "عرض الأسئلة الأكثر تداولًا",
+    "logOut": "تسجيل الخروج"
+  }
+}

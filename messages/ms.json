@@ -1,0 +1,115 @@
+{
+  "IndexNavigation": {
+    "inspiredTeachings": "Ajaran Berinspirasi",
+    "videos": "Video",
+    "questions": "Soalan",
+    "chats": "Sembang",
+    "aboutUs": "Tentang kami",
+    "signUp": "Daftar",
+    "goTo": "Pergi ke",
+    "logOut": "Log keluar"
+  },
+  "HomePage": {
+    "majorTopics": "Topik utama",
+    "popular": "Popular",
+    "readMore": "Baca lagi",
+    "readLess": "Tunjuk kurang",
+    "exploreQuestions": "Terokai soalan & renungan",
+    "curious": "Ada persoalan? Kongsikan soalan anda",
+    "yourName": "Nama anda",
+    "askAway": "Tanya",
+    "addAName": "Sila masukkan nama",
+    "directedToChat": "Anda akan dibawa ke tetingkap sembang"
+  },
+  "QuestionsComp": {
+    "title": "Soalan, ajaran & renungan",
+    "openTeaching": "Buka ajaran"
+  },
+  "QuestionsPage": {
+    "title": "Soalan",
+    "readLess": "Tunjuk kurang",
+    "readMore": "Baca lagi"
+  },
+  "VideosComp": {
+    "videos": "Video"
+  },
+  "PopularQuestions": {
+    "title": "Soalan popular",
+    "seeMore": "Lihat lagi",
+    "seeLess": "Lihat kurang",
+    "seeAll": "Lihat semua"
+  },
+  "ChatSection": {
+    "hello": "Helo",
+    "conversations": "Perbualan",
+    "noConversations": "Belum ada perbualan",
+    "typeInQuestion": "Taip soalan pertama anda",
+    "typeMessage": "Taip mesej",
+    "backHome": "Kembali ke laman utama"
+  },
+  "TeachingSearchComp": {
+    "searchForTeaching": "Cari ajaran",
+    "typeToSearch": "Taip untuk mencari",
+    "noTeachingsMatchSearch": "Tiada ajaran yang sepadan dengan carian anda"
+  },
+  "ViewTeachingPage": {
+    "goHome": "Ke laman utama",
+    "questionsComments": "Soalan / Komen",
+    "leaveComment": "Tinggalkan komen",
+    "post": "Siarkan",
+    "noTeachingsPresent": "Tiada ajaran buat masa ini",
+    "itemDoesNotExist": "Item ini tidak wujud",
+    "loginToAddComment": "Log masuk untuk menambah komen",
+    "quicklyLogin": "Log masuk atau daftar dengan pantas untuk menambah komen",
+    "submit": "Hantar",
+    "cancel": "Batal"
+  },
+  "LoadingComp": {
+    "loading": "Memuatkan"
+  },
+  "AboutUsPage": {
+    "links": "Pautan"
+  },
+  "LoginPage": {
+    "signUp": "Daftar",
+    "logIn": "Log masuk",
+    "welcomeBack": "Selamat kembali",
+    "email": "E-mel",
+    "exampleEmail": "example@gmail.com",
+    "chooseUniqueEmail": "Pilih e-mel unik untuk akaun anda.",
+    "password": "Kata laluan",
+    "characterLength": "Mesti sekurang-kurangnya 8 aksara.",
+    "submit": "Hantar",
+    "continueWithGoogle": "Teruskan dengan Google",
+    "signUpInstead": "Daftar akaun baharu"
+  },
+  "SignUpPage": {
+    "signUp": "Daftar",
+    "logIn": "Log masuk",
+    "welcome": "Selamat datang!",
+    "name": "Nama",
+    "nameExample": "cth. Ahmad Ali",
+    "chooseUniqueName": "Pilih nama unik untuk akaun anda.",
+    "email": "E-mel",
+    "exampleEmail": "example@gmail.com",
+    "chooseUniqueEmail": "Pilih e-mel unik untuk akaun anda.",
+    "password": "Kata laluan",
+    "characterLength": "Mesti sekurang-kurangnya 8 aksara.",
+    "submit": "Hantar",
+    "continueWithGoogle": "Teruskan dengan Google",
+    "logInInstead": "Sudah ada akaun? Log masuk"
+  },
+  "FooterComp": {
+    "about": "Tentang",
+    "aboutUs": "Tentang kami",
+    "mission": "Misi",
+    "reachOut": "Hubungi kami",
+    "reachUs": "Hubungi kami melalui sembang",
+    "askAquestion": "Ajukan soalan",
+    "ourVideos": "Video kami",
+    "ourSiteSections": "Bahagian laman",
+    "teachings": "Ajaran",
+    "viewPopularQuestions": "Lihat soalan popular",
+    "logOut": "Log keluar"
+  }
+}

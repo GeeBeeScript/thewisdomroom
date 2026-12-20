@@ -1,0 +1,115 @@
+{
+  "IndexNavigation": {
+    "inspiredTeachings": "Inspirerade läror",
+    "videos": "Videor",
+    "questions": "Frågor",
+    "chats": "Chattar",
+    "aboutUs": "Om oss",
+    "signUp": "Registrera dig",
+    "goTo": "Gå till",
+    "logOut": "Logga ut"
+  },
+  "HomePage": {
+    "majorTopics": "Huvudteman",
+    "popular": "Populärt",
+    "readMore": "Läs mer",
+    "readLess": "Visa mindre",
+    "exploreQuestions": "Utforska frågor och insikter",
+    "curious": "Nyfiken? Ställ en fråga",
+    "yourName": "Ditt namn",
+    "askAway": "Fråga på",
+    "addAName": "Ange ett namn",
+    "directedToChat": "Du skickas vidare till ett chattfönster"
+  },
+  "QuestionsComp": {
+    "title": "Frågor, läror och insikter",
+    "openTeaching": "Öppna läran"
+  },
+  "QuestionsPage": {
+    "title": "Frågor",
+    "readLess": "Visa mindre",
+    "readMore": "Läs mer"
+  },
+  "VideosComp": {
+    "videos": "Videor"
+  },
+  "PopularQuestions": {
+    "title": "Populära frågor",
+    "seeMore": "Visa mer",
+    "seeLess": "Visa mindre",
+    "seeAll": "Visa alla"
+  },
+  "ChatSection": {
+    "hello": "Hej",
+    "conversations": "Konversationer",
+    "noConversations": "Inga konversationer än",
+    "typeInQuestion": "Skriv din första fråga",
+    "typeMessage": "Skriv ett meddelande",
+    "backHome": "Tillbaka till start"
+  },
+  "TeachingSearchComp": {
+    "searchForTeaching": "Sök efter en lära",
+    "typeToSearch": "Skriv för att söka",
+    "noTeachingsMatchSearch": "Inga läror matchar din sökning"
+  },
+  "ViewTeachingPage": {
+    "goHome": "Till startsidan",
+    "questionsComments": "Frågor / Kommentarer",
+    "leaveComment": "Lämna en kommentar",
+    "post": "Publicera",
+    "noTeachingsPresent": "Inga läror finns ännu",
+    "itemDoesNotExist": "Objektet finns inte",
+    "loginToAddComment": "Logga in för att kommentera",
+    "quicklyLogin": "Logga in eller registrera dig snabbt för att kommentera",
+    "submit": "Skicka",
+    "cancel": "Avbryt"
+  },
+  "LoadingComp": {
+    "loading": "Laddar"
+  },
+  "AboutUsPage": {
+    "links": "Länkar"
+  },
+  "LoginPage": {
+    "signUp": "Registrera dig",
+    "logIn": "Logga in",
+    "welcomeBack": "Välkommen tillbaka",
+    "email": "E-post",
+    "exampleEmail": "example@gmail.com",
+    "chooseUniqueEmail": "Välj en unik e-postadress för ditt konto.",
+    "password": "Lösenord",
+    "characterLength": "Måste vara minst 8 tecken.",
+    "submit": "Skicka",
+    "continueWithGoogle": "Fortsätt med Google",
+    "signUpInstead": "Skapa ett konto"
+  },
+  "SignUpPage": {
+    "signUp": "Registrera dig",
+    "logIn": "Logga in",
+    "welcome": "Välkommen!",
+    "name": "Namn",
+    "nameExample": "t.ex. Anna Andersson",
+    "chooseUniqueName": "Välj ett unikt namn för ditt konto.",
+    "email": "E-post",
+    "exampleEmail": "example@gmail.com",
+    "chooseUniqueEmail": "Välj en unik e-postadress för ditt konto.",
+    "password": "Lösenord",
+    "characterLength": "Måste vara minst 8 tecken.",
+    "submit": "Skicka",
+    "continueWithGoogle": "Fortsätt med Google",
+    "logInInstead": "Har du redan ett konto? Logga in"
+  },
+  "FooterComp": {
+    "about": "Om",
+    "aboutUs": "Om oss",
+    "mission": "Vårt uppdrag",
+    "reachOut": "Kontakt",
+    "reachUs": "Kontakta oss via chatten",
+    "askAquestion": "Ställ en fråga",
+    "ourVideos": "Våra videor",
+    "ourSiteSections": "Webbplatsens delar",
+    "teachings": "Läror",
+    "viewPopularQuestions": "Visa populära frågor",
+    "logOut": "Logga ut"
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "IndexNavigation": {
+    "inspiredTeachings": "心に響く教え",
+    "videos": "動画",
+    "questions": "質問",
+    "chats": "チャット",
+    "aboutUs": "私たちについて",
+    "signUp": "新規登録",
+    "goTo": "移動",
+    "logOut": "ログアウト"
+  },
+  "HomePage": {
+    "majorTopics": "主なテーマ",
+    "popular": "人気",
+    "readMore": "続きを読む",
+    "readLess": "閉じる",
+    "exploreQuestions": "質問と気づきを探す",
+    "curious": "気になることはありますか？質問してみましょう",
+    "yourName": "お名前",
+    "askAway": "質問する",
+    "addAName": "お名前を入力してください",
+    "directedToChat": "チャット画面に移動します"
+  },
+  "QuestionsComp": {
+    "title": "質問・教え・気づき",
+    "openTeaching": "教えを読む"
+  },
+  "QuestionsPage": {
+    "title": "質問",
+    "readLess": "閉じる",
+    "readMore": "続きを読む"
+  },
+  "VideosComp": {
+    "videos": "動画"
+  },
+  "PopularQuestions": {
+    "title": "人気の質問",
+    "seeMore": "もっと見る",
+    "seeLess": "閉じる",
+    "seeAll": "すべて見る"
+  },
+  "ChatSection": {
+    "hello": "こんにちは",
+    "conversations": "会話",
+    "noConversations": "まだ会話はありません",
+    "typeInQuestion": "最初の質問を入力してください",
+    "typeMessage": "メッセージを入力",
+    "backHome": "ホームに戻る"
+  },
+  "TeachingSearchComp": {
+    "searchForTeaching": "教えを検索",
+    "typeToSearch": "キーワードを入力して検索",
+    "noTeachingsMatchSearch": "該当する教えが見つかりません"
+  },
+  "ViewTeachingPage": {
+    "goHome": "ホームへ",
+    "questionsComments": "質問・コメント",
+    "leaveComment": "コメントを書く",
+    "post": "投稿",
+    "noTeachingsPresent": "教えはまだありません",
+    "itemDoesNotExist": "このページは存在しません",
+    "loginToAddComment": "コメントするにはログインしてください",
+    "quicklyLogin": "ログインまたは新規登録をして、コメントを書きましょう",
+    "submit": "送信",
+    "cancel": "キャンセル"
+  },
+  "LoadingComp": {
+    "loading": "読み込み中"
+  },
+  "AboutUsPage": {
+    "links": "リンク"
+  },
+  "LoginPage": {
+    "signUp": "新規登録",
+    "logIn": "ログイン",
+    "welcomeBack": "おかえりなさい",
+    "email": "メールアドレス",
+    "exampleEmail": "example@gmail.com",
+    "chooseUniqueEmail": "ほかのアカウントで使われていないメールアドレスを入力してください。",
+    "password": "パスワード",
+    "characterLength": "8文字以上で入力してください。",
+    "submit": "送信",
+    "continueWithGoogle": "Googleで続ける",
+    "signUpInstead": "新規登録はこちら"
+  },
+  "SignUpPage": {
+    "signUp": "新規登録",
+    "logIn": "ログイン",
+    "welcome": "ようこそ！",
+    "name": "お名前",
+    "nameExample": "例：山田 太郎",
+    "chooseUniqueName": "ほかのユーザーと重ならない名前を入力してください。",
+    "email": "メールアドレス",
+    "exampleEmail": "example@gmail.com",
+    "chooseUniqueEmail": "ほかのアカウントで使われていないメールアドレスを入力してください。",
+    "password": "パスワード",
+    "characterLength": "8文字以上で入力してください。",
+    "submit": "送信",
+    "continueWithGoogle": "Googleで続ける",
+    "logInInstead": "ログインはこちら"
+  },
+  "FooterComp": {
+    "about": "概要",
+    "aboutUs": "私たちについて",
+    "mission": "ミッション",
+    "reachOut": "お問い合わせ",
+    "reachUs": "チャットでお問い合わせ",
+    "askAquestion": "質問する",
+    "ourVideos": "動画一覧",
+    "ourSiteSections": "サイトメニュー",
+    "teachings": "教え",
+    "viewPopularQuestions": "人気の質問を見る",
+    "logOut": "ログアウト"
+  }
+}

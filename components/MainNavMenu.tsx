@@ -29,6 +29,14 @@ const MainNavMenu = ({ isOpen, onClose }: MainNavMenuProps) => {
 
     return () => document.body.classList.remove("overflow-hidden");
   }, [isOpen]);
+  useEffect(() => {
+    if (!isOpen) return;
+    const closeOnEscape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 

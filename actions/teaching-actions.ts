@@ -43,8 +43,6 @@ interface addQuestionParams {
   priorityRank?: number;
 }
 
-
-
 const availableTeachings = [
   {
     code: "en",
@@ -108,6 +106,10 @@ const availableTeachings = [
   },
   {
     code: "bn",
+    dbTable: db.bengaliTeachings,
+  },
+  {
+    code: "sv",
     dbTable: db.bengaliTeachings,
   },
   {
@@ -223,9 +225,14 @@ export const addQuestion = async (questionValues: addQuestionParams) => {
 
 export const getQuestions = async (amount?: number) => {
   const allQuestions = await db.questions.findMany({
-    orderBy: {
-      priorityRank: "asc",
-    },
+    orderBy: [
+      {
+        priorityRank: "asc",
+      },
+      {
+        updatedAt: "desc",
+      },
+    ],
     take: amount ? amount : undefined,
   });
   return allQuestions;

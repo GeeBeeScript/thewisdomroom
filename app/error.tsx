@@ -8,6 +8,7 @@ import { paths } from "./paths";
 const ErrorPage = () => {
   return (
     <section className="w-full h-full font-manrope absolute top-0 left-0 z-10 bg-white flex flex-col justify-center items-center">
+      <title>TheWisdomRoom</title>
       <div className="flex flex-col justify-center items-center gap-5">
         <div className="text-2xl flex space-x-3 items-center">
           <Image

@@ -1,0 +1,115 @@
+{
+  "IndexNavigation": {
+    "inspiredTeachings": "Insegnamenti ispirati",
+    "videos": "Video",
+    "questions": "Domande",
+    "chats": "Chat",
+    "aboutUs": "Chi siamo",
+    "signUp": "Registrati",
+    "goTo": "Vai a",
+    "logOut": "Esci"
+  },
+  "HomePage": {
+    "majorTopics": "Temi principali",
+    "popular": "Più letti",
+    "readMore": "Leggi di più",
+    "readLess": "Mostra meno",
+    "exploreQuestions": "Esplora domande e riflessioni",
+    "curious": "Hai una curiosità? Fai una domanda",
+    "yourName": "Il tuo nome",
+    "askAway": "Chiedi pure",
+    "addAName": "Inserisci un nome",
+    "directedToChat": "Verrai indirizzato a una finestra di chat"
+  },
+  "QuestionsComp": {
+    "title": "Domande, insegnamenti e riflessioni",
+    "openTeaching": "Apri l'insegnamento"
+  },
+  "QuestionsPage": {
+    "title": "Domande",
+    "readLess": "Mostra meno",
+    "readMore": "Leggi di più"
+  },
+  "VideosComp": {
+    "videos": "Video"
+  },
+  "PopularQuestions": {
+    "title": "Domande più frequenti",
+    "seeMore": "Mostra altro",
+    "seeLess": "Mostra meno",
+    "seeAll": "Vedi tutte"
+  },
+  "ChatSection": {
+    "hello": "Ciao",
+    "conversations": "Conversazioni",
+    "noConversations": "Ancora nessuna conversazione",
+    "typeInQuestion": "Scrivi la tua prima domanda",
+    "typeMessage": "Scrivi un messaggio",
+    "backHome": "Torna alla home"
+  },
+  "TeachingSearchComp": {
+    "searchForTeaching": "Cerca un insegnamento",
+    "typeToSearch": "Digita per cercare",
+    "noTeachingsMatchSearch": "Nessun insegnamento corrisponde alla ricerca"
+  },
+  "ViewTeachingPage": {
+    "goHome": "Vai alla home",
+    "questionsComments": "Domande / Commenti",
+    "leaveComment": "Lascia un commento",
+    "post": "Pubblica",
+    "noTeachingsPresent": "Nessun insegnamento presente",
+    "itemDoesNotExist": "L'elemento non esiste",
+    "loginToAddComment": "Accedi per commentare",
+    "quicklyLogin": "Accedi o registrati in un attimo per lasciare un commento",
+    "submit": "Invia",
+    "cancel": "Annulla"
+  },
+  "LoadingComp": {
+    "loading": "Caricamento"
+  },
+  "AboutUsPage": {
+    "links": "Link"
+  },
+  "LoginPage": {
+    "signUp": "Registrati",
+    "logIn": "Accedi",
+    "welcomeBack": "Bentornato",
+    "email": "E-mail",
+    "exampleEmail": "example@gmail.com",
+    "chooseUniqueEmail": "Scegli un indirizzo e-mail univoco per il tuo account.",
+    "password": "Password",
+    "characterLength": "Deve contenere almeno 8 caratteri.",
+    "submit": "Invia",
+    "continueWithGoogle": "Continua con Google",
+    "signUpInstead": "Crea un account"
+  },
+  "SignUpPage": {
+    "signUp": "Registrati",
+    "logIn": "Accedi",
+    "welcome": "Benvenuto!",
+    "name": "Nome",
+    "nameExample": "es. Mario Rossi",
+    "chooseUniqueName": "Scegli un nome univoco per il tuo account.",
+    "email": "E-mail",
+    "exampleEmail": "example@gmail.com",
+    "chooseUniqueEmail": "Scegli un indirizzo e-mail univoco per il tuo account.",
+    "password": "Password",
+    "characterLength": "Deve contenere almeno 8 caratteri.",
+    "submit": "Invia",
+    "continueWithGoogle": "Continua con Google",
+    "logInInstead": "Hai già un account? Accedi"
+  },
+  "FooterComp": {
+    "about": "Informazioni",
+    "aboutUs": "Chi siamo",
+    "mission": "Missione",
+    "reachOut": "Contatti",
+    "reachUs": "Scrivici in chat",
+    "askAquestion": "Fai una domanda",
+    "ourVideos": "I nostri video",
+    "ourSiteSections": "Sezioni del sito",
+    "teachings": "Insegnamenti",
+    "viewPopularQuestions": "Vedi le domande più frequenti",
+    "logOut": "Esci"
+  }
+}

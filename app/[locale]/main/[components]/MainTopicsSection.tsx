@@ -28,7 +28,7 @@ const MainTopicsSection = () => {
       return;
     }
     setChatNameError(false);
-    router.push(`/main/AskAQuestion?username=${chatRef.current?.value}`);
+    router.push(`/main/AskAQuestion?username=${encodeURIComponent(chatRef.current?.value ?? "")}`);
   };
 
   const onChatNameChange = (e: React.ChangeEvent<HTMLInputElement>) => {

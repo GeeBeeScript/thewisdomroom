@@ -1,0 +1,115 @@
+{
+  "IndexNavigation": {
+    "inspiredTeachings": "অনুপ্রেরণামূলক শিক্ষা",
+    "videos": "ভিডিও",
+    "questions": "প্রশ্ন",
+    "chats": "চ্যাট",
+    "aboutUs": "আমাদের সম্পর্কে",
+    "signUp": "সাইন আপ",
+    "goTo": "যান",
+    "logOut": "লগ আউট"
+  },
+  "HomePage": {
+    "majorTopics": "প্রধান বিষয়",
+    "popular": "জনপ্রিয়",
+    "readMore": "আরও পড়ুন",
+    "readLess": "কম দেখান",
+    "exploreQuestions": "প্রশ্ন ও উপলব্ধি ঘুরে দেখুন",
+    "curious": "কিছু জানতে চান? প্রশ্ন করুন",
+    "yourName": "আপনার নাম",
+    "askAway": "জিজ্ঞাসা করুন",
+    "addAName": "অনুগ্রহ করে একটি নাম লিখুন",
+    "directedToChat": "আপনাকে একটি চ্যাট উইন্ডোতে নিয়ে যাওয়া হবে"
+  },
+  "QuestionsComp": {
+    "title": "প্রশ্ন, শিক্ষা ও উপলব্ধি",
+    "openTeaching": "শিক্ষাটি পড়ুন"
+  },
+  "QuestionsPage": {
+    "title": "প্রশ্ন",
+    "readLess": "কম দেখান",
+    "readMore": "আরও পড়ুন"
+  },
+  "VideosComp": {
+    "videos": "ভিডিও"
+  },
+  "PopularQuestions": {
+    "title": "জনপ্রিয় প্রশ্ন",
+    "seeMore": "আরও দেখুন",
+    "seeLess": "কম দেখুন",
+    "seeAll": "সব দেখুন"
+  },
+  "ChatSection": {
+    "hello": "হ্যালো",
+    "conversations": "কথোপকথন",
+    "noConversations": "এখনও কোনো কথোপকথন নেই",
+    "typeInQuestion": "আপনার প্রথম প্রশ্নটি লিখুন",
+    "typeMessage": "একটি বার্তা লিখুন",
+    "backHome": "হোমে ফিরে যান"
+  },
+  "TeachingSearchComp": {
+    "searchForTeaching": "শিক্ষা খুঁজুন",
+    "typeToSearch": "খুঁজতে টাইপ করুন",
+    "noTeachingsMatchSearch": "আপনার অনুসন্ধানের সাথে মেলে এমন কোনো শিক্ষা পাওয়া যায়নি"
+  },
+  "ViewTeachingPage": {
+    "goHome": "হোমে যান",
+    "questionsComments": "প্রশ্ন / মন্তব্য",
+    "leaveComment": "মন্তব্য লিখুন",
+    "post": "পোস্ট করুন",
+    "noTeachingsPresent": "এখনও কোনো শিক্ষা নেই",
+    "itemDoesNotExist": "এই আইটেমটির অস্তিত্ব নেই",
+    "loginToAddComment": "মন্তব্য করতে লগ ইন করুন",
+    "quicklyLogin": "মন্তব্য করতে দ্রুত লগ ইন বা সাইন আপ করুন",
+    "submit": "জমা দিন",
+    "cancel": "বাতিল"
+  },
+  "LoadingComp": {
+    "loading": "লোড হচ্ছে"
+  },
+  "AboutUsPage": {
+    "links": "লিংক"
+  },
+  "LoginPage": {
+    "signUp": "সাইন আপ",
+    "logIn": "লগ ইন",
+    "welcomeBack": "আবার স্বাগতম",
+    "email": "ইমেল",
+    "exampleEmail": "example@gmail.com",
+    "chooseUniqueEmail": "আপনার অ্যাকাউন্টের জন্য এমন একটি ইমেল দিন যা আগে ব্যবহার হয়নি।",
+    "password": "পাসওয়ার্ড",
+    "characterLength": "কমপক্ষে ৮ অক্ষরের হতে হবে।",
+    "submit": "জমা দিন",
+    "continueWithGoogle": "Google দিয়ে চালিয়ে যান",
+    "signUpInstead": "নতুন অ্যাকাউন্ট খুলুন"
+  },
+  "SignUpPage": {
+    "signUp": "সাইন আপ",
+    "logIn": "লগ ইন",
+    "welcome": "স্বাগতম!",
+    "name": "নাম",
+    "nameExample": "যেমন, রহিম আহমেদ",
+    "chooseUniqueName": "আপনার অ্যাকাউন্টের জন্য একটি অনন্য নাম বেছে নিন।",
+    "email": "ইমেল",
+    "exampleEmail": "example@gmail.com",
+    "chooseUniqueEmail": "আপনার অ্যাকাউন্টের জন্য এমন একটি ইমেল দিন যা আগে ব্যবহার হয়নি।",
+    "password": "পাসওয়ার্ড",
+    "characterLength": "কমপক্ষে ৮ অক্ষরের হতে হবে।",
+    "submit": "জমা দিন",
+    "continueWithGoogle": "Google দিয়ে চালিয়ে যান",
+    "logInInstead": "আগে থেকেই অ্যাকাউন্ট আছে? লগ ইন করুন"
+  },
+  "FooterComp": {
+    "about": "পরিচিতি",
+    "aboutUs": "আমাদের সম্পর্কে",
+    "mission": "আমাদের লক্ষ্য",
+    "reachOut": "যোগাযোগ",
+    "reachUs": "চ্যাটে যোগাযোগ করুন",
+    "askAquestion": "প্রশ্ন করুন",
+    "ourVideos": "আমাদের ভিডিও",
+    "ourSiteSections": "সাইটের বিভাগসমূহ",
+    "teachings": "শিক্ষা",
+    "viewPopularQuestions": "জনপ্রিয় প্রশ্ন দেখুন",
+    "logOut": "লগ আউট"
+  }
+}

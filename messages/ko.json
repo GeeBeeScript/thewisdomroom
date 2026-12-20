@@ -1,0 +1,115 @@
+{
+  "IndexNavigation": {
+    "inspiredTeachings": "영감을 주는 가르침",
+    "videos": "동영상",
+    "questions": "질문",
+    "chats": "채팅",
+    "aboutUs": "소개",
+    "signUp": "회원가입",
+    "goTo": "바로가기",
+    "logOut": "로그아웃"
+  },
+  "HomePage": {
+    "majorTopics": "주요 주제",
+    "popular": "인기",
+    "readMore": "더 읽기",
+    "readLess": "접기",
+    "exploreQuestions": "질문과 깨달음 살펴보기",
+    "curious": "궁금한 점이 있나요? 질문해 보세요",
+    "yourName": "이름",
+    "askAway": "질문하기",
+    "addAName": "이름을 입력해 주세요",
+    "directedToChat": "채팅 창으로 이동합니다"
+  },
+  "QuestionsComp": {
+    "title": "질문, 가르침, 깨달음",
+    "openTeaching": "가르침 보기"
+  },
+  "QuestionsPage": {
+    "title": "질문",
+    "readLess": "접기",
+    "readMore": "더 읽기"
+  },
+  "VideosComp": {
+    "videos": "동영상"
+  },
+  "PopularQuestions": {
+    "title": "인기 질문",
+    "seeMore": "더 보기",
+    "seeLess": "접기",
+    "seeAll": "전체 보기"
+  },
+  "ChatSection": {
+    "hello": "안녕하세요",
+    "conversations": "대화",
+    "noConversations": "아직 대화가 없습니다",
+    "typeInQuestion": "첫 질문을 입력해 보세요",
+    "typeMessage": "메시지를 입력하세요",
+    "backHome": "홈으로 돌아가기"
+  },
+  "TeachingSearchComp": {
+    "searchForTeaching": "가르침 검색",
+    "typeToSearch": "검색어를 입력하세요",
+    "noTeachingsMatchSearch": "검색 결과와 일치하는 가르침이 없습니다"
+  },
+  "ViewTeachingPage": {
+    "goHome": "홈으로",
+    "questionsComments": "질문 / 댓글",
+    "leaveComment": "댓글 남기기",
+    "post": "등록",
+    "noTeachingsPresent": "등록된 가르침이 없습니다",
+    "itemDoesNotExist": "존재하지 않는 항목입니다",
+    "loginToAddComment": "로그인하고 댓글을 남겨 보세요",
+    "quicklyLogin": "간편하게 로그인하거나 가입하고 댓글을 남겨 보세요",
+    "submit": "제출",
+    "cancel": "취소"
+  },
+  "LoadingComp": {
+    "loading": "불러오는 중"
+  },
+  "AboutUsPage": {
+    "links": "링크"
+  },
+  "LoginPage": {
+    "signUp": "회원가입",
+    "logIn": "로그인",
+    "welcomeBack": "다시 오신 것을 환영합니다",
+    "email": "이메일",
+    "exampleEmail": "example@gmail.com",
+    "chooseUniqueEmail": "다른 계정에서 사용하지 않는 이메일을 입력하세요.",
+    "password": "비밀번호",
+    "characterLength": "8자 이상이어야 합니다.",
+    "submit": "제출",
+    "continueWithGoogle": "Google로 계속하기",
+    "signUpInstead": "회원가입하기"
+  },
+  "SignUpPage": {
+    "signUp": "회원가입",
+    "logIn": "로그인",
+    "welcome": "환영합니다!",
+    "name": "이름",
+    "nameExample": "예: 홍길동",
+    "chooseUniqueName": "다른 사용자와 겹치지 않는 이름을 정하세요.",
+    "email": "이메일",
+    "exampleEmail": "example@gmail.com",
+    "chooseUniqueEmail": "다른 계정에서 사용하지 않는 이메일을 입력하세요.",
+    "password": "비밀번호",
+    "characterLength": "8자 이상이어야 합니다.",
+    "submit": "제출",
+    "continueWithGoogle": "Google로 계속하기",
+    "logInInstead": "이미 계정이 있으신가요? 로그인"
+  },
+  "FooterComp": {
+    "about": "정보",
+    "aboutUs": "소개",
+    "mission": "미션",
+    "reachOut": "문의하기",
+    "reachUs": "채팅으로 문의하기",
+    "askAquestion": "질문하기",
+    "ourVideos": "동영상",
+    "ourSiteSections": "사이트 메뉴",
+    "teachings": "가르침",
+    "viewPopularQuestions": "인기 질문 보기",
+    "logOut": "로그아웃"
+  }
+}

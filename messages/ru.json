@@ -1,0 +1,115 @@
+{
+  "IndexNavigation": {
+    "inspiredTeachings": "Вдохновенные учения",
+    "videos": "Видео",
+    "questions": "Вопросы",
+    "chats": "Чаты",
+    "aboutUs": "О нас",
+    "signUp": "Регистрация",
+    "goTo": "Перейти",
+    "logOut": "Выйти"
+  },
+  "HomePage": {
+    "majorTopics": "Основные темы",
+    "popular": "Популярное",
+    "readMore": "Читать далее",
+    "readLess": "Свернуть",
+    "exploreQuestions": "Вопросы и размышления",
+    "curious": "Есть вопрос? Задайте его",
+    "yourName": "Ваше имя",
+    "askAway": "Спросить",
+    "addAName": "Пожалуйста, укажите имя",
+    "directedToChat": "Вы перейдёте в окно чата"
+  },
+  "QuestionsComp": {
+    "title": "Вопросы, учения и размышления",
+    "openTeaching": "Открыть учение"
+  },
+  "QuestionsPage": {
+    "title": "Вопросы",
+    "readLess": "Свернуть",
+    "readMore": "Читать далее"
+  },
+  "VideosComp": {
+    "videos": "Видео"
+  },
+  "PopularQuestions": {
+    "title": "Популярные вопросы",
+    "seeMore": "Показать больше",
+    "seeLess": "Свернуть",
+    "seeAll": "Показать все"
+  },
+  "ChatSection": {
+    "hello": "Здравствуйте",
+    "conversations": "Диалоги",
+    "noConversations": "Пока нет диалогов",
+    "typeInQuestion": "Напишите свой первый вопрос",
+    "typeMessage": "Введите сообщение",
+    "backHome": "На главную"
+  },
+  "TeachingSearchComp": {
+    "searchForTeaching": "Поиск учения",
+    "typeToSearch": "Начните вводить запрос",
+    "noTeachingsMatchSearch": "По вашему запросу ничего не найдено"
+  },
+  "ViewTeachingPage": {
+    "goHome": "На главную",
+    "questionsComments": "Вопросы / Комментарии",
+    "leaveComment": "Оставить комментарий",
+    "post": "Опубликовать",
+    "noTeachingsPresent": "Учений пока нет",
+    "itemDoesNotExist": "Запись не найдена",
+    "loginToAddComment": "Войдите, чтобы оставить комментарий",
+    "quicklyLogin": "Войдите или зарегистрируйтесь, чтобы оставить комментарий",
+    "submit": "Отправить",
+    "cancel": "Отмена"
+  },
+  "LoadingComp": {
+    "loading": "Загрузка"
+  },
+  "AboutUsPage": {
+    "links": "Ссылки"
+  },
+  "LoginPage": {
+    "signUp": "Регистрация",
+    "logIn": "Войти",
+    "welcomeBack": "С возвращением",
+    "email": "Эл. почта",
+    "exampleEmail": "example@gmail.com",
+    "chooseUniqueEmail": "Укажите адрес эл. почты, который ещё не используется.",
+    "password": "Пароль",
+    "characterLength": "Не менее 8 символов.",
+    "submit": "Отправить",
+    "continueWithGoogle": "Войти через Google",
+    "signUpInstead": "Создать аккаунт"
+  },
+  "SignUpPage": {
+    "signUp": "Регистрация",
+    "logIn": "Войти",
+    "welcome": "Добро пожаловать!",
+    "name": "Имя",
+    "nameExample": "например, Иван Петров",
+    "chooseUniqueName": "Выберите уникальное имя для аккаунта.",
+    "email": "Эл. почта",
+    "exampleEmail": "example@gmail.com",
+    "chooseUniqueEmail": "Укажите адрес эл. почты, который ещё не используется.",
+    "password": "Пароль",
+    "characterLength": "Не менее 8 символов.",
+    "submit": "Отправить",
+    "continueWithGoogle": "Войти через Google",
+    "logInInstead": "Уже есть аккаунт? Войти"
+  },
+  "FooterComp": {
+    "about": "О проекте",
+    "aboutUs": "О нас",
+    "mission": "Наша миссия",
+    "reachOut": "Связаться с нами",
+    "reachUs": "Напишите нам в чат",
+    "askAquestion": "Задать вопрос",
+    "ourVideos": "Наши видео",
+    "ourSiteSections": "Разделы сайта",
+    "teachings": "Учения",
+    "viewPopularQuestions": "Популярные вопросы",
+    "logOut": "Выйти"
+  }
+}

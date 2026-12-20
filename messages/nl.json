@@ -1,0 +1,115 @@
+{
+  "IndexNavigation": {
+    "inspiredTeachings": "Geïnspireerde leringen",
+    "videos": "Video's",
+    "questions": "Vragen",
+    "chats": "Chats",
+    "aboutUs": "Over ons",
+    "signUp": "Registreren",
+    "goTo": "Ga naar",
+    "logOut": "Uitloggen"
+  },
+  "HomePage": {
+    "majorTopics": "Hoofdthema's",
+    "popular": "Populair",
+    "readMore": "Lees meer",
+    "readLess": "Minder tonen",
+    "exploreQuestions": "Ontdek vragen en inzichten",
+    "curious": "Nieuwsgierig? Stel een vraag",
+    "yourName": "Je naam",
+    "askAway": "Stel je vraag",
+    "addAName": "Vul een naam in",
+    "directedToChat": "Je wordt doorgestuurd naar een chatvenster"
+  },
+  "QuestionsComp": {
+    "title": "Vragen, leringen en inzichten",
+    "openTeaching": "Lering openen"
+  },
+  "QuestionsPage": {
+    "title": "Vragen",
+    "readLess": "Minder tonen",
+    "readMore": "Lees meer"
+  },
+  "VideosComp": {
+    "videos": "Video's"
+  },
+  "PopularQuestions": {
+    "title": "Populaire vragen",
+    "seeMore": "Meer tonen",
+    "seeLess": "Minder tonen",
+    "seeAll": "Alles bekijken"
+  },
+  "ChatSection": {
+    "hello": "Hallo",
+    "conversations": "Gesprekken",
+    "noConversations": "Nog geen gesprekken",
+    "typeInQuestion": "Typ je eerste vraag",
+    "typeMessage": "Typ een bericht",
+    "backHome": "Terug naar home"
+  },
+  "TeachingSearchComp": {
+    "searchForTeaching": "Zoek een lering",
+    "typeToSearch": "Typ om te zoeken",
+    "noTeachingsMatchSearch": "Geen leringen gevonden voor je zoekopdracht"
+  },
+  "ViewTeachingPage": {
+    "goHome": "Naar home",
+    "questionsComments": "Vragen / Reacties",
+    "leaveComment": "Laat een reactie achter",
+    "post": "Plaatsen",
+    "noTeachingsPresent": "Nog geen leringen beschikbaar",
+    "itemDoesNotExist": "Dit item bestaat niet",
+    "loginToAddComment": "Log in om te reageren",
+    "quicklyLogin": "Log snel in of registreer je om een reactie te plaatsen",
+    "submit": "Verzenden",
+    "cancel": "Annuleren"
+  },
+  "LoadingComp": {
+    "loading": "Laden"
+  },
+  "AboutUsPage": {
+    "links": "Links"
+  },
+  "LoginPage": {
+    "signUp": "Registreren",
+    "logIn": "Inloggen",
+    "welcomeBack": "Welkom terug",
+    "email": "E-mailadres",
+    "exampleEmail": "example@gmail.com",
+    "chooseUniqueEmail": "Kies een uniek e-mailadres voor je account.",
+    "password": "Wachtwoord",
+    "characterLength": "Moet minimaal 8 tekens bevatten.",
+    "submit": "Verzenden",
+    "continueWithGoogle": "Doorgaan met Google",
+    "signUpInstead": "Account aanmaken"
+  },
+  "SignUpPage": {
+    "signUp": "Registreren",
+    "logIn": "Inloggen",
+    "welcome": "Welkom!",
+    "name": "Naam",
+    "nameExample": "bijv. Jan Jansen",
+    "chooseUniqueName": "Kies een unieke naam voor je account.",
+    "email": "E-mailadres",
+    "exampleEmail": "example@gmail.com",
+    "chooseUniqueEmail": "Kies een uniek e-mailadres voor je account.",
+    "password": "Wachtwoord",
+    "characterLength": "Moet minimaal 8 tekens bevatten.",
+    "submit": "Verzenden",
+    "continueWithGoogle": "Doorgaan met Google",
+    "logInInstead": "Heb je al een account? Inloggen"
+  },
+  "FooterComp": {
+    "about": "Over",
+    "aboutUs": "Over ons",
+    "mission": "Missie",
+    "reachOut": "Contact",
+    "reachUs": "Neem contact op via de chat",
+    "askAquestion": "Stel een vraag",
+    "ourVideos": "Onze video's",
+    "ourSiteSections": "Onderdelen van de site",
+    "teachings": "Leringen",
+    "viewPopularQuestions": "Bekijk populaire vragen",
+    "logOut": "Uitloggen"
+  }
+}

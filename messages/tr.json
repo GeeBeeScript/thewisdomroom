@@ -1,0 +1,115 @@
+{
+  "IndexNavigation": {
+    "inspiredTeachings": "İlham Veren Öğretiler",
+    "videos": "Videolar",
+    "questions": "Sorular",
+    "chats": "Sohbetler",
+    "aboutUs": "Hakkımızda",
+    "signUp": "Kaydol",
+    "goTo": "Git",
+    "logOut": "Çıkış yap"
+  },
+  "HomePage": {
+    "majorTopics": "Ana konular",
+    "popular": "Popüler",
+    "readMore": "Devamını oku",
+    "readLess": "Daha az göster",
+    "exploreQuestions": "Soruları ve içgörüleri keşfet",
+    "curious": "Merak ettiğin bir şey mi var? Sorunu paylaş",
+    "yourName": "Adın",
+    "askAway": "Sor",
+    "addAName": "Lütfen bir ad gir",
+    "directedToChat": "Bir sohbet penceresine yönlendirileceksin"
+  },
+  "QuestionsComp": {
+    "title": "Sorular, öğretiler ve içgörüler",
+    "openTeaching": "Öğretiyi aç"
+  },
+  "QuestionsPage": {
+    "title": "Sorular",
+    "readLess": "Daha az göster",
+    "readMore": "Devamını oku"
+  },
+  "VideosComp": {
+    "videos": "Videolar"
+  },
+  "PopularQuestions": {
+    "title": "Popüler sorular",
+    "seeMore": "Daha fazla gör",
+    "seeLess": "Daha az gör",
+    "seeAll": "Tümünü gör"
+  },
+  "ChatSection": {
+    "hello": "Merhaba",
+    "conversations": "Sohbetler",
+    "noConversations": "Henüz sohbet yok",
+    "typeInQuestion": "İlk sorunu yaz",
+    "typeMessage": "Bir mesaj yaz",
+    "backHome": "Ana sayfaya dön"
+  },
+  "TeachingSearchComp": {
+    "searchForTeaching": "Öğreti ara",
+    "typeToSearch": "Aramak için yazmaya başla",
+    "noTeachingsMatchSearch": "Aramanla eşleşen bir öğreti bulunamadı"
+  },
+  "ViewTeachingPage": {
+    "goHome": "Ana sayfaya git",
+    "questionsComments": "Sorular / Yorumlar",
+    "leaveComment": "Yorum bırak",
+    "post": "Paylaş",
+    "noTeachingsPresent": "Henüz öğreti yok",
+    "itemDoesNotExist": "Bu öğe mevcut değil",
+    "loginToAddComment": "Yorum yapmak için giriş yap",
+    "quicklyLogin": "Yorum eklemek için hızlıca giriş yap ya da kaydol",
+    "submit": "Gönder",
+    "cancel": "İptal"
+  },
+  "LoadingComp": {
+    "loading": "Yükleniyor"
+  },
+  "AboutUsPage": {
+    "links": "Bağlantılar"
+  },
+  "LoginPage": {
+    "signUp": "Kaydol",
+    "logIn": "Giriş yap",
+    "welcomeBack": "Tekrar hoş geldin",
+    "email": "E-posta",
+    "exampleEmail": "example@gmail.com",
+    "chooseUniqueEmail": "Hesabın için benzersiz bir e-posta adresi seç.",
+    "password": "Şifre",
+    "characterLength": "En az 8 karakter olmalı.",
+    "submit": "Gönder",
+    "continueWithGoogle": "Google ile devam et",
+    "signUpInstead": "Hesap oluştur"
+  },
+  "SignUpPage": {
+    "signUp": "Kaydol",
+    "logIn": "Giriş yap",
+    "welcome": "Hoş geldin!",
+    "name": "Ad",
+    "nameExample": "ör. Ahmet Yılmaz",
+    "chooseUniqueName": "Hesabın için benzersiz bir ad seç.",
+    "email": "E-posta",
+    "exampleEmail": "example@gmail.com",
+    "chooseUniqueEmail": "Hesabın için benzersiz bir e-posta adresi seç.",
+    "password": "Şifre",
+    "characterLength": "En az 8 karakter olmalı.",
+    "submit": "Gönder",
+    "continueWithGoogle": "Google ile devam et",
+    "logInInstead": "Zaten hesabın var mı? Giriş yap"
+  },
+  "FooterComp": {
+    "about": "Hakkında",
+    "aboutUs": "Hakkımızda",
+    "mission": "Misyonumuz",
+    "reachOut": "İletişim",
+    "reachUs": "Bize sohbetten ulaş",
+    "askAquestion": "Soru sor",
+    "ourVideos": "Videolarımız",
+    "ourSiteSections": "Site bölümleri",
+    "teachings": "Öğretiler",
+    "viewPopularQuestions": "Popüler soruları gör",
+    "logOut": "Çıkış yap"
+  }
+}

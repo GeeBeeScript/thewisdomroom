@@ -8,6 +8,7 @@ import Link from "next/link";
 import { UserAuth } from "@/app/context/auth-context";
 import { paths } from "@/app/paths";
 import { useTranslations } from "next-intl";
+import LanguageSwitcher from "./LanguageSwitcher";
 
 const MainNavigation = () => {
   const [menuIsOpen, setMenuIsOpen] = useState<boolean>(false);
@@ -33,8 +34,9 @@ const MainNavigation = () => {
         <li className="sm:max-2xl:hidden mr-3" onClick={onOpenMenu}>
           <Menu />
         </li>
-        <li>
+        <li className="flex items-center gap-1.5 sm:gap-3">
           <p className="font-bold text-[1.2rem] font-fraunces">The Wisdom Room</p>
+          <LanguageSwitcher />
         </li>
 
         <li className="hidden md:flex justify-between items-center gap-4 mx-4">

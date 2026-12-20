@@ -30,7 +30,8 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import Link from "next/link";
-import { deleteTeaching } from "@/actions/teaching-actions";
+import { deleteTeaching, getMissingLanguages, publishTeaching } from "@/actions/teaching-actions";
+import { runTranslations } from "@/lib/run-translations";
 import { paths } from "@/app/paths";
 import { TeachingRecord } from "./DisplayTeachings";
 import { PriorityChip, formatDate } from "./TeacherUi";
@@ -43,8 +44,36 @@ const TeachingCard = ({
   onDeleted: (id: string) => void;
 }) => {
   const [open, setOpen] = useState(false);
-  const { id, title, description, bannerColour, priority, priorityRank, updatedAt, comment } =
-    teaching;
+  const {
+    id,
+    title,
+    description,
+    bannerColour,
+    priority,
+    priorityRank,
+    updatedAt,
+    comment,
+    isTranslated,
+    transactionGroupId,
+  } = teaching;
+  const [published, setPublished] = useState(isTranslated);
+  const [finishing, setFinishing] = useState(false);
+
+  const finishTranslations = async () => {
+    setFinishing(true);
+    try {
+      const missing = await getMissingLanguages(id);
+      const failed = await runTranslations(id, missing, () => {});
+      if (failed.length) throw new Error("Translations failed");
+      await publishTeaching(id);
+      setPublished(true);
+      toast.success("Teaching published");
+    } catch {
+      toast.error("Some translations failed", { description: "Try again in a moment." });
+    } finally {
+      setFinishing(false);
+    }
+  };
 
   const deleteTeachingHandler = async () => {
     toast.promise(
@@ -84,6 +113,21 @@ const TeachingCard = ({
             {title}
           </Link>
           <p className="text-sm text-[#666] line-clamp-2">{description}</p>
+          {!published && (
+            <div className="flex items-center justify-between gap-2 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">
+              <span>Translations incomplete. Not public yet.</span>
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                className="h-7"
+                disabled={finishing}
+                onClick={finishTranslations}
+              >
+                {finishing ? "Translating…" : "Finish"}
+              </Button>
+            </div>
+          )}
           <div className="mt-auto pt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#888]">
             <span className="flex items-center gap-1">
               <Clock size={13} />
@@ -119,13 +163,17 @@ const TeachingCard = ({
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuItem asChild>
-                <Link href={paths.main.viewTeaching(id)} className="cursor-pointer">
-                  <ExternalLink />
-                  Open public page
-                </Link>
-              </DropdownMenuItem>
-              <DropdownMenuSeparator />
+              {published && transactionGroupId && (
+                <>
+                  <DropdownMenuItem asChild>
+                    <Link href={paths.main.viewTeaching(transactionGroupId)} className="cursor-pointer">
+                      <ExternalLink />
+                      Open public page
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                </>
+              )}
               <DropdownMenuItem
                 variant="destructive"
                 className="cursor-pointer"
@@ -147,7 +195,7 @@ const TeachingCard = ({
           <AlertDialogHeader>
             <AlertDialogTitle>Delete “{title}”?</AlertDialogTitle>
             <AlertDialogDescription>
-              It will be permanently removed from the database
+              It will be permanently removed from the database, along with all of its translations
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

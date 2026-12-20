@@ -19,7 +19,7 @@ interface TeacherFormType {
     priorityRank,
   }: firstPostContent) => void;
   postSecondContent: ({ content, comment }: secondPostContent) => void;
-  submitPostContent: () => Promise<void>;
+  submitPostContent: () => Promise<string>;
 }
 
 const TeacherFormContext = createContext<TeacherFormType | null>(null);
@@ -90,7 +90,7 @@ export const TeacherFormContextProvider = ({
     ) {
       throw new Error("Missing required fields");
     }
-    await createTeaching(postContent as TeachingFormData);
+    return await createTeaching(postContent as TeachingFormData);
   };
 
   return (

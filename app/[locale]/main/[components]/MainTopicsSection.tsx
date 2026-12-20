@@ -10,7 +10,11 @@ function limitWords(text: string, wordamount: number) {
   return text.split(" ").slice(0, wordamount).join(" ");
 }
 
-const MainTopicsSection = () => {
+interface MainTopicsSectionProps {
+  word: { title: string; mainContent: string } | null;
+}
+
+const MainTopicsSection = ({ word }: MainTopicsSectionProps) => {
   const [mainExpandStatus, setMainExpandStatus] = useState<boolean>(false);
   const [chatNameError, setChatNameError] = useState<boolean>(false);
   const chatRef = useRef<HTMLInputElement>(null);
@@ -45,120 +49,18 @@ const MainTopicsSection = () => {
         </h1>
       </div>
       <div className=" grid grid-cols-1 max-md:gap-4 gap-2 md:grid-cols-2 md:grid-rows-3">
+        {word && (
         <div
           className={`${!mainExpandStatus ? "md:row-span-3" : "md:col-span-2 md:row-span-3 mb-5"} md:mr-3 px-5 py-3 bg-white shadow-[2px_2px_3px_1px_rgba(0,0,0,0.49)]`}
         >
           <div className="flex flex-col justify-evenly items-center gap-2 font-manrope text-[#444]">
             <p className="font-bold my-2 py-2 font-chivo text-3xl  border-b border-black/20 text-center">
-              What is the Word?
+              {word.title}
             </p>
             <div
-              className={`px-2 relative max-md:hidden ${mainExpandStatus ? "" : "line-clamp-20"}`}
+              className={`px-2 relative whitespace-pre-line max-md:hidden ${mainExpandStatus ? "" : "line-clamp-20"}`}
             >
-              What is The Word? Jesus said: “Ye do err, not knowing the
-              scriptures, nor the power of God.” Notice something. Jesus
-              distinguishes between “the scriptures” and “the power of God.”
-              Why? Because the power of God is The Word. I can say, “Man’s best
-              friend is cool.” I haven’t explained that man’s best friend is a
-              dog. But if you know what man’s best friend is, you understand
-              what I mean: dogs are cool. The books of the Bible write this way.
-              They make statements based upon the end-result meaning, then
-              expect you to search the other writings, the other Scriptures, to
-              discover what they are talking about. The confirmations reveal
-              what The Word is. Remember, “Bible” simply means books. It isn’t
-              one book. It is a collection of 66 books, written by approximately
-              40 witnesses. That is why the two-witness principle in the books
-              of the Bible is so important: “In the mouth of two or three
-              witnesses every word may be established.” Moses himself
-              established this as a principle of judgment. So why do we assume
-              this rule applies to humans, but somehow doesn’t apply to God?
-              David gives us the clue: “For ever, O LORD, thy word is settled in
-              heaven.” You cannot settle something with yourself. You don’t
-              agree alone. The hint is that the Father and the Son agreed. The
-              Word was settled in heaven because the Father and the Son
-              established it together in the eternal world. Jesus confirmed
-              exactly this principle: “I am one that bear witness of myself, and
-              the Father that sent me beareth witness of me.” Two witnesses. So
-              when I judge a biblical claim to be God’s Word, where is the
-              confirmation? There are approximately 259,000 confirmations across
-              the 40 books, according to cross-reference analysis. Whether
-              someone calculates 5,000, 100,000 or 259,000 is almost irrelevant
-              to my point. The point is the vast network of cross-references and
-              confirmations. Not random statements. Testimony confirming
-              testimony. 40 witnesses. 66 books. Approximately 1,850 years of
-              testimony, from Moses to John. That is The Word. This is why I
-              don’t accept every statement in the books of the Bible as The Word
-              merely because it is written in the Scriptures. Jesus didn’t
-              either. Jesus established that many things Moses wrote were not
-              eternal laws for all humanity, but were permitted because of “the
-              hardness of your hearts.” Moses gave 10 commandments. Christ gave
-              the rich young ruler 7. And Christ removed the laws that did not
-              apply to humanity universally. Why? Because Moses was not the
-              final authority. Jesus is. Eagle-eyed scholars can search the
-              books of the Old and New Testament and find that no other writer
-              confirms many of the laws Moses gave as eternal laws for all
-              humanity. And this is where people forget something important. God
-              the Father was Lord and King over Israel. Until Israel asked for a
-              human king. They chose Saul. You can read the whole account in
-              Samuel. The Father was the King. Then Israel demanded an earthly
-              executive. And this gives us another way to understand the law. An
-              executive branch can issue commands and administer laws, but those
-              decisions remain subject to the higher authority that established
-              the government. The Father gave Israel laws for a particular
-              dispensation. But the eternal laws for humanity had to be
-              established in the eternal world by the Father and the Son. The
-              New Testament reveals the laws of that invisible world. That is
-              why Jesus said: “I am the Lord of the sabbath.” He governs the
-              law. This is what it means to say Jesus is Lord. His law presides
-              over every other law: “Thou shalt love thy neighbour as thyself.”
-              John confirmed it. Matthew confirmed it. Paul confirmed it. Moses
-              confirmed the principle. And Paul said: “For all the law is
-              fulfilled in one word, even in this; Thou shalt love thy neighbour
-              as thyself.” So the law is not simply about what Moses wrote. It
-              is about what has been established by the witnesses. And this is
-              exactly why the witness principle matters. I don’t have to accept
-              everything Paul says as The Word either. Paul himself said: “I
-              speak this, not the Lord.” Three times he makes this distinction.
-              So Paul is not above the witness rule. I can correct Paul, but
-              only according to The Word. His statements concerning women
-              preaching in the church, covering the hair, and other such
-              instructions are not confirmed by the other 40 witnesses in the
-              same way that the command to love your neighbour is. And Paul
-              himself highlighted that he was giving his own judgment, not a
-              command from the Lord. So who is “The Lord”? Paul tells us: “Now
-              the Lord is that Spirit.” NOW. This dispensation. The Lord is The
-              Spirit. And Paul says: “All scripture is given by inspiration of
-              God.” But notice the distinction. The written word can contain
-              testimony, history, prophecy and instruction without every
-              statement recorded being an eternal law for all humanity. Jesus
-              always said: “It is written.” He didn’t say, “Isaiah wrote.” Why?
-              Because the writing existed before the earthly writer. David
-              confirmed this: “For ever, O LORD, thy word is settled in heaven.”
-              Written. Established. Settled. In the invisible world. And John
-              confirms the same thing. Jesus said: “My judgment is true: for I
-              am not alone, but I and the Father that sent me. It is also
-              written in your law, that the testimony of two men is true. I am
-              one that bear witness of myself, and the Father that sent me
-              beareth witness of me.” There it is. Two witnesses. Jesus and His
-              Father. And now John 1:1 becomes much clearer: “In the beginning
-              was the Word, and the Word was with God, and the Word was God.”
-              Before the Word became flesh, the Word already existed. In that
-              eternal, invisible world, His form is The Word. It is His nature.
-              His structure. His expression. And He and His Father established
-              the testimony there, before it ever came into our visible world.
-              We live in a universe where approximately 95.4% of what we call
-              the universe is invisible to us, what science describes through
-              dark matter and dark energy. We don’t even fully understand that
-              invisible world. But the books of the Bible have been telling us:
-              The Word was established there first. Then the testimony came into
-              the visible world. Then it was written. Then witness after witness
-              confirmed it. That is why I don’t simply ask: “Is it written?” I
-              ask: “Is it established?” Where are the witnesses? Where is the
-              confirmation? Where is The Word? Because in God’s court, a claim
-              is not established simply because somebody says it. The witness
-              rule is law. And once you understand that, you begin to understand
-              what The Word actually is. The Word is the power of God. And the
-              books are the witnesses.
+              {word.mainContent}
               {mainExpandStatus ? (
                 <div
                   className="absolute right-0 bottom-0 font-bold text-[#333] cursor-pointer px-2 shadow-3xl bg-white"
@@ -176,112 +78,9 @@ const MainTopicsSection = () => {
               )}
             </div>
             <div
-              className={`px-2 relative md:hidden ${mainExpandStatus ? "" : "line-clamp-2"}`}
+              className={`px-2 relative whitespace-pre-line md:hidden ${mainExpandStatus ? "" : "line-clamp-2"}`}
             >
-              What is The Word? Jesus said: “Ye do err, not knowing the
-              scriptures, nor the power of God.” Notice something. Jesus
-              distinguishes between “the scriptures” and “the power of God.”
-              Why? Because the power of God is The Word. I can say, “Man’s best
-              friend is cool.” I haven’t explained that man’s best friend is a
-              dog. But if you know what man’s best friend is, you understand
-              what I mean: dogs are cool. The books of the Bible write this way.
-              They make statements based upon the end-result meaning, then
-              expect you to search the other writings, the other Scriptures, to
-              discover what they are talking about. The confirmations reveal
-              what The Word is. Remember, “Bible” simply means books. It isn’t
-              one book. It is a collection of 66 books, written by approximately
-              40 witnesses. That is why the two-witness principle in the books
-              of the Bible is so important: “In the mouth of two or three
-              witnesses every word may be established.” Moses himself
-              established this as a principle of judgment. So why do we assume
-              this rule applies to humans, but somehow doesn’t apply to God?
-              David gives us the clue: “For ever, O LORD, thy word is settled in
-              heaven.” You cannot settle something with yourself. You don’t
-              agree alone. The hint is that the Father and the Son agreed. The
-              Word was settled in heaven because the Father and the Son
-              established it together in the eternal world. Jesus confirmed
-              exactly this principle: “I am one that bear witness of myself, and
-              the Father that sent me beareth witness of me.” Two witnesses. So
-              when I judge a biblical claim to be God’s Word, where is the
-              confirmation? There are approximately 259,000 confirmations across
-              the 40 books, according to cross-reference analysis. Whether
-              someone calculates 5,000, 100,000 or 259,000 is almost irrelevant
-              to my point. The point is the vast network of cross-references and
-              confirmations. Not random statements. Testimony confirming
-              testimony. 40 witnesses. 66 books. Approximately 1,850 years of
-              testimony, from Moses to John. That is The Word. This is why I
-              don’t accept every statement in the books of the Bible as The Word
-              merely because it is written in the Scriptures. Jesus didn’t
-              either. Jesus established that many things Moses wrote were not
-              eternal laws for all humanity, but were permitted because of “the
-              hardness of your hearts.” Moses gave 10 commandments. Christ gave
-              the rich young ruler 7. And Christ removed the laws that did not
-              apply to humanity universally. Why? Because Moses was not the
-              final authority. Jesus is. Eagle-eyed scholars can search the
-              books of the Old and New Testament and find that no other writer
-              confirms many of the laws Moses gave as eternal laws for all
-              humanity. And this is where people forget something important. God
-              the Father was Lord and King over Israel. Until Israel asked for a
-              human king. They chose Saul. You can read the whole account in
-              Samuel. The Father was the King. Then Israel demanded an earthly
-              executive. And this gives us another way to understand the law. An
-              executive branch can issue commands and administer laws, but those
-              decisions remain subject to the higher authority that established
-              the government. The Father gave Israel laws for a particular
-              dispensation. But the eternal laws for humanity had to be
-              established in the eternal world by the Father and the Son. The
-              New Testament reveals the laws of that invisible world. That is
-              why Jesus said: “I am the Lord of the sabbath.” He governs the
-              law. This is what it means to say Jesus is Lord. His law presides
-              over every other law: “Thou shalt love thy neighbour as thyself.”
-              John confirmed it. Matthew confirmed it. Paul confirmed it. Moses
-              confirmed the principle. And Paul said: “For all the law is
-              fulfilled in one word, even in this; Thou shalt love thy neighbour
-              as thyself.” So the law is not simply about what Moses wrote. It
-              is about what has been established by the witnesses. And this is
-              exactly why the witness principle matters. I don’t have to accept
-              everything Paul says as The Word either. Paul himself said: “I
-              speak this, not the Lord.” Three times he makes this distinction.
-              So Paul is not above the witness rule. I can correct Paul, but
-              only according to The Word. His statements concerning women
-              preaching in the church, covering the hair, and other such
-              instructions are not confirmed by the other 40 witnesses in the
-              same way that the command to love your neighbour is. And Paul
-              himself highlighted that he was giving his own judgment, not a
-              command from the Lord. So who is “The Lord”? Paul tells us: “Now
-              the Lord is that Spirit.” NOW. This dispensation. The Lord is The
-              Spirit. And Paul says: “All scripture is given by inspiration of
-              God.” But notice the distinction. The written word can contain
-              testimony, history, prophecy and instruction without every
-              statement recorded being an eternal law for all humanity. Jesus
-              always said: “It is written.” He didn’t say, “Isaiah wrote.” Why?
-              Because the writing existed before the earthly writer. David
-              confirmed this: “For ever, O LORD, thy word is settled in heaven.”
-              Written. Established. Settled. In the invisible world. And John
-              confirms the same thing. Jesus said: “My judgment is true: for I
-              am not alone, but I and the Father that sent me. It is also
-              written in your law, that the testimony of two men is true. I am
-              one that bear witness of myself, and the Father that sent me
-              beareth witness of me.” There it is. Two witnesses. Jesus and His
-              Father. And now John 1:1 becomes much clearer: “In the beginning
-              was the Word, and the Word was with God, and the Word was God.”
-              Before the Word became flesh, the Word already existed. In that
-              eternal, invisible world, His form is The Word. It is His nature.
-              His structure. His expression. And He and His Father established
-              the testimony there, before it ever came into our visible world.
-              We live in a universe where approximately 95.4% of what we call
-              the universe is invisible to us, what science describes through
-              dark matter and dark energy. We don’t even fully understand that
-              invisible world. But the books of the Bible have been telling us:
-              The Word was established there first. Then the testimony came into
-              the visible world. Then it was written. Then witness after witness
-              confirmed it. That is why I don’t simply ask: “Is it written?” I
-              ask: “Is it established?” Where are the witnesses? Where is the
-              confirmation? Where is The Word? Because in God’s court, a claim
-              is not established simply because somebody says it. The witness
-              rule is law. And once you understand that, you begin to understand
-              what The Word actually is. The Word is the power of God. And the
-              books are the witnesses.
+              {word.mainContent}
               {mainExpandStatus ? (
                 <div
                   className="absolute right-0 bottom-0 font-bold text-[#333] cursor-pointer px-2 shadow-3xl bg-white"
@@ -307,6 +106,7 @@ const MainTopicsSection = () => {
             </div>
           </div>
         </div>
+        )}
         <div className="max-md:hidden bg-gray-200/40 rounded-lg px-5 py-3 flex justify-center items-center font-manrope">
           <Link
             href={paths.main.viewTeaching("cmny4nxu10001i0wf2wd4ninn")}

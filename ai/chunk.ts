@@ -1,4 +1,4 @@
-export function splitIntoChunks(text: string, maxChars = 1200) {
+export function splitIntoChunks(text: string, maxChars = 12000) {
     const paragraphs = text.split(/\n{2,}/)
     const chunks: string[] = []
     let current = ""

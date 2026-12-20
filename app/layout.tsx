@@ -6,6 +6,7 @@ import "./globals.css";
 import { AuthContextProvider } from "./context/auth-context";
 import { Toaster } from "sonner";
 import { TeacherFormContextProvider } from "./context/teaching-form-context";
+import { useParams } from "next/navigation";
 
 
 // export const metadata: Metadata = {
@@ -18,8 +19,11 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const params = useParams<{ locale?: string }>();
+  const locale = params?.locale ?? "en";
+
   return (
-    <html lang="en">
+    <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} ${manrope.variable} ${chivo.variable} ${fira.variable} ${hanken.variable} antialiased`}
       >

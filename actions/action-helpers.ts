@@ -11,9 +11,9 @@ export function createSlug(value: string) {
 
 export const languages = [
   { code: "fr", name: "French" },
-  { code: "ar", name: "Arabic" },
+  { code: "ar", name: "Modern Standard Arabic" },
   { code: "es", name: "Spanish" },
-  { code: "pt", name: "Portuguese" },
+  { code: "pt", name: "Brazilian Portuguese" },
   { code: "de", name: "German" },
   { code: "ru", name: "Russian" },
   { code: "ms", name: "Malay" },
@@ -22,7 +22,7 @@ export const languages = [
   { code: "nl", name: "Dutch" },
   { code: "ja", name: "Japanese" },
   { code: "ko", name: "Korean" },
-  { code: "zh", name: "Mandarin Chinese" },
+  { code: "zh", name: "Simplified Chinese (Mandarin)" },
   { code: "hi", name: "Hindi" },
   { code: "bn", name: "Bengali" },
   { code: "sv", name: "Swedish" },

@@ -149,7 +149,7 @@ const EditTeaching = ({ params }: editPageProps) => {
                   </Link>
                 </Button>
                 <Button asChild variant="ghost" size="sm">
-                  <Link href={paths.main.viewTeaching(teachingItems.id)}>
+                  <Link href={paths.main.viewTeaching(teachingItems.transactionGroupId ?? teachingItems.id)}>
                     <ExternalLink />
                     <span>Public page</span>
                   </Link>

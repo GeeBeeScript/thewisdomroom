@@ -11,6 +11,7 @@ import { useTranslations } from "next-intl";
 
 interface particularTeachingItem {
   id: string;
+  transactionGroupId: string | null;
   title: string;
   image: string | null;
   description: string;
@@ -85,7 +86,7 @@ const ViewTeachings = () => {
               teachings?.map((item) => (
                 <ViewTeachingsItem
                   key={item.id}
-                  id={item.id}
+                  id={item.transactionGroupId ?? item.id}
                   title={item.title}
                   description={item.description}
                   mainContent={item.mainContent}

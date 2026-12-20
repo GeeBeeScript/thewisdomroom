@@ -6,7 +6,12 @@ import { mapWithLimit } from "@/lib/map-with-limit";
 
 const model = openai(process.env.OPENAI_TRANSLATION_MODEL!);
 
-const SYSTEM = `You are a professional translator of spiritual teachings. Translate naturally; keep the author's tone and meaning exactly`;
+const SYSTEM = `You are a professional translator of spiritual teachings.
+Translate faithfully and naturally, the way a native speaker would write it; keep the author's tone and meaning.
+Do not add, remove, summarise or explain anything.
+Keep every line break and paragraph break exactly as in the source.
+Keep scripture references, names and numbers accurate, using the standard form in the target language.
+Return only the requested JSON fields.`;
 
 const GLOSSARY: Record<string, string> = {
   fr: "",
@@ -39,12 +44,12 @@ type Source = {
   content: string;
 };
 
-export async function call<S extends z.ZodTypeAny>(
+export async function call<S extends z.ZodType>(
   schema: S,
   payload: object,
   lang: Lang,
   cacheKey: string,
-) {
+): Promise<z.infer<S>> {
   const sourceChars = JSON.stringify(payload).length;
   const { output, finishReason, usage } = await generateText({
     model,
@@ -57,7 +62,7 @@ export async function call<S extends z.ZodTypeAny>(
     maxOutputTokens: Math.ceil(sourceChars / 2) + 2000,
     providerOptions: {
         openai: {
-            reasoningEffort: "minimal",
+            reasoningEffort: process.env.OPENAI_REASONING_EFFORT ?? "none",
             promptCacheKey: cacheKey
         }
     }

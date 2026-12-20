@@ -11,6 +11,7 @@ import { GoogleGenAI } from "@google/genai";
 import { geminiTranslationRequest } from "@/ai/gemini";
 import { groqTranslationRequest } from "@/ai/groq";
 import { requireTeacher } from "@/lib/teacher-session";
+import { readTableFor, tableFor } from "@/ai/translation-tables";
 
 interface createTeachingParams {
   title: string;
@@ -43,94 +44,15 @@ interface addQuestionParams {
   priorityRank?: number;
 }
 
-const availableTeachings = [
-  {
-    code: "en",
-    dbTable: db.teachings,
-  },
-  {
-    code: "fr",
-    dbTable: db.frenchTeachings,
-  },
-  {
-    code: "es",
-    dbTable: db.spanishTeachings,
-  },
-  {
-    code: "ar",
-    dbTable: db.arabicTeachings,
-  },
-  {
-    code: "pt",
-    dbTable: db.portugueseTeachings,
-  },
-  {
-    code: "de",
-    dbTable: db.germanTeachings,
-  },
-  {
-    code: "ru",
-    dbTable: db.russianTeachings,
-  },
-  {
-    code: "ms",
-    dbTable: db.malayTeachings,
-  },
-  {
-    code: "sw",
-    dbTable: db.swahiliTeachings,
-  },
-  {
-    code: "it",
-    dbTable: db.italianTeachings,
-  },
-  {
-    code: "nl",
-    dbTable: db.dutchTeachings,
-  },
-  {
-    code: "ja",
-    dbTable: db.japaneseTeachings,
-  },
-  {
-    code: "ko",
-    dbTable: db.koreanTeachings,
-  },
-  {
-    code: "zh",
-    dbTable: db.mandarinTeachings,
-  },
-  {
-    code: "hi",
-    dbTable: db.hindiTeachings,
-  },
-  {
-    code: "bn",
-    dbTable: db.bengaliTeachings,
-  },
-  {
-    code: "sv",
-    dbTable: db.bengaliTeachings,
-  },
-  {
-    code: "tr",
-    dbTable: db.turkishTeachings,
-  },
-]
-
-
-const getLocaleValue = async () => {
-  const localeValue = await getLocale()
-  return localeValue
-}
-
-const teachingTable = async () => {
-  const localeValue = await getLocale()
-  const particularTable = availableTeachings.find((availableTeaching) => ( availableTeaching.code === localeValue))?.dbTable
-  if (!particularTable) return
-
-  return await particularTable
-}
+const publishedTeachings = async () => {
+  const locale = await getLocale();
+  const published = await db.teachings.findMany({
+    where: { isTranslated: true },
+    select: { transactionGroupId: true },
+  });
+  const ids = published.flatMap((t) => (t.transactionGroupId ? [t.transactionGroupId] : []));
+  return { table: readTableFor(locale), where: { transactionGroupId: { in: ids } } };
+};
 
 export const getTeachingsWithoutValues = async () => {
   await requireTeacher();
@@ -240,45 +162,75 @@ export const getQuestions = async (amount?: number) => {
 
 export const createTeaching = async ({
   title,
-  imageUrl,
   imageColor,
   description,
-  todaysWord,
   priority,
   priorityRank,
   content,
   comment,
 }: createTeachingParams) => {
   await requireTeacher();
-  await db.teachings.create({
+  const created = await db.teachings.create({
     data: {
-      title: title,
+      title,
+      slug: createSlug(title),
+      transactionGroupId: crypto.randomUUID(),
       bannerColour: imageColor,
-      description: description,
-      priority: priority,
-      priorityRank: priorityRank,
+      description,
+      priority,
+      priorityRank,
       mainContent: content,
-      comment: comment,
+      comment,
     },
+    select: { id: true },
   });
+  return created.id;
+};
+
+export const getMissingLanguages = async (id: string) => {
+  await requireTeacher();
+  const teaching = await db.teachings.findUnique({ where: { id }, select: { transactionGroupId: true } });
+  const groupId = teaching?.transactionGroupId;
+  if (!groupId) throw new Error("Teaching not found");
+  const found = await Promise.all(
+    languages.map(async ({ code }) => ((await tableFor(code)?.count({ where: { transactionGroupId: groupId } })) ?? 0) > 0),
+  );
+  return languages.filter((_, i) => !found[i]).map(({ code }) => code);
+};
+
+export const publishTeaching = async (id: string) => {
+  const missing = await getMissingLanguages(id);
+  if (missing.length) throw new Error(`Missing translations: ${missing.join(", ")}`);
+  await db.teachings.update({ where: { id }, data: { isTranslated: true } });
+  revalidatePath(paths.teacher.teacherPage());
+  revalidatePath("/", "layout");
+};
+
+export const getTeachingBySlug = async (slug: string, locale: string) => {
+  try {
+    const english = await db.teachings.findFirst({
+      where: { slug, isTranslated: true },
+      select: { title: true, mainContent: true, transactionGroupId: true },
+    });
+    if (!english?.transactionGroupId || locale === "en") return english;
+    const translated = await readTableFor(locale).findUnique({
+      where: { transactionGroupId: english.transactionGroupId },
+      select: { title: true, mainContent: true, transactionGroupId: true },
+    });
+    return translated ?? english;
+  } catch (error) {
+    console.log(error);
+    return null;
+  }
 };
 
 export const getAllTeachings = async () => {
-  const allTeachings = await db.teachings.findMany({
+  const { table, where } = await publishedTeachings();
+  return table.findMany({
+    where,
     omit: { comment: true },
-    orderBy: [
-      {
-        priorityRank: {
-          sort: "asc",
-          nulls: "last",
-        },
-      },
-      {
-        updatedAt: "desc",
-      },
-    ],
+    orderBy: [{ priorityRank: { sort: "asc", nulls: "last" } }, { updatedAt: "desc" }],
   });
-  return allTeachings;
 };
 
 export const getTeacherTeachings = async () => {
@@ -300,34 +252,26 @@ export const getTeacherTeachings = async () => {
 };
 
 export const getTeachingsTitleandDesc = async () => {
-  const allTeachings = await db.teachings.findMany({
-    select: {
-      id: true,
-      title: true,
-      description: true,
-      bannerColour: true,
-    },
-    orderBy: {
-      updatedAt: "desc",
-    },
+  const { table, where } = await publishedTeachings();
+  return table.findMany({
+    where,
+    select: { id: true, transactionGroupId: true, title: true, description: true, bannerColour: true },
+    orderBy: { updatedAt: "desc" },
   });
-  return allTeachings;
 };
 
-export const getTeaching = async (id: string) => {
-  let particularTeaching;
+export const getTeaching = async (groupId: string) => {
   try {
-    particularTeaching = await db.teachings.findUniqueOrThrow({
-      where: {
-        id: id,
-      },
-      omit: { comment: true },
+    const english = await db.teachings.findUnique({
+      where: { transactionGroupId: groupId },
+      select: { isTranslated: true },
     });
-    return particularTeaching;
+    if (!english?.isTranslated) return null;
+    const table = readTableFor(await getLocale());
+    return await table.findUnique({ where: { transactionGroupId: groupId }, omit: { comment: true } });
   } catch (error) {
-    particularTeaching = null;
     console.log(error);
-    return particularTeaching;
+    return null;
   }
 };
 
@@ -365,20 +309,18 @@ export const updateTeaching = async ({
       comment: comment,
     },
   });
+  revalidatePath("/", "layout");
 };
 
 export const getTeachingQty = async (quantity: number) => {
   try {
-    const fiveTeachings = await db.teachings.findMany({
+    const { table, where } = await publishedTeachings();
+    return await table.findMany({
+      where,
       take: quantity,
       omit: { comment: true },
-      orderBy: {
-        updatedAt: "desc",
-      },
+      orderBy: { updatedAt: "desc" },
     });
-
-    if (!fiveTeachings) throw new Error("Not enough Teachings");
-    return fiveTeachings;
   } catch (error) {
     console.log(error);
   }
@@ -386,11 +328,19 @@ export const getTeachingQty = async (quantity: number) => {
 
 export const deleteTeaching = async (id: string) => {
   await requireTeacher();
-  await db.teachings.delete({
-    where: {
-      id: id,
-    },
-  });
+  const teaching = await db.teachings.findUnique({ where: { id }, select: { transactionGroupId: true } });
+  if (!teaching) throw new Error("Teaching not found");
+  const groupId = teaching.transactionGroupId;
+  await db.$transaction([
+    ...(groupId
+      ? languages.flatMap(({ code }) => {
+          const table = tableFor(code);
+          return table ? [table.deleteMany({ where: { transactionGroupId: groupId } })] : [];
+        })
+      : []),
+    db.teachings.delete({ where: { id } }),
+  ]);
   revalidatePath(paths.teacher.teacherPage());
+  revalidatePath("/", "layout");
 };
 

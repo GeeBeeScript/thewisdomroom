@@ -26,7 +26,7 @@ export const addComment = async(teachingId: string, idToken: string, comment: st
 
     const teaching = await db.teachings.findUnique({
         where: {
-            id: teachingId
+            transactionGroupId: teachingId
         }
     })
     if (!teaching) throw new Error("Teaching not found")
@@ -43,7 +43,7 @@ export const addComment = async(teachingId: string, idToken: string, comment: st
 
     await db.teachings.update({
         where: {
-            id: teachingId
+            transactionGroupId: teachingId
         },
         data: {
             usersComments: updatedUsersComment as unknown as Prisma.InputJsonValue,
@@ -58,7 +58,7 @@ export const updateComment = async(teachingId: string, idToken: string, createdA
 
     const teaching = await db.teachings.findUnique({
         where: {
-            id: teachingId,
+            transactionGroupId: teachingId,
         }
     })
     if (!teaching) throw new Error("Teaching not found")
@@ -74,7 +74,7 @@ export const updateComment = async(teachingId: string, idToken: string, createdA
     })
     await db.teachings.update({
         where: {
-            id: teachingId
+            transactionGroupId: teachingId
         },
         data: {
             usersComments: updated as unknown as Prisma.InputJsonValue
@@ -85,7 +85,7 @@ export const updateComment = async(teachingId: string, idToken: string, createdA
 export const getComments = async (teachingId: string) => {
     const teaching = await db.teachings.findUnique({
         where: {
-            id: teachingId,
+            transactionGroupId: teachingId,
         }
     })
 
@@ -98,7 +98,7 @@ export const deleteComment = async(teachingId: string, idToken: string, createdA
 
     const teaching = await db.teachings.findUnique({
         where: {
-            id: teachingId
+            transactionGroupId: teachingId
         }
     })
     if (!teaching) throw new Error("Teaching not found")
@@ -111,7 +111,7 @@ export const deleteComment = async(teachingId: string, idToken: string, createdA
 
     await db.teachings.update({
         where: {
-            id: teachingId
+            transactionGroupId: teachingId
         },
         data: {
             usersComments: updatedComments as unknown as Prisma.InputJsonValue

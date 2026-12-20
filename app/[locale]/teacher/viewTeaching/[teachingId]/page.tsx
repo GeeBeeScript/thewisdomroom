@@ -60,7 +60,7 @@ const ViewTeachingPage = ({ params }: viewTeachingPageProps) => {
         {teachingItems && (
           <div className="flex gap-2">
             <Button asChild variant="outline" size="sm">
-              <Link href={paths.main.viewTeaching(teachingItems.id)}>
+              <Link href={paths.main.viewTeaching(teachingItems.transactionGroupId ?? teachingItems.id)}>
                 <ExternalLink />
                 <span>Public page</span>
               </Link>

@@ -1,0 +1,60 @@
+import { z } from "zod/v4";
+import db from "@/lib/db";
+import { requireTeacher } from "@/lib/teacher-session";
+import { translateTeaching } from "@/ai/openai-translate";
+import { tableFor } from "@/ai/translation-tables";
+import { createSlug, languages } from "@/actions/action-helpers";
+
+export const maxDuration = 300;
+
+const Body = z.object({ teachingId: z.string().min(1), lang: z.string().min(2) });
+
+export async function POST(req: Request) {
+  try {
+    await requireTeacher();
+  } catch {
+    return Response.json({ error: "Not authorised" }, { status: 401 });
+  }
+
+  const parsed = Body.safeParse(await req.json().catch(() => null));
+  if (!parsed.success) return Response.json({ error: "Bad request" }, { status: 400 });
+
+  const lang = languages.find((l) => l.code === parsed.data.lang);
+  const table = lang ? tableFor(lang.code) : undefined;
+  if (!lang || !table) return Response.json({ error: "Unsupported language" }, { status: 400 });
+
+  const teaching = await db.teachings.findUnique({ where: { id: parsed.data.teachingId } });
+  const groupId = teaching?.transactionGroupId;
+  if (!teaching || !groupId) return Response.json({ error: "Not found" }, { status: 404 });
+
+  const existing = await table.findUnique({ where: { transactionGroupId: groupId }, select: { id: true } });
+  if (existing) return Response.json({ ok: true, skipped: true });
+
+  try {
+    const translated = await translateTeaching(
+      { title: teaching.title, description: teaching.description, content: teaching.mainContent },
+      lang,
+      teaching.id,
+    );
+    const data = {
+      title: translated.title,
+      slug: createSlug(translated.title),
+      englishSlug: teaching.slug,
+      description: translated.description,
+      mainContent: translated.content,
+      comment: "",
+      image: teaching.image,
+      bannerColour: teaching.bannerColour,
+      priority: teaching.priority,
+      priorityRank: teaching.priorityRank,
+      teacherId: teaching.teacherId,
+      teacherName: teaching.teacherName,
+      transactionGroupId: groupId,
+    };
+    await table.upsert({ where: { transactionGroupId: groupId }, create: data, update: data });
+    return Response.json({ ok: true });
+  } catch (error) {
+    console.error("translate failed", lang.code, error);
+    return Response.json({ error: "Translation failed" }, { status: 502 });
+  }
+}

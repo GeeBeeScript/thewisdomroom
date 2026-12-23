@@ -55,6 +55,7 @@ const TeachingCard = ({
     comment,
     isTranslated,
     transactionGroupId,
+    featuredRank,
   } = teaching;
   const [published, setPublished] = useState(isTranslated);
   const [finishing, setFinishing] = useState(false);
@@ -103,6 +104,11 @@ const TeachingCard = ({
             priorityRank={priorityRank}
             className="absolute left-4 bottom-0 translate-y-1/2 shadow-sm"
           />
+          {featuredRank && (
+            <span className="absolute right-3 top-3 rounded-full bg-white/90 px-2.5 py-0.5 text-xs font-semibold text-[#333] shadow-sm">
+              Homepage · slot {featuredRank}
+            </span>
+          )}
         </Link>
 
         <div className="flex-1 px-5 pt-6 pb-4 flex flex-col gap-2">

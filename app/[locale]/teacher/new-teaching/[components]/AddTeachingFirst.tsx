@@ -2,7 +2,6 @@
 
 import { TeacherForm } from "@/app/context/teaching-form-context";
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
 import {
   Field,
   FieldDescription,
@@ -16,7 +15,7 @@ import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { SELECTOPTIONS } from "../../new-question/page";
 import { paths } from "@/app/paths";
-import { FormCard, selectClassName } from "../../[components]/TeacherUi";
+import { FEATURED_OPTIONS, FormCard, selectClassName } from "../../[components]/TeacherUi";
 
 function randomHexColor(): string {
   const randomNumber = Math.floor(Math.random() * 0xffffff);
@@ -33,7 +32,7 @@ const AddTeachingFirst = (props: AddTeachingFirstProps) => {
   const { postInitialContent } = TeacherForm();
   const titleRef = useRef<HTMLInputElement>(null);
   const descriptionRef = useRef<HTMLInputElement>(null);
-  const [checked, setChecked] = useState<boolean>(true);
+  const [featuredValue, setFeaturedValue] = useState<string>("");
   const [priorityValue, setPriorityValue] = useState<number>(2);
   const router = useRouter();
 
@@ -52,7 +51,7 @@ const AddTeachingFirst = (props: AddTeachingFirstProps) => {
       imageUrl: undefined,
       imageColor: hexColor,
       description: descriptionRef.current?.value,
-      todaysWord: checked,
+      featuredRank: featuredValue ? +featuredValue : null,
       priority: SELECTOPTIONS.find(
         (item) => item.priorityRank === priorityValue,
       )?.priority,
@@ -127,17 +126,25 @@ const AddTeachingFirst = (props: AddTeachingFirstProps) => {
                   ))}
                 </select>
               </Field>
-              <Field orientation="horizontal" className="sm:self-end sm:h-9">
-                <Checkbox
-                  id="new-teaching-todays-word"
-                  checked={checked}
-                  onCheckedChange={(value) => setChecked(!!value)}
-                  className="bg-white"
-                />
-                <FieldLabel htmlFor="new-teaching-todays-word" className="font-normal">
-                  Set as Today&apos;s Word
-                </FieldLabel>
+              <Field>
+                <FieldLabel htmlFor="new-teaching-featured">Feature on homepage</FieldLabel>
+                <select
+                  id="new-teaching-featured"
+                  value={featuredValue}
+                  onChange={(e) => setFeaturedValue(e.target.value)}
+                  className={`${selectClassName} bg-white`}
+                >
+                  {FEATURED_OPTIONS.map(({ value, label }) => (
+                    <option key={value} value={value}>
+                      {label}
+                    </option>
+                  ))}
+                </select>
               </Field>
+              <FieldDescription className="sm:col-span-2">
+                A featured teaching appears on the homepage once it is published. Choosing a slot that is
+                already in use replaces the teaching shown there.
+              </FieldDescription>
             </div>
 
             <div className="flex flex-col-reverse sm:flex-row sm:justify-between gap-3 pt-2">

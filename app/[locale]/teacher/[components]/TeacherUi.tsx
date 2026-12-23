@@ -3,6 +3,13 @@ import { ArrowLeft } from "lucide-react";
 import { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
+export const FEATURED_OPTIONS = [
+  { value: "", label: "Not featured" },
+  { value: "1", label: "Slot 1 (main card)" },
+  { value: "2", label: "Slot 2" },
+  { value: "3", label: "Slot 3" },
+];
+
 export const selectClassName =
   "border-input h-9 w-full rounded-md border bg-transparent px-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] cursor-pointer";
 

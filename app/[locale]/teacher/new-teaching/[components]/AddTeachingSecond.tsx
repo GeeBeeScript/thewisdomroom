@@ -24,8 +24,9 @@ import { TeacherForm } from "@/app/context/teaching-form-context";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { paths } from "@/app/paths";
-import { Check, Loader2, MoveLeft, X } from "lucide-react";
+import { MoveLeft } from "lucide-react";
 import { FormCard } from "../../[components]/TeacherUi";
+import TranslationProgress from "../../[components]/TranslationProgress";
 import { publishTeaching } from "@/actions/teaching-actions";
 import { languages } from "@/actions/action-helpers";
 import { runTranslations, translationCodes, type TranslationStatus } from "@/lib/run-translations";
@@ -188,30 +189,12 @@ const AddTeachingSecond = (props: AddTeachingSecondProps) => {
           </FieldGroup>
         </form>
         {teachingId && (
-          <div className="mt-6 rounded-xl border border-gray-200 bg-white p-5" aria-live="polite">
-            <p className="font-semibold text-[#222]">
-              {busy ? "Translating…" : failedCodes.length ? "Some translations failed" : "Translations complete"}
-            </p>
-            <p className="text-sm text-[#666] mt-1">This can take a few minutes. Please keep this page open.</p>
-            <ul className="mt-4 grid grid-cols-2 sm:grid-cols-3 gap-2">
-              {languages.map(({ code, name }) => {
-                const status = statuses[code] ?? "pending"
-                return (
-                  <li key={code} className="flex items-center gap-2 rounded-lg border border-gray-100 px-3 py-2 text-sm">
-                    {status === "done" && <Check size={16} className="text-green-600 shrink-0" />}
-                    {status === "failed" && <X size={16} className="text-red-600 shrink-0" />}
-                    {status === "running" && <Loader2 size={16} className="animate-spin text-[#666] shrink-0" />}
-                    {status === "pending" && <span className="size-4 rounded-full border border-gray-300 shrink-0" />}
-                    <span className="truncate">{name}</span>
-                  </li>
-                )
-              })}
-            </ul>
-            {!busy && failedCodes.length > 0 && (
-              <Button type="button" className="mt-4" onClick={() => translateAndPublish(teachingId, failedCodes)}>
-                Retry failed languages
-              </Button>
-            )}
+          <div className="mt-6">
+            <TranslationProgress
+              statuses={statuses}
+              busy={busy}
+              onRetry={() => translateAndPublish(teachingId, failedCodes)}
+            />
           </div>
         )}
       </FormCard>

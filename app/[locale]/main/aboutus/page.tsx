@@ -3,9 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 import AboutUsContent from "../[components]/AboutUsContent";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 
-const AboutUsPage = async () => {
+const AboutUsPage = async ({ params }: { params: Promise<{ locale: string }> }) => {
+  setRequestLocale((await params).locale);
   const t = await getTranslations("AboutUsPage")
   return (
     <>

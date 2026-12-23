@@ -7,7 +7,7 @@ import { createSlug, languages } from "@/actions/action-helpers";
 
 export const maxDuration = 300;
 
-const Body = z.object({ teachingId: z.string().min(1), lang: z.string().min(2) });
+const Body = z.object({ teachingId: z.string().min(1), lang: z.string().min(2), force: z.boolean().optional() });
 
 export async function POST(req: Request) {
   try {
@@ -28,7 +28,7 @@ export async function POST(req: Request) {
   if (!teaching || !groupId) return Response.json({ error: "Not found" }, { status: 404 });
 
   const existing = await table.findUnique({ where: { transactionGroupId: groupId }, select: { id: true } });
-  if (existing) return Response.json({ ok: true, skipped: true });
+  if (existing && !parsed.data.force) return Response.json({ ok: true, skipped: true });
 
   try {
     const translated = await translateTeaching(

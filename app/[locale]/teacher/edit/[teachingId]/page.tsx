@@ -22,7 +22,6 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "sonner";
@@ -30,7 +29,9 @@ import { toast } from "sonner";
 import { useState, useRef, useEffect, use } from "react";
 
 import { Textarea } from "@/components/ui/textarea";
-import { getTeacherTeaching, updateTeaching } from "@/actions/teaching-actions";
+import { getTeacherTeaching, publishTeaching, updateTeaching } from "@/actions/teaching-actions";
+import { languages } from "@/actions/action-helpers";
+import { runTranslations, translationCodes, type TranslationStatus } from "@/lib/run-translations";
 import { useRouter } from "next/navigation";
 import { SELECTOPTIONS } from "../../new-question/page";
 import { paths } from "@/app/paths";
@@ -41,7 +42,9 @@ import {
   TeacherPageHeader,
   formatDate,
   selectClassName,
+  FEATURED_OPTIONS,
 } from "../../[components]/TeacherUi";
+import TranslationProgress from "../../[components]/TranslationProgress";
 
 interface editPageProps {
   params: Promise<{
@@ -58,7 +61,7 @@ const EditTeaching = ({ params }: editPageProps) => {
   const [imageFile, setImageFile] = useState<File | null>(null);
   const titleRef = useRef<HTMLInputElement>(null);
   const descriptionRef = useRef<HTMLInputElement>(null);
-  const [checked, setChecked] = useState<boolean>(true);
+  const [featuredValue, setFeaturedValue] = useState<string>("");
   const contentRef = useRef<HTMLTextAreaElement>(null);
   const commentRef = useRef<HTMLTextAreaElement>(null);
   const [priorityValue, setPriorityValue] = useState<number>(2);
@@ -69,6 +72,25 @@ const EditTeaching = ({ params }: editPageProps) => {
   const [loading, setLoading] = useState<boolean>(true);
   const [teachingItems, setTeachingItems] =
     useState<particularTeachingItem | null>(null);
+  const [statuses, setStatuses] = useState<Record<string, TranslationStatus>>({});
+  const [busy, setBusy] = useState(false);
+  const progressRef = useRef<HTMLDivElement>(null);
+
+  const setStatus = (code: string, status: TranslationStatus) =>
+    setStatuses((prev) => ({ ...prev, [code]: status }));
+
+  const failedCodes = Object.entries(statuses).filter(([, s]) => s === "failed").map(([c]) => c);
+
+  useEffect(() => {
+    if (!busy) return;
+    const warn = (e: BeforeUnloadEvent) => e.preventDefault();
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [busy]);
+
+  useEffect(() => {
+    if (busy) progressRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [busy]);
 
   const onSelectOptionChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     setPriorityValue(+e.target.value);
@@ -78,14 +100,51 @@ const EditTeaching = ({ params }: editPageProps) => {
     setImageFile(event.target.files?.[0] ?? null);
   };
 
-  const teachingEditHandler = async () => {
+  const retranslate = async (id: string, codes: string[]) => {
+    setBusy(true);
+    const failed = await runTranslations(id, codes, setStatus, { force: true });
+    if (failed.length) {
+      setBusy(false);
+      toast.error(`${failed.length} translation(s) failed`, {
+        description: "Those languages still show the previous version. Retry them below.",
+        position: "top-center",
+      });
+      return;
+    }
     try {
-      await saveTeaching();
+      await publishTeaching(id);
     } catch {
+      setBusy(false);
+      toast.error("Could not publish", {
+        description: "Some translations are missing. Retry below.",
+        position: "top-center",
+      });
+      return;
+    }
+    toast.success("Item has been updated", {
+      description: `Your changes are live in all ${languages.length + 1} languages`,
+      position: "top-center",
+    });
+    router.push(paths.teacher.teacherPage());
+  };
+
+  const teachingEditHandler = async () => {
+    if (busy || !teachingItems) return;
+    setBusy(true);
+    let result: Awaited<ReturnType<typeof saveTeaching>>;
+    try {
+      result = await saveTeaching();
+    } catch {
+      setBusy(false);
       toast.error("Item was not updated", {
         description: "Your teacher session may have expired. Please log in again.",
         position: "top-center",
       });
+      return;
+    }
+    if (result.retranslate) {
+      setStatuses(Object.fromEntries(translationCodes.map((c) => [c, "pending" as TranslationStatus])));
+      await retranslate(teachingItems.id, translationCodes);
       return;
     }
     toast.success("Item has been updated", {
@@ -96,7 +155,7 @@ const EditTeaching = ({ params }: editPageProps) => {
   };
 
   const saveTeaching = async () => {
-    await updateTeaching({
+    return await updateTeaching({
       id: teachingItems?.id,
       title: titleRef?.current?.value,
       description: descriptionRef?.current?.value,
@@ -107,6 +166,7 @@ const EditTeaching = ({ params }: editPageProps) => {
       priorityRank: priorityValue,
       mainContent: contentRef?.current?.value,
       comment: commentRef?.current?.value,
+      featuredRank: featuredValue ? +featuredValue : null,
     });
   };
 
@@ -126,6 +186,7 @@ const EditTeaching = ({ params }: editPageProps) => {
       }
       setTeachingItems(particularTeaching);
       setPriorityValue(particularTeaching.priorityRank ?? 2);
+      setFeaturedValue(particularTeaching.featuredRank ? String(particularTeaching.featuredRank) : "");
     };
 
     getField();
@@ -181,6 +242,15 @@ const EditTeaching = ({ params }: editPageProps) => {
               <Skeleton className="h-9 w-full" />
             </div>
           </div>
+        )}
+
+        {Object.keys(statuses).length > 0 && teachingItems && (
+          <TranslationProgress
+            ref={progressRef}
+            statuses={statuses}
+            busy={busy}
+            onRetry={() => retranslate(teachingItems.id, failedCodes)}
+          />
         )}
 
         {!error && !loading && teachingItems && (
@@ -257,15 +327,23 @@ const EditTeaching = ({ params }: editPageProps) => {
                         ))}
                       </select>
                     </Field>
-                    <Field orientation="horizontal">
-                      <Checkbox
-                        id="edit-teaching-todays-word"
-                        checked={checked}
-                        onCheckedChange={(value) => setChecked(!!value)}
-                      />
-                      <FieldLabel htmlFor="edit-teaching-todays-word" className="font-normal">
-                        Set as Today&apos;s Word
-                      </FieldLabel>
+                    <Field>
+                      <FieldLabel htmlFor="edit-teaching-featured">Feature on homepage</FieldLabel>
+                      <select
+                        id="edit-teaching-featured"
+                        value={featuredValue}
+                        onChange={(e) => setFeaturedValue(e.target.value)}
+                        className={selectClassName}
+                      >
+                        {FEATURED_OPTIONS.map(({ value, label }) => (
+                          <option key={value} value={value}>
+                            {label}
+                          </option>
+                        ))}
+                      </select>
+                      <FieldDescription>
+                        Choosing a slot that is already in use replaces the teaching shown there.
+                      </FieldDescription>
                     </Field>
                     <Field>
                       <FieldLabel htmlFor="edit-teaching-thumbnail">Thumbnail</FieldLabel>
@@ -299,8 +377,8 @@ const EditTeaching = ({ params }: editPageProps) => {
               <div className="flex flex-col gap-2">
                 <AlertDialog>
                   <AlertDialogTrigger asChild>
-                    <Button type="button" className="w-full">
-                      Submit
+                    <Button type="button" className="w-full" disabled={busy}>
+                      {busy ? "Saving…" : "Submit"}
                     </Button>
                   </AlertDialogTrigger>
                   <AlertDialogContent>
@@ -310,7 +388,9 @@ const EditTeaching = ({ params }: editPageProps) => {
                       </AlertDialogTitle>
                       <AlertDialogDescription>
                         This action cannot be undone and will permanently
-                        make modifications.
+                        make modifications. If you changed the title, description
+                        or content, all {languages.length} translations will be redone.
+                        This can take a few minutes.
                       </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
@@ -326,6 +406,7 @@ const EditTeaching = ({ params }: editPageProps) => {
                   type="button"
                   className="w-full"
                   onClick={goBackHandler}
+                  disabled={busy}
                 >
                   Go Back
                 </Button>

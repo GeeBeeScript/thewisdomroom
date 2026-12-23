@@ -14,7 +14,7 @@ interface TeacherFormType {
     imageUrl,
     imageColor,
     description,
-    todaysWord,
+    featuredRank,
     priority,
     priorityRank,
   }: firstPostContent) => void;
@@ -33,7 +33,7 @@ interface firstPostContent {
   imageUrl?: string;
   imageColor?: string;
   description?: string;
-  todaysWord?: boolean;
+  featuredRank?: number | null;
   priority?: string,
   priorityRank?: number,
 }
@@ -48,7 +48,7 @@ interface TeachingFormData {
   imageUrl: string;
   imageColor: string;
   description: string;
-  todaysWord: boolean;
+  featuredRank: number | null;
   priority: string,
   priorityRank: number,
   content: string;
@@ -66,11 +66,11 @@ export const TeacherFormContextProvider = ({
     imageUrl,
     imageColor,
     description,
-    todaysWord,
+    featuredRank,
     priority,
     priorityRank,
   }: firstPostContent) => {
-    setPostContent({ title, imageUrl, imageColor, description, todaysWord, priority, priorityRank });
+    setPostContent({ title, imageUrl, imageColor, description, featuredRank, priority, priorityRank });
   };
 
   const postSecondContent = ({ content, comment }: secondPostContent) => {
@@ -85,12 +85,11 @@ export const TeacherFormContextProvider = ({
       !postContent.title ||
       !postContent.imageColor ||
       !postContent.description ||
-      postContent.todaysWord === null ||
       !postContent.content
     ) {
       throw new Error("Missing required fields");
     }
-    return await createTeaching(postContent as TeachingFormData);
+    return await createTeaching({ ...(postContent as TeachingFormData), featuredRank: postContent.featuredRank ?? null });
   };
 
   return (

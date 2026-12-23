@@ -18,7 +18,7 @@ interface createTeachingParams {
   imageUrl: string;
   imageColor: string;
   description: string;
-  todaysWord: boolean;
+  featuredRank: number | null;
   priority: string;
   priorityRank: number;
   content: string;
@@ -34,6 +34,7 @@ interface updateTeachingParams {
   priority?: string;
   priorityRank: number;
   comment?: string;
+  featuredRank?: number | null;
 }
 
 interface addQuestionParams {
@@ -43,6 +44,12 @@ interface addQuestionParams {
   priority?: string;
   priorityRank?: number;
 }
+
+const featuredSlot = (rank: number | null | undefined) => {
+  if (rank === undefined || rank === null) return rank;
+  if (![1, 2, 3].includes(rank)) throw new Error("Invalid featured slot");
+  return rank;
+};
 
 const publishedTeachings = async () => {
   const locale = await getLocale();
@@ -168,22 +175,28 @@ export const createTeaching = async ({
   priorityRank,
   content,
   comment,
+  featuredRank,
 }: createTeachingParams) => {
   await requireTeacher();
-  const created = await db.teachings.create({
-    data: {
-      title,
-      slug: createSlug(title),
-      transactionGroupId: crypto.randomUUID(),
-      bannerColour: imageColor,
-      description,
-      priority,
-      priorityRank,
-      mainContent: content,
-      comment,
-    },
-    select: { id: true },
-  });
+  const slot = featuredSlot(featuredRank);
+  const [, created] = await db.$transaction([
+    db.teachings.updateMany({ where: { featuredRank: slot ?? -1 }, data: { featuredRank: null } }),
+    db.teachings.create({
+      data: {
+        title,
+        slug: createSlug(title),
+        transactionGroupId: crypto.randomUUID(),
+        bannerColour: imageColor,
+        description,
+        priority,
+        priorityRank,
+        mainContent: content,
+        comment,
+        featuredRank: slot,
+      },
+      select: { id: true },
+    }),
+  ]);
   return created.id;
 };
 
@@ -206,21 +219,34 @@ export const publishTeaching = async (id: string) => {
   revalidatePath("/", "layout");
 };
 
-export const getTeachingBySlug = async (slug: string, locale: string) => {
+export const getFeaturedTeachings = async (locale: string) => {
   try {
-    const english = await db.teachings.findFirst({
-      where: { slug, isTranslated: true },
-      select: { title: true, mainContent: true, transactionGroupId: true },
+    const featured = await db.teachings.findMany({
+      where: { featuredRank: { not: null }, isTranslated: true },
+      select: { featuredRank: true, transactionGroupId: true, title: true, description: true, mainContent: true },
+      orderBy: { featuredRank: "asc" },
     });
-    if (!english?.transactionGroupId || locale === "en") return english;
-    const translated = await readTableFor(locale).findUnique({
-      where: { transactionGroupId: english.transactionGroupId },
-      select: { title: true, mainContent: true, transactionGroupId: true },
+    const ids = featured.flatMap((t) => (t.transactionGroupId ? [t.transactionGroupId] : []));
+    const translated =
+      locale === "en"
+        ? []
+        : await readTableFor(locale).findMany({
+            where: { transactionGroupId: { in: ids } },
+            select: { transactionGroupId: true, title: true, description: true, mainContent: true },
+          });
+    return featured.map((english) => {
+      const local = translated.find((t) => t.transactionGroupId === english.transactionGroupId) ?? english;
+      return {
+        rank: english.featuredRank as number,
+        groupId: english.transactionGroupId as string,
+        title: local.title,
+        description: local.description,
+        mainContent: local.mainContent,
+      };
     });
-    return translated ?? english;
   } catch (error) {
     console.log(error);
-    return null;
+    return [];
   }
 };
 
@@ -293,23 +319,49 @@ export const updateTeaching = async ({
   priority,
   priorityRank,
   comment,
+  featuredRank,
 }: updateTeachingParams) => {
   await requireTeacher();
-  await db.teachings.update({
-    where: {
-      id: id,
-    },
-    data: {
-      id: id,
-      title: title,
-      description: description,
-      mainContent: mainContent,
-      priority: priority,
-      priorityRank: priorityRank,
-      comment: comment,
-    },
+  const slot = featuredSlot(featuredRank);
+  const current = await db.teachings.findUnique({
+    where: { id },
+    select: { title: true, description: true, mainContent: true, transactionGroupId: true },
   });
+  if (!current) throw new Error("Teaching not found");
+  const groupId = current.transactionGroupId;
+  const textChanged =
+    (title !== undefined && title !== current.title) ||
+    (description !== undefined && description !== current.description) ||
+    (mainContent !== undefined && mainContent !== current.mainContent);
+
+  await db.$transaction([
+    ...(slot ? [db.teachings.updateMany({ where: { featuredRank: slot, NOT: { id } }, data: { featuredRank: null } })] : []),
+    db.teachings.update({
+      where: {
+        id: id,
+      },
+      data: {
+        id: id,
+        title: title,
+        description: description,
+        mainContent: mainContent,
+        priority: priority,
+        priorityRank: priorityRank,
+        comment: comment,
+        featuredRank: slot,
+      },
+    }),
+    ...(groupId
+      ? languages.flatMap(({ code }) => {
+          const table = tableFor(code);
+          return table
+            ? [table.updateMany({ where: { transactionGroupId: groupId }, data: { priority, priorityRank } })]
+            : [];
+        })
+      : []),
+  ]);
   revalidatePath("/", "layout");
+  return { retranslate: textChanged && !!groupId };
 };
 
 export const getTeachingQty = async (quantity: number) => {

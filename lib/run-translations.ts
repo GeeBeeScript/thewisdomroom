@@ -9,13 +9,14 @@ export async function runTranslations(
   teachingId: string,
   codes: string[],
   onStatus: (code: string, status: TranslationStatus) => void,
+  { force = false }: { force?: boolean } = {},
 ) {
   const results = await mapWithLimit(codes, 4, async (code) => {
     onStatus(code, "running");
     const res = await fetch("/api/translate", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ teachingId, lang: code }),
+      body: JSON.stringify({ teachingId, lang: code, force }),
     }).catch(() => null);
     const status: TranslationStatus = res?.ok ? "done" : "failed";
     onStatus(code, status);

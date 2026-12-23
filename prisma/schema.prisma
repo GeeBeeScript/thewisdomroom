@@ -39,6 +39,7 @@ model Teachings {
   usersComments Json? @default("[]")
   transactionGroupId String? @unique
   isTranslated Boolean @default(false)
+  featuredRank Int? @unique
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }

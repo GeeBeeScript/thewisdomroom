@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/card";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
+import TeachingCover from "@/components/TeachingCover";
 
 interface ViewTeachingsItemProps {
   id: string;
@@ -17,6 +18,7 @@ interface ViewTeachingsItemProps {
   description: string;
   mainContent: string;
   bannerColour: string | null;
+  image: string | null;
 }
 
 function limitWords(text: string, maxWords: number) {
@@ -39,7 +41,7 @@ function limitWords(text: string, maxWords: number) {
   return text;
 }
 
-const ViewTeachingsItem = ({ id, title, description, mainContent, bannerColour }: ViewTeachingsItemProps) => {
+const ViewTeachingsItem = ({ id, title, description, mainContent, bannerColour, image }: ViewTeachingsItemProps) => {
   const t = useTranslations("QuestionsComp")
   return (
     <Card
@@ -51,7 +53,7 @@ const ViewTeachingsItem = ({ id, title, description, mainContent, bannerColour }
         flex flex-col justify-between items-center overflow-hidden pt-0 transition-shadow hover:shadow-md
       "
     >
-      <div style={{ backgroundColor: bannerColour ? bannerColour : "pink" }} className="w-full h-20"></div>
+      <TeachingCover image={image} bannerColour={bannerColour} alt={title} sizes="(max-width: 640px) 288px, 33vw" className="w-full h-20" />
 
       <CardHeader className="w-full">
         <CardAction />

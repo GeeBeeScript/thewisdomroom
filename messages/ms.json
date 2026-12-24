@@ -53,6 +53,10 @@
     "noTeachingsMatchSearch": "Tiada ajaran yang sepadan dengan carian anda"
   },
   "ViewTeachingPage": {
+    "previousImage": "Imej sebelumnya",
+    "nextImage": "Imej seterusnya",
+    "closeImage": "Tutup",
+    "viewImage": "Lihat imej {number} daripada {total}",
     "goHome": "Ke laman utama",
     "questionsComments": "Soalan / Komen",
     "leaveComment": "Tinggalkan komen",

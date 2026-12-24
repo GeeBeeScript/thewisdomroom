@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Search, SquareArrowOutUpRightIcon, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import TeachingCover from "@/components/TeachingCover";
 import { UserAuth } from "@/app/context/auth-context";
 import { redirect } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -22,6 +23,7 @@ interface SearchStoreItems {
   title: string;
   description: string;
   bannerColour: string | null;
+  image: string | null;
 }
 
 const SearchPage = ({ isOpen, onClose }: SearchPageProps) => {
@@ -149,7 +151,7 @@ const SearchPage = ({ isOpen, onClose }: SearchPageProps) => {
                 onClick={onClose}
               >
                 <div className="flex gap-4 items-center">
-                    <div className="w-7 h-7" style={{ backgroundColor: item.bannerColour || "green" }}></div>
+                    <TeachingCover image={item.image} bannerColour={item.bannerColour} fallback="green" sizes="28px" className="w-7 h-7 shrink-0 rounded-sm" />
                     <div className="flex flex-col space-y-1">
                         <div className="font-bold">{item.title}</div>
                         <div>{item.description}</div>

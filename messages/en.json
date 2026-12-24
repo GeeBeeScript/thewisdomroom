@@ -53,6 +53,10 @@
     "noTeachingsMatchSearch": "No Teachings match your search"
   },
   "ViewTeachingPage": {
+    "previousImage": "Previous image",
+    "nextImage": "Next image",
+    "closeImage": "Close",
+    "viewImage": "View image {number} of {total}",
     "goHome": "Go Home",
     "questionsComments": "Questions / Comments",
     "leaveComment": "Leave a comment",

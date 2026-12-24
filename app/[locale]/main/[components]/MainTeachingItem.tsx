@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/card";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
+import TeachingCover from "@/components/TeachingCover";
 
 interface MainTeachingItemProps {
   id: string;
@@ -17,6 +18,7 @@ interface MainTeachingItemProps {
   description: string;
   mainContent: string;
   bannerColour: string | null;
+  image: string | null;
 }
 
 export function limitWords(text: string, maxWords: number) {
@@ -39,7 +41,7 @@ export function limitWords(text: string, maxWords: number) {
   return text;
 }
 
-const MainTeachingItem = ({ id, title, description, mainContent, bannerColour }: MainTeachingItemProps) => {
+const MainTeachingItem = ({ id, title, description, mainContent, bannerColour, image }: MainTeachingItemProps) => {
   const t = useTranslations("QuestionsComp")
 
   return (
@@ -58,7 +60,7 @@ const MainTeachingItem = ({ id, title, description, mainContent, bannerColour }:
         className="aspect-video w-full object-cover"
       /> */}
 
-      <div style={{ backgroundColor: bannerColour ? bannerColour : "pink" }} className="w-full h-[100px]"></div>
+      <TeachingCover image={image} bannerColour={bannerColour} alt={title} sizes="(max-width: 768px) 230px, 33vw" className="w-full h-[100px]" />
 
       <CardHeader className="w-full">
         <CardAction />

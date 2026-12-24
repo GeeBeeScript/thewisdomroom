@@ -1,4 +1,6 @@
 import { createTeaching } from "@/actions/teaching-actions";
+import { discardUploadedImages } from "@/actions/image-actions";
+import { uploadImages, type ImageItem } from "@/lib/upload-images";
 import {
   useState,
   useEffect,
@@ -11,7 +13,8 @@ interface TeacherFormType {
   isPosted: boolean | null;
   postInitialContent: ({
     title,
-    imageUrl,
+    imageItems,
+    coverId,
     imageColor,
     description,
     featuredRank,
@@ -19,7 +22,7 @@ interface TeacherFormType {
     priorityRank,
   }: firstPostContent) => void;
   postSecondContent: ({ content, comment }: secondPostContent) => void;
-  submitPostContent: () => Promise<string>;
+  submitPostContent: (onImageProgress?: (done: number, total: number) => void) => Promise<string>;
 }
 
 const TeacherFormContext = createContext<TeacherFormType | null>(null);
@@ -30,7 +33,8 @@ interface TeacherFormContextProviderProps {
 
 interface firstPostContent {
   title?: string;
-  imageUrl?: string;
+  imageItems?: ImageItem[];
+  coverId?: string | null;
   imageColor?: string;
   description?: string;
   featuredRank?: number | null;
@@ -45,7 +49,8 @@ interface secondPostContent {
 
 interface TeachingFormData {
   title: string;
-  imageUrl: string;
+  imageItems: ImageItem[];
+  coverId: string | null;
   imageColor: string;
   description: string;
   featuredRank: number | null;
@@ -63,14 +68,15 @@ export const TeacherFormContextProvider = ({
 
   const postInitialContent = ({
     title,
-    imageUrl,
+    imageItems,
+    coverId,
     imageColor,
     description,
     featuredRank,
     priority,
     priorityRank,
   }: firstPostContent) => {
-    setPostContent({ title, imageUrl, imageColor, description, featuredRank, priority, priorityRank });
+    setPostContent({ title, imageItems, coverId, imageColor, description, featuredRank, priority, priorityRank });
   };
 
   const postSecondContent = ({ content, comment }: secondPostContent) => {
@@ -79,7 +85,7 @@ export const TeacherFormContextProvider = ({
     });
   };
 
-  const submitPostContent = async () => {
+  const submitPostContent = async (onImageProgress?: (done: number, total: number) => void) => {
     // console.log(postContent);
     if (
       !postContent.title ||
@@ -89,7 +95,19 @@ export const TeacherFormContextProvider = ({
     ) {
       throw new Error("Missing required fields");
     }
-    return await createTeaching({ ...(postContent as TeachingFormData), featuredRank: postContent.featuredRank ?? null });
+    const { imageItems = [], coverId = null, ...fields } = postContent as TeachingFormData;
+    const { images, coverImage, uploaded } = await uploadImages(imageItems, coverId, onImageProgress).catch(
+      async (error) => {
+        await discardUploadedImages(error?.uploaded ?? []).catch(() => {});
+        throw error;
+      },
+    );
+    try {
+      return await createTeaching({ ...fields, images, coverImage, featuredRank: fields.featuredRank ?? null });
+    } catch (error) {
+      await discardUploadedImages(uploaded).catch(() => {});
+      throw error;
+    }
   };
 
   return (

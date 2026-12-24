@@ -53,6 +53,10 @@
     "noTeachingsMatchSearch": "Aramanla eşleşen bir öğreti bulunamadı"
   },
   "ViewTeachingPage": {
+    "previousImage": "Önceki görsel",
+    "nextImage": "Sonraki görsel",
+    "closeImage": "Kapat",
+    "viewImage": "Görseli görüntüle ({number}/{total})",
     "goHome": "Ana sayfaya git",
     "questionsComments": "Sorular / Yorumlar",
     "leaveComment": "Yorum bırak",

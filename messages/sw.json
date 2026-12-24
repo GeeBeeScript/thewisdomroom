@@ -53,6 +53,10 @@
     "noTeachingsMatchSearch": "Hakuna fundisho linalolingana na utafutaji wako"
   },
   "ViewTeachingPage": {
+    "previousImage": "Picha iliyotangulia",
+    "nextImage": "Picha inayofuata",
+    "closeImage": "Funga",
+    "viewImage": "Tazama picha {number} kati ya {total}",
     "goHome": "Nenda mwanzo",
     "questionsComments": "Maswali / Maoni",
     "leaveComment": "Acha maoni",

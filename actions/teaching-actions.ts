@@ -12,10 +12,13 @@ import { geminiTranslationRequest } from "@/ai/gemini";
 import { groqTranslationRequest } from "@/ai/groq";
 import { requireTeacher } from "@/lib/teacher-session";
 import { readTableFor, tableFor } from "@/ai/translation-tables";
+import { deleteObjects, objectsAreImages } from "@/lib/r2";
+import { MAX_IMAGES, isImageKey } from "@/lib/teaching-images";
 
 interface createTeachingParams {
   title: string;
-  imageUrl: string;
+  images?: string[];
+  coverImage?: string | null;
   imageColor: string;
   description: string;
   featuredRank: number | null;
@@ -28,7 +31,8 @@ interface createTeachingParams {
 interface updateTeachingParams {
   id?: string;
   title?: string;
-  image?: string;
+  images?: string[];
+  coverImage?: string | null;
   description?: string;
   mainContent?: string;
   priority?: string;
@@ -49,6 +53,36 @@ const featuredSlot = (rank: number | null | undefined) => {
   if (rank === undefined || rank === null) return rank;
   if (![1, 2, 3].includes(rank)) throw new Error("Invalid featured slot");
   return rank;
+};
+
+const keysUsedElsewhere = async (keys: string[], exceptId?: string) => {
+  if (!keys.length) return new Set<string>();
+  const rows = await db.teachings.findMany({
+    where: { images: { hasSome: keys }, ...(exceptId ? { NOT: { id: exceptId } } : {}) },
+    select: { images: true },
+  });
+  return new Set(rows.flatMap((row) => row.images));
+};
+
+const deleteUnusedImages = async (keys: string[], exceptId?: string) => {
+  const used = await keysUsedElsewhere(keys, exceptId);
+  await deleteObjects(keys.filter((key) => !used.has(key)));
+};
+
+const checkImages = async (
+  images: string[] | undefined,
+  coverImage: string | null | undefined,
+  existing: string[] = [],
+  exceptId?: string,
+) => {
+  const list = images ?? [];
+  if (!Array.isArray(list) || list.length > MAX_IMAGES) throw new Error(`A teaching can have at most ${MAX_IMAGES} images`);
+  if (!list.every(isImageKey) || new Set(list).size !== list.length) throw new Error("Invalid images");
+  const added = list.filter((key) => !existing.includes(key));
+  if ((await keysUsedElsewhere(added, exceptId)).size) throw new Error("Invalid images");
+  if (added.length && !(await objectsAreImages(added))) throw new Error("An image did not finish uploading");
+  const cover = coverImage && list.includes(coverImage) ? coverImage : list[0] ?? null;
+  return { images: list, cover };
 };
 
 const publishedTeachings = async () => {
@@ -169,6 +203,8 @@ export const getQuestions = async (amount?: number) => {
 
 export const createTeaching = async ({
   title,
+  images,
+  coverImage,
   imageColor,
   description,
   priority,
@@ -179,6 +215,7 @@ export const createTeaching = async ({
 }: createTeachingParams) => {
   await requireTeacher();
   const slot = featuredSlot(featuredRank);
+  const pictures = await checkImages(images, coverImage);
   const [, created] = await db.$transaction([
     db.teachings.updateMany({ where: { featuredRank: slot ?? -1 }, data: { featuredRank: null } }),
     db.teachings.create({
@@ -187,6 +224,8 @@ export const createTeaching = async ({
         slug: createSlug(title),
         transactionGroupId: crypto.randomUUID(),
         bannerColour: imageColor,
+        images: pictures.images,
+        image: pictures.cover,
         description,
         priority,
         priorityRank,
@@ -281,7 +320,7 @@ export const getTeachingsTitleandDesc = async () => {
   const { table, where } = await publishedTeachings();
   return table.findMany({
     where,
-    select: { id: true, transactionGroupId: true, title: true, description: true, bannerColour: true },
+    select: { id: true, transactionGroupId: true, title: true, description: true, bannerColour: true, image: true },
     orderBy: { updatedAt: "desc" },
   });
 };
@@ -290,11 +329,12 @@ export const getTeaching = async (groupId: string) => {
   try {
     const english = await db.teachings.findUnique({
       where: { transactionGroupId: groupId },
-      select: { isTranslated: true },
+      select: { isTranslated: true, images: true },
     });
     if (!english?.isTranslated) return null;
     const table = readTableFor(await getLocale());
-    return await table.findUnique({ where: { transactionGroupId: groupId }, omit: { comment: true } });
+    const teaching = await table.findUnique({ where: { transactionGroupId: groupId }, omit: { comment: true } });
+    return teaching ? { ...teaching, images: english.images } : null;
   } catch (error) {
     console.log(error);
     return null;
@@ -313,7 +353,8 @@ export const getTeacherTeaching = async (id: string) => {
 export const updateTeaching = async ({
   id,
   title,
-  image,
+  images,
+  coverImage,
   description,
   mainContent,
   priority,
@@ -325,9 +366,11 @@ export const updateTeaching = async ({
   const slot = featuredSlot(featuredRank);
   const current = await db.teachings.findUnique({
     where: { id },
-    select: { title: true, description: true, mainContent: true, transactionGroupId: true },
+    select: { title: true, description: true, mainContent: true, transactionGroupId: true, images: true, image: true },
   });
   if (!current) throw new Error("Teaching not found");
+  const pictures =
+    images === undefined ? { images: current.images, cover: current.image } : await checkImages(images, coverImage, current.images, id);
   const groupId = current.transactionGroupId;
   const textChanged =
     (title !== undefined && title !== current.title) ||
@@ -349,17 +392,20 @@ export const updateTeaching = async ({
         priorityRank: priorityRank,
         comment: comment,
         featuredRank: slot,
+        images: pictures.images,
+        image: pictures.cover,
       },
     }),
     ...(groupId
       ? languages.flatMap(({ code }) => {
           const table = tableFor(code);
           return table
-            ? [table.updateMany({ where: { transactionGroupId: groupId }, data: { priority, priorityRank } })]
+            ? [table.updateMany({ where: { transactionGroupId: groupId }, data: { priority, priorityRank, image: pictures.cover } })]
             : [];
         })
       : []),
   ]);
+  await deleteUnusedImages(current.images.filter((key) => !pictures.images.includes(key)), id);
   revalidatePath("/", "layout");
   return { retranslate: textChanged && !!groupId };
 };
@@ -380,7 +426,7 @@ export const getTeachingQty = async (quantity: number) => {
 
 export const deleteTeaching = async (id: string) => {
   await requireTeacher();
-  const teaching = await db.teachings.findUnique({ where: { id }, select: { transactionGroupId: true } });
+  const teaching = await db.teachings.findUnique({ where: { id }, select: { transactionGroupId: true, images: true } });
   if (!teaching) throw new Error("Teaching not found");
   const groupId = teaching.transactionGroupId;
   await db.$transaction([
@@ -392,6 +438,7 @@ export const deleteTeaching = async (id: string) => {
       : []),
     db.teachings.delete({ where: { id } }),
   ]);
+  await deleteUnusedImages(teaching.images, id);
   revalidatePath(paths.teacher.teacherPage());
   revalidatePath("/", "layout");
 };

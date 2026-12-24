@@ -9,11 +9,13 @@ import CommentSection from "../../[components]/CommentSection";
 import { TeachingItemPageLoader } from "../../[components]/LoadingComp";
 import GoHomeSection from "../(components)/GoHomeSection";
 import { useTranslations } from "next-intl";
+import TeachingGallery from "@/components/TeachingGallery";
 
 interface particularTeachingItem {
   id: string;
   title: string;
   image: string | null;
+  images: string[];
   bannerColour: string | null;
   description: string;
   mainContent: string;
@@ -85,6 +87,12 @@ const ViewTeachingPage = ({ params }: viewTeachingPageProps) => {
               </div>
               <Separator className="bg-[#999]" />
             </div>
+
+            {teachingItems?.images.length ? (
+              <div className="mt-8 w-full">
+                <TeachingGallery images={teachingItems.images} cover={teachingItems.image} title={teachingItems.title} />
+              </div>
+            ) : null}
 
             <div className="mt-8 w-full flex flex-col items-start mb-5">
               <p className="leading-8 not-first:mt-6 text-[#222] whitespace-pre-wrap">

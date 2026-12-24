@@ -35,6 +35,7 @@ import { runTranslations } from "@/lib/run-translations";
 import { paths } from "@/app/paths";
 import { TeachingRecord } from "./DisplayTeachings";
 import { PriorityChip, formatDate } from "./TeacherUi";
+import TeachingCover from "@/components/TeachingCover";
 
 const TeachingCard = ({
   teaching,
@@ -49,6 +50,7 @@ const TeachingCard = ({
     title,
     description,
     bannerColour,
+    image,
     priority,
     priorityRank,
     updatedAt,
@@ -95,10 +97,15 @@ const TeachingCard = ({
       <article className="group bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden flex flex-col transition-shadow hover:shadow-md">
         <Link
           href={paths.teacher.viewTeachingPage(id)}
-          className="relative block h-16"
-          style={{ backgroundColor: bannerColour || "pink" }}
+          className={`relative block ${image ? "h-28" : "h-16"}`}
           aria-label={`View ${title}`}
         >
+          <TeachingCover
+            image={image}
+            bannerColour={bannerColour}
+            sizes="(max-width: 768px) 100vw, 400px"
+            className="absolute inset-0"
+          />
           <PriorityChip
             priority={priority}
             priorityRank={priorityRank}
@@ -201,7 +208,7 @@ const TeachingCard = ({
           <AlertDialogHeader>
             <AlertDialogTitle>Delete “{title}”?</AlertDialogTitle>
             <AlertDialogDescription>
-              It will be permanently removed from the database, along with all of its translations
+              It will be permanently removed from the database, along with all of its translations and images.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

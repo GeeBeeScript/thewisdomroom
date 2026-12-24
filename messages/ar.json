@@ -53,6 +53,10 @@
     "noTeachingsMatchSearch": "لا توجد تعاليم تطابق بحثك"
   },
   "ViewTeachingPage": {
+    "previousImage": "الصورة السابقة",
+    "nextImage": "الصورة التالية",
+    "closeImage": "إغلاق",
+    "viewImage": "عرض الصورة {number} من {total}",
     "goHome": "الصفحة الرئيسية",
     "questionsComments": "أسئلة / تعليقات",
     "leaveComment": "اترك تعليقًا",

@@ -53,6 +53,10 @@
     "noTeachingsMatchSearch": "По вашему запросу ничего не найдено"
   },
   "ViewTeachingPage": {
+    "previousImage": "Предыдущее изображение",
+    "nextImage": "Следующее изображение",
+    "closeImage": "Закрыть",
+    "viewImage": "Открыть изображение {number} из {total}",
     "goHome": "На главную",
     "questionsComments": "Вопросы / Комментарии",
     "leaveComment": "Оставить комментарий",

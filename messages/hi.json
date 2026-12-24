@@ -53,6 +53,10 @@
     "noTeachingsMatchSearch": "आपकी खोज से मेल खाती कोई शिक्षा नहीं मिली"
   },
   "ViewTeachingPage": {
+    "previousImage": "पिछली छवि",
+    "nextImage": "अगली छवि",
+    "closeImage": "बंद करें",
+    "viewImage": "{total} में से छवि {number} देखें",
     "goHome": "होम पर जाएँ",
     "questionsComments": "प्रश्न / टिप्पणियाँ",
     "leaveComment": "टिप्पणी लिखें",

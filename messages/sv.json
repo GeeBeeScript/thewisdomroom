@@ -53,6 +53,10 @@
     "noTeachingsMatchSearch": "Inga läror matchar din sökning"
   },
   "ViewTeachingPage": {
+    "previousImage": "Föregående bild",
+    "nextImage": "Nästa bild",
+    "closeImage": "Stäng",
+    "viewImage": "Visa bild {number} av {total}",
     "goHome": "Till startsidan",
     "questionsComments": "Frågor / Kommentarer",
     "leaveComment": "Lämna en kommentar",

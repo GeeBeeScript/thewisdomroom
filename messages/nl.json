@@ -53,6 +53,10 @@
     "noTeachingsMatchSearch": "Geen leringen gevonden voor je zoekopdracht"
   },
   "ViewTeachingPage": {
+    "previousImage": "Vorige afbeelding",
+    "nextImage": "Volgende afbeelding",
+    "closeImage": "Sluiten",
+    "viewImage": "Afbeelding {number} van {total} bekijken",
     "goHome": "Naar home",
     "questionsComments": "Vragen / Reacties",
     "leaveComment": "Laat een reactie achter",

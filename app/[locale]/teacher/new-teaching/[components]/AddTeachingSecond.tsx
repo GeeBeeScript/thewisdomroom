@@ -100,12 +100,20 @@ const AddTeachingSecond = (props: AddTeachingSecondProps) => {
     if (busy || teachingId) return
     setBusy(true)
     let id: string
+    const uploadToast = toast.loading("Saving teaching...", { position: "top-center" })
     try {
-      id = await submitPostContent()
-    } catch {
+      id = await submitPostContent((done, total) => {
+        if (total) toast.loading(`Uploading images (${done}/${total})...`, { id: uploadToast, position: "top-center" })
+      })
+      toast.dismiss(uploadToast)
+    } catch (error) {
+      toast.dismiss(uploadToast)
       setBusy(false)
+      const message = error instanceof Error ? error.message : ""
       toast.error("Teaching was not added", {
-        description: "Check that every field is filled in. If it still fails, log in again.",
+        description: /image|upload|storage/i.test(message)
+          ? `${message}. Check your connection and try again.`
+          : "Check that every field is filled in. If it still fails, log in again.",
         position: "top-center"
       });
       return

@@ -16,6 +16,8 @@ import { useRef, useState } from "react";
 import { SELECTOPTIONS } from "../../new-question/page";
 import { paths } from "@/app/paths";
 import { FEATURED_OPTIONS, FormCard, selectClassName } from "../../[components]/TeacherUi";
+import TeachingImagesField from "../../[components]/TeachingImagesField";
+import type { ImageItem } from "@/lib/upload-images";
 
 function randomHexColor(): string {
   const randomNumber = Math.floor(Math.random() * 0xffffff);
@@ -28,7 +30,8 @@ interface AddTeachingFirstProps {
 }
 
 const AddTeachingFirst = (props: AddTeachingFirstProps) => {
-  const [imageFile, setImageFile] = useState<File | null>(null);
+  const [imageItems, setImageItems] = useState<ImageItem[]>([]);
+  const [coverId, setCoverId] = useState<string | null>(null);
   const { postInitialContent } = TeacherForm();
   const titleRef = useRef<HTMLInputElement>(null);
   const descriptionRef = useRef<HTMLInputElement>(null);
@@ -40,15 +43,12 @@ const AddTeachingFirst = (props: AddTeachingFirstProps) => {
     setPriorityValue(+e.target.value);
   };
 
-  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    setImageFile(event.target.files?.[0] ?? null);
-  };
-
   const onProceedClickHandler = () => {
     const hexColor = randomHexColor();
     postInitialContent({
       title: titleRef.current?.value,
-      imageUrl: undefined,
+      imageItems,
+      coverId,
       imageColor: hexColor,
       description: descriptionRef.current?.value,
       featuredRank: featuredValue ? +featuredValue : null,
@@ -94,21 +94,15 @@ const AddTeachingFirst = (props: AddTeachingFirstProps) => {
                 required
               />
             </Field>
-            <Field>
-              <FieldLabel htmlFor="new-teaching-thumbnail">Thumbnail</FieldLabel>
-              <Input
-                id="new-teaching-thumbnail"
-                type="file"
-                accept="image/*"
-                onChange={handleFileChange}
-                className="cursor-pointer"
-              />
-              <FieldDescription>
-                {imageFile
-                  ? `Selected: ${imageFile.name}`
-                  : "Your image will be displayed as the banner for this teaching"}
-              </FieldDescription>
-            </Field>
+            <TeachingImagesField
+              id="new-teaching-images"
+              items={imageItems}
+              coverId={coverId}
+              onChange={(items, cover) => {
+                setImageItems(items);
+                setCoverId(cover);
+              }}
+            />
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 rounded-lg bg-gray-200/40 p-4">
               <Field>

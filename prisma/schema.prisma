@@ -28,6 +28,7 @@ model Teachings {
   title String
   slug String?
   image String?
+  images String[] @default([])
   bannerColour String?
   description String
   mainContent String @db.Text

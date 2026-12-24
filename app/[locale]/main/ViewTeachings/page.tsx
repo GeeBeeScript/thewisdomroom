@@ -91,6 +91,7 @@ const ViewTeachings = () => {
                   description={item.description}
                   mainContent={item.mainContent}
                   bannerColour={item.bannerColour}
+                  image={item.image}
                 />
               ))}
           </div>

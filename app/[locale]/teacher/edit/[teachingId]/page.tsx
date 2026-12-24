@@ -45,6 +45,11 @@ import {
   FEATURED_OPTIONS,
 } from "../../[components]/TeacherUi";
 import TranslationProgress from "../../[components]/TranslationProgress";
+import TeachingImagesField from "../../[components]/TeachingImagesField";
+import { discardUploadedImages } from "@/actions/image-actions";
+import { savedImageItems, uploadImages, type ImageItem } from "@/lib/upload-images";
+import { imageUrl } from "@/lib/teaching-images";
+import Image from "next/image";
 
 interface editPageProps {
   params: Promise<{
@@ -58,7 +63,8 @@ type particularTeachingItem = NonNullable<Awaited<ReturnType<typeof getTeacherTe
 const EditTeaching = ({ params }: editPageProps) => {
   const { teachingId } = use(params);
 
-  const [imageFile, setImageFile] = useState<File | null>(null);
+  const [imageItems, setImageItems] = useState<ImageItem[]>([]);
+  const [coverId, setCoverId] = useState<string | null>(null);
   const titleRef = useRef<HTMLInputElement>(null);
   const descriptionRef = useRef<HTMLInputElement>(null);
   const [featuredValue, setFeaturedValue] = useState<string>("");
@@ -79,6 +85,8 @@ const EditTeaching = ({ params }: editPageProps) => {
   const setStatus = (code: string, status: TranslationStatus) =>
     setStatuses((prev) => ({ ...prev, [code]: status }));
 
+  const coverItem = imageItems.find((item) => item.id === coverId) ?? imageItems[0];
+
   const failedCodes = Object.entries(statuses).filter(([, s]) => s === "failed").map(([c]) => c);
 
   useEffect(() => {
@@ -94,10 +102,6 @@ const EditTeaching = ({ params }: editPageProps) => {
 
   const onSelectOptionChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     setPriorityValue(+e.target.value);
-  };
-
-  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    setImageFile(event.target.files?.[0] ?? null);
   };
 
   const retranslate = async (id: string, codes: string[]) => {
@@ -132,12 +136,20 @@ const EditTeaching = ({ params }: editPageProps) => {
     if (busy || !teachingItems) return;
     setBusy(true);
     let result: Awaited<ReturnType<typeof saveTeaching>>;
+    const saveToast = toast.loading("Saving...", { position: "top-center" });
     try {
-      result = await saveTeaching();
-    } catch {
+      result = await saveTeaching((done, total) => {
+        if (total) toast.loading(`Uploading images (${done}/${total})...`, { id: saveToast, position: "top-center" });
+      });
+      toast.dismiss(saveToast);
+    } catch (error) {
+      toast.dismiss(saveToast);
       setBusy(false);
+      const message = error instanceof Error ? error.message : "";
       toast.error("Item was not updated", {
-        description: "Your teacher session may have expired. Please log in again.",
+        description: /image|upload|storage/i.test(message)
+          ? `${message}. Check your connection and try again.`
+          : "Your teacher session may have expired. Please log in again.",
         position: "top-center",
       });
       return;
@@ -154,12 +166,19 @@ const EditTeaching = ({ params }: editPageProps) => {
     router.push(paths.teacher.teacherPage());
   };
 
-  const saveTeaching = async () => {
-    return await updateTeaching({
+  const saveTeaching = async (onImageProgress?: (done: number, total: number) => void) => {
+    const { images, coverImage, uploaded } = await uploadImages(imageItems, coverId, onImageProgress).catch(
+      async (error) => {
+        await discardUploadedImages(error?.uploaded ?? []).catch(() => {});
+        throw error;
+      },
+    );
+    const fields = {
       id: teachingItems?.id,
       title: titleRef?.current?.value,
       description: descriptionRef?.current?.value,
-      image: teachingItems?.image ?? undefined,
+      images,
+      coverImage,
       priority: SELECTOPTIONS.find(
         (item) => item.priorityRank === priorityValue,
       )?.priority,
@@ -167,7 +186,13 @@ const EditTeaching = ({ params }: editPageProps) => {
       mainContent: contentRef?.current?.value,
       comment: commentRef?.current?.value,
       featuredRank: featuredValue ? +featuredValue : null,
-    });
+    };
+    try {
+      return await updateTeaching(fields);
+    } catch (error) {
+      await discardUploadedImages(uploaded).catch(() => {});
+      throw error;
+    }
   };
 
   const goBackHandler = () => {
@@ -186,6 +211,8 @@ const EditTeaching = ({ params }: editPageProps) => {
       }
       setTeachingItems(particularTeaching);
       setPriorityValue(particularTeaching.priorityRank ?? 2);
+      setImageItems(savedImageItems(particularTeaching.images));
+      setCoverId(particularTeaching.image);
       setFeaturedValue(particularTeaching.featuredRank ? String(particularTeaching.featuredRank) : "");
     };
 
@@ -280,6 +307,16 @@ const EditTeaching = ({ params }: editPageProps) => {
                     required
                   />
                 </Field>
+                <TeachingImagesField
+                  id="edit-teaching-images"
+                  items={imageItems}
+                  coverId={coverId}
+                  onChange={(items, cover) => {
+                    setImageItems(items);
+                    setCoverId(cover);
+                  }}
+                  disabled={busy}
+                />
                 <Field>
                   <FieldLabel htmlFor="edit-teaching-content">Content</FieldLabel>
                   <Textarea
@@ -306,10 +343,22 @@ const EditTeaching = ({ params }: editPageProps) => {
 
             <aside className="flex flex-col gap-4 lg:sticky lg:top-6">
               <section className="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
-                <div
-                  className="h-14"
-                  style={{ backgroundColor: teachingItems.bannerColour || "pink" }}
-                />
+                {coverItem ? (
+                  <div className="relative h-28 bg-gray-100">
+                    <Image
+                      src={coverItem.kind === "new" ? coverItem.preview : imageUrl(coverItem.key)}
+                      alt=""
+                      fill
+                      unoptimized
+                      className="object-cover"
+                    />
+                  </div>
+                ) : (
+                  <div
+                    className="h-14"
+                    style={{ backgroundColor: teachingItems.bannerColour || "pink" }}
+                  />
+                )}
                 <div className="p-5">
                   <FieldGroup className="gap-5">
                     <Field>
@@ -345,21 +394,6 @@ const EditTeaching = ({ params }: editPageProps) => {
                         Choosing a slot that is already in use replaces the teaching shown there.
                       </FieldDescription>
                     </Field>
-                    <Field>
-                      <FieldLabel htmlFor="edit-teaching-thumbnail">Thumbnail</FieldLabel>
-                      <Input
-                        id="edit-teaching-thumbnail"
-                        type="file"
-                        accept="image/*"
-                        onChange={handleFileChange}
-                        className="cursor-pointer"
-                      />
-                      <FieldDescription>
-                        {imageFile
-                          ? `Selected: ${imageFile.name}`
-                          : "Your image will be displayed as the banner for this teaching"}
-                      </FieldDescription>
-                    </Field>
                   </FieldGroup>
                   <dl className="mt-5 pt-4 border-t border-gray-100 grid grid-cols-2 gap-3 text-xs">
                     <div>
@@ -390,7 +424,8 @@ const EditTeaching = ({ params }: editPageProps) => {
                         This action cannot be undone and will permanently
                         make modifications. If you changed the title, description
                         or content, all {languages.length} translations will be redone.
-                        This can take a few minutes.
+                        This can take a few minutes. Images you removed or replaced
+                        are deleted.
                       </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>

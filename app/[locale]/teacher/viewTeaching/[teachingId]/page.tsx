@@ -12,6 +12,7 @@ import { paths } from "@/app/paths";
 import Link from "next/link";
 import { ArrowLeft, ExternalLink, Pencil, StickyNote } from "lucide-react";
 import { PriorityChip, formatDate } from "../../[components]/TeacherUi";
+import TeachingGallery from "@/components/TeachingGallery";
 
 type particularTeachingItem = NonNullable<Awaited<ReturnType<typeof getTeacherTeaching>>>;
 
@@ -105,6 +106,12 @@ const ViewTeachingPage = ({ params }: viewTeachingPageProps) => {
           <blockquote className="mt-5 border-l-2 border-gray-400 pl-5 italic text-[#555]">
             {teachingItems.description}
           </blockquote>
+
+          {teachingItems.images.length > 0 && (
+            <div className="mt-8">
+              <TeachingGallery images={teachingItems.images} cover={teachingItems.image} title={teachingItems.title} />
+            </div>
+          )}
 
           {teachingItems.comment?.trim() && (
             <aside className="mt-8 rounded-lg bg-gray-200/40 border border-gray-200 px-5 py-4">

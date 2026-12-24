@@ -53,6 +53,10 @@
     "noTeachingsMatchSearch": "검색 결과와 일치하는 가르침이 없습니다"
   },
   "ViewTeachingPage": {
+    "previousImage": "이전 이미지",
+    "nextImage": "다음 이미지",
+    "closeImage": "닫기",
+    "viewImage": "이미지 보기 ({number}/{total})",
     "goHome": "홈으로",
     "questionsComments": "질문 / 댓글",
     "leaveComment": "댓글 남기기",

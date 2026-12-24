@@ -9,11 +9,12 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { useTranslations } from "next-intl";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import TeachingCover from "@/components/TeachingCover";
 
 interface ViewTeachingsItemProps {
   id: string;
+  slug: string | null;
   title: string;
   description: string;
   mainContent: string;
@@ -41,7 +42,7 @@ function limitWords(text: string, maxWords: number) {
   return text;
 }
 
-const ViewTeachingsItem = ({ id, title, description, mainContent, bannerColour, image }: ViewTeachingsItemProps) => {
+const ViewTeachingsItem = ({ id, slug, title, description, mainContent, bannerColour, image }: ViewTeachingsItemProps) => {
   const t = useTranslations("QuestionsComp")
   return (
     <Card
@@ -65,7 +66,7 @@ const ViewTeachingsItem = ({ id, title, description, mainContent, bannerColour, 
 
       <CardFooter className="w-full">
         <Button asChild className="w-full">
-          <Link href={paths.main.viewTeaching(id)}>{t('openTeaching')}</Link>
+          <Link href={paths.main.viewTeaching(id, slug)}>{t('openTeaching')}</Link>
         </Button>
       </CardFooter>
     </Card>

@@ -18,8 +18,8 @@ const mainPageRoutes = {
     viewTeachings () {
         return '/main/ViewTeachings'
     },
-    viewTeaching (teachingId: string) {
-        return `/main/ViewTeachings/${teachingId}`
+    viewTeaching (teachingId: string, slug?: string | null) {
+        return `/main/ViewTeachings/${teachingId}${slug ? `/${encodeURIComponent(slug)}` : ""}`
     }
 }
 

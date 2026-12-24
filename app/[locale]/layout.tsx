@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
+import { SITE_NAME, absoluteUrl, jsonLd, localePath, siteUrl } from "@/lib/seo";
+import { SOCIAL_LINKS } from "./main/[components]/AboutUsSection";
 import { hasLocale } from "next-intl";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
@@ -12,8 +14,12 @@ import { routing } from "@/i18n/routing";
 // };
 
 
+const base = siteUrl();
+
 export const metadata: Metadata = {
-  title: "TheWisdomRoom",
+  ...(base ? { metadataBase: new URL(base) } : {}),
+  title: { default: SITE_NAME, template: `%s | ${SITE_NAME}` },
+  applicationName: SITE_NAME,
 };
 
 export function generateStaticParams() {
@@ -36,5 +42,32 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
 
   
-  return <NextIntlClientProvider>{children}</NextIntlClientProvider>;
+  const structuredData = base
+    ? [
+        {
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: SITE_NAME,
+          url: base,
+          logo: absoluteUrl("/icon.png"),
+          sameAs: SOCIAL_LINKS.map((link) => link.href),
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: SITE_NAME,
+          url: absoluteUrl(localePath(locale)),
+          inLanguage: locale,
+        },
+      ]
+    : [];
+
+  return (
+    <NextIntlClientProvider>
+      {structuredData.map((data, index) => (
+        <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(data) }} />
+      ))}
+      {children}
+    </NextIntlClientProvider>
+  );
 }

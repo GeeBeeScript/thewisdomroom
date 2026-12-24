@@ -6,6 +6,11 @@ import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
+import { homeMetadata } from "@/lib/seo-pages";
+
+export const revalidate = 3600;
+
+export const generateMetadata = homeMetadata;
 
 export default async function LocalePage({
   params,

@@ -3,7 +3,7 @@
 import { paths } from '@/app/paths'
 import { House } from 'lucide-react'
 import { useTranslations } from 'next-intl'
-import Link from 'next/link'
+import { Link } from '@/i18n/navigation'
 import React from 'react'
 
 const GoHomeSection = () => {

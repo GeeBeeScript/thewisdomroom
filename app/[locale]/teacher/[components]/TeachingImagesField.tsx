@@ -84,9 +84,27 @@ const TeachingImagesField = ({ id, items, coverId, onChange, disabled }: Teachin
     onChange(next, cover === target.id ? next[0]?.id ?? null : cover);
   };
 
+  const removeAll = () => {
+    items.forEach(release);
+    onChange([], null);
+  };
+
   return (
     <Field>
-      <FieldLabel htmlFor={id}>Images (optional)</FieldLabel>
+      <div className="flex items-center justify-between gap-3">
+        <FieldLabel htmlFor={id}>Images (optional)</FieldLabel>
+        {items.length > 1 && (
+          <button
+            type="button"
+            disabled={disabled}
+            onClick={removeAll}
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-red-700 hover:underline underline-offset-4 disabled:opacity-60"
+          >
+            <Trash2 size={14} />
+            Remove all images
+          </button>
+        )}
+      </div>
       <div className="relative">
         <input
           id={id}

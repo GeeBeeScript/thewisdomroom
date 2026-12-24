@@ -1,7 +1,6 @@
 "use client";
 import React, { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { paths } from "@/app/paths";
 import { useTranslations } from "next-intl";
@@ -25,7 +24,7 @@ const PopularCard = ({
     className={`${hideOnMobile ? "max-md:hidden " : ""}bg-gray-200/40 rounded-lg px-5 py-3 flex justify-center items-center font-manrope`}
   >
     <LocaleLink
-      href={paths.main.viewTeaching(item.groupId)}
+      href={paths.main.viewTeaching(item.groupId, item.slug)}
       className="flex flex-col justify-between items-start gap-2 w-full"
     >
       <div>
@@ -143,9 +142,9 @@ const MainTopicsSection = ({ featured }: MainTopicsSectionProps) => {
             </div>
             <div className="my-3">
               <Button asChild className="px-7">
-                <Link href={paths.main.viewTeachings()}>
+                <LocaleLink href={paths.main.viewTeachings()}>
                   {t('exploreQuestions')}
-                </Link>
+                </LocaleLink>
               </Button>
             </div>
           </div>

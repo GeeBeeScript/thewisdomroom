@@ -3,6 +3,10 @@ import NoContentText from "../[components]/NoContentText";
 import IndexNavigation from "@/components/IndexNavigation";
 import PersonalMessageSection from "../[components]/PersonalMessageSection";
 import { getTranslations } from "next-intl/server";
+import { paths } from "@/app/paths";
+import { staticPageMetadata } from "@/lib/seo-pages";
+
+export const generateMetadata = staticPageMetadata(paths.main.videos(), "VideosComp", "videos");
 
 const VideosPage = async () => {
   const t = await getTranslations("VideosComp")

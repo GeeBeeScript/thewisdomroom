@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Search, SquareArrowOutUpRightIcon, X } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -20,6 +20,7 @@ interface SearchPageProps {
 interface SearchStoreItems {
   id: string;
   transactionGroupId: string | null;
+  slug: string | null;
   title: string;
   description: string;
   bannerColour: string | null;
@@ -141,7 +142,7 @@ const SearchPage = ({ isOpen, onClose }: SearchPageProps) => {
             {searchInput && searchOutput?.map((item) => (
               <Link
                 key={item.id}
-                href={paths.main.viewTeaching(item.transactionGroupId ?? item.id)}
+                href={paths.main.viewTeaching(item.transactionGroupId ?? item.id, item.slug)}
                 className={cn(
                   "flex justify-between gap-4 items-center py-3 px-4 rounded-lg bg-white",
                   "text-gray-700 hover:bg-gray-50 hover:text-gray-900",

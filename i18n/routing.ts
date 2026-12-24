@@ -5,5 +5,7 @@ export const routing = defineRouting({
   locales: ['en', 'fr', 'es', 'ar', 'pt', 'de', 'ru', 'ms', 'sw', 'it', 'nl', 'ja', 'ko', 'zh', 'hi', 'bn', 'sv', 'tr'],
  
   // Used when no locale matches
-  defaultLocale: 'en'
+  defaultLocale: 'en',
+
+  alternateLinks: false
 });

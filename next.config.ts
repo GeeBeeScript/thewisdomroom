@@ -11,6 +11,7 @@ const imageHost = (() => {
 
 const nextConfig: NextConfig = {
   /* config options here */
+  htmlLimitedBots: /.*/,
   images: {
     dangerouslyAllowSVG: true,
     contentDispositionType: 'attachment',

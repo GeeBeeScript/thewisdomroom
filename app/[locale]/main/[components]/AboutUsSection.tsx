@@ -7,7 +7,7 @@ import { paths } from "@/app/paths";
 import { Button } from "@/components/ui/button";
 import { getTranslations } from "next-intl/server";
 
-const SOCIAL_LINKS = [
+export const SOCIAL_LINKS = [
   { label: "YouTube", href: "https://youtube.com/@thewisdomroom?si=E9f7si1zQbI1P0El", icon: "/ytsvg.svg", size: 30 },
   { label: "Facebook", href: "https://web.facebook.com/Thewisdomroomtv/videos/158231059711080?_rdc=1&_rdr#", icon: "/fbsvg.svg", size: 30 },
   { label: "Instagram", href: "https://www.instagram.com/the_wisdom_room_tv?igsh=MTM4cmU4MHByYzV5MQ==", icon: "/igsvg.svg", size: 26 },

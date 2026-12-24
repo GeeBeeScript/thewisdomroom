@@ -256,13 +256,14 @@ export const publishTeaching = async (id: string) => {
   await db.teachings.update({ where: { id }, data: { isTranslated: true } });
   revalidatePath(paths.teacher.teacherPage());
   revalidatePath("/", "layout");
+  revalidatePath("/sitemap.xml");
 };
 
 export const getFeaturedTeachings = async (locale: string) => {
   try {
     const featured = await db.teachings.findMany({
       where: { featuredRank: { not: null }, isTranslated: true },
-      select: { featuredRank: true, transactionGroupId: true, title: true, description: true, mainContent: true },
+      select: { featuredRank: true, transactionGroupId: true, slug: true, title: true, description: true, mainContent: true },
       orderBy: { featuredRank: "asc" },
     });
     const ids = featured.flatMap((t) => (t.transactionGroupId ? [t.transactionGroupId] : []));
@@ -271,13 +272,14 @@ export const getFeaturedTeachings = async (locale: string) => {
         ? []
         : await readTableFor(locale).findMany({
             where: { transactionGroupId: { in: ids } },
-            select: { transactionGroupId: true, title: true, description: true, mainContent: true },
+            select: { transactionGroupId: true, slug: true, title: true, description: true, mainContent: true },
           });
     return featured.map((english) => {
       const local = translated.find((t) => t.transactionGroupId === english.transactionGroupId) ?? english;
       return {
         rank: english.featuredRank as number,
         groupId: english.transactionGroupId as string,
+        slug: local.slug,
         title: local.title,
         description: local.description,
         mainContent: local.mainContent,
@@ -320,19 +322,19 @@ export const getTeachingsTitleandDesc = async () => {
   const { table, where } = await publishedTeachings();
   return table.findMany({
     where,
-    select: { id: true, transactionGroupId: true, title: true, description: true, bannerColour: true, image: true },
+    select: { id: true, transactionGroupId: true, slug: true, title: true, description: true, bannerColour: true, image: true },
     orderBy: { updatedAt: "desc" },
   });
 };
 
-export const getTeaching = async (groupId: string) => {
+export const getTeaching = async (groupId: string, locale?: string) => {
   try {
     const english = await db.teachings.findUnique({
       where: { transactionGroupId: groupId },
       select: { isTranslated: true, images: true },
     });
     if (!english?.isTranslated) return null;
-    const table = readTableFor(await getLocale());
+    const table = readTableFor(locale ?? (await getLocale()));
     const teaching = await table.findUnique({ where: { transactionGroupId: groupId }, omit: { comment: true } });
     return teaching ? { ...teaching, images: english.images } : null;
   } catch (error) {
@@ -407,6 +409,7 @@ export const updateTeaching = async ({
   ]);
   await deleteUnusedImages(current.images.filter((key) => !pictures.images.includes(key)), id);
   revalidatePath("/", "layout");
+  revalidatePath("/sitemap.xml");
   return { retranslate: textChanged && !!groupId };
 };
 
@@ -441,5 +444,6 @@ export const deleteTeaching = async (id: string) => {
   await deleteUnusedImages(teaching.images, id);
   revalidatePath(paths.teacher.teacherPage());
   revalidatePath("/", "layout");
+  revalidatePath("/sitemap.xml");
 };
 

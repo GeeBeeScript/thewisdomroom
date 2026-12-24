@@ -4,6 +4,10 @@ import Link from "next/link";
 import React from "react";
 import AboutUsContent from "../[components]/AboutUsContent";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { paths } from "@/app/paths";
+import { staticPageMetadata } from "@/lib/seo-pages";
+
+export const generateMetadata = staticPageMetadata(paths.main.aboutUsPage(), "FooterComp", "aboutUs");
 
 const AboutUsPage = async ({ params }: { params: Promise<{ locale: string }> }) => {
   setRequestLocale((await params).locale);

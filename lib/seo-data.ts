@@ -24,6 +24,35 @@ export const loadTeaching = cache(async (groupId: string, locale: string) => {
   return teaching ? { ...teaching, images: english.images } : null;
 });
 
+export const loadTeachingLinks = cache(async (groupId: string, locale: string) => {
+  const links = await db.teachingLink.findMany({
+    where: { OR: [{ previousId: groupId }, { nextId: groupId }] },
+    select: { previousId: true, nextId: true },
+  });
+  const otherIds = [...new Set(links.map((link) => (link.previousId === groupId ? link.nextId : link.previousId)))];
+  if (!otherIds.length) return { previous: [], next: [] };
+  const published = await db.teachings.findMany({
+    where: { transactionGroupId: { in: otherIds }, isTranslated: true },
+    select: { transactionGroupId: true, createdAt: true },
+    orderBy: { createdAt: "asc" },
+  });
+  const order = published.flatMap((row) => (row.transactionGroupId ? [row.transactionGroupId] : []));
+  const rows = await readTableFor(locale).findMany({
+    where: { transactionGroupId: { in: order } },
+    select: { transactionGroupId: true, slug: true, title: true, description: true, mainContent: true },
+  });
+  const cards = order.flatMap((id) => {
+    const row = rows.find((item) => item.transactionGroupId === id);
+    return row ? [{ groupId: id, slug: row.slug, title: row.title, description: row.description, excerpt: row.mainContent.slice(0, 300) }] : [];
+  });
+  const previousIds = new Set(links.filter((link) => link.nextId === groupId).map((link) => link.previousId));
+  const nextIds = new Set(links.filter((link) => link.previousId === groupId).map((link) => link.nextId));
+  return {
+    previous: cards.filter((card) => previousIds.has(card.groupId)),
+    next: cards.filter((card) => nextIds.has(card.groupId)),
+  };
+});
+
 export const loadTeachings = cache(async (locale: string) => {
   const ids = await publishedIds();
   return readTableFor(locale).findMany({

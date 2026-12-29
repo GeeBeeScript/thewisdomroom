@@ -116,5 +116,10 @@
     "teachings": "Läror",
     "viewPopularQuestions": "Visa populära frågor",
     "logOut": "Logga ut"
+  },
+  "TeachingLinks": {
+    "previousPart": "Föregående del",
+    "nextPart": "Nästa del",
+    "readMore": "Läs mer"
   }
 }

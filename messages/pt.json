@@ -116,5 +116,10 @@
     "teachings": "Ensinamentos",
     "viewPopularQuestions": "Ver perguntas populares",
     "logOut": "Sair"
+  },
+  "TeachingLinks": {
+    "previousPart": "Parte anterior",
+    "nextPart": "Próxima parte",
+    "readMore": "Ler mais"
   }
 }

@@ -116,5 +116,10 @@
     "teachings": "Öğretiler",
     "viewPopularQuestions": "Popüler soruları gör",
     "logOut": "Çıkış yap"
+  },
+  "TeachingLinks": {
+    "previousPart": "Önceki bölüm",
+    "nextPart": "Sonraki bölüm",
+    "readMore": "Devamını oku"
   }
 }

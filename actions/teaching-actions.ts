@@ -26,6 +26,8 @@ interface createTeachingParams {
   priorityRank: number;
   content: string;
   comment: string;
+  previous?: string[];
+  next?: string[];
 }
 
 interface updateTeachingParams {
@@ -39,6 +41,8 @@ interface updateTeachingParams {
   priorityRank: number;
   comment?: string;
   featuredRank?: number | null;
+  previous?: string[];
+  next?: string[];
 }
 
 interface addQuestionParams {
@@ -83,6 +87,47 @@ const checkImages = async (
   if (added.length && !(await objectsAreImages(added))) throw new Error("An image did not finish uploading");
   const cover = coverImage && list.includes(coverImage) ? coverImage : list[0] ?? null;
   return { images: list, cover };
+};
+
+const MAX_LINKS = 10;
+
+const linkIds = (value: unknown, self: string) => {
+  if (value === undefined) return undefined;
+  if (!Array.isArray(value) || !value.every((id) => typeof id === "string")) throw new Error("Invalid links");
+  const ids = [...new Set(value as string[])].filter((id) => id !== self);
+  if (ids.length > MAX_LINKS) throw new Error(`A teaching can have at most ${MAX_LINKS} previous and ${MAX_LINKS} next teachings`);
+  return ids;
+};
+
+const linkOperations = async (groupId: string, previousInput: unknown, nextInput: unknown) => {
+  const previous = linkIds(previousInput, groupId);
+  const next = linkIds(nextInput, groupId);
+  if (previous && next && previous.some((id) => next.includes(id))) {
+    throw new Error("A teaching cannot be both a previous and a next part");
+  }
+  const linked = [...(previous ?? []), ...(next ?? [])];
+  if (linked.length) {
+    const found = await db.teachings.count({ where: { transactionGroupId: { in: linked } } });
+    if (found !== new Set(linked).size) throw new Error("A linked teaching no longer exists");
+  }
+  return [
+    ...(previous
+      ? [
+          db.teachingLink.deleteMany({ where: { nextId: groupId, previousId: { notIn: previous } } }),
+          ...(previous.length
+            ? [db.teachingLink.createMany({ data: previous.map((id) => ({ previousId: id, nextId: groupId })), skipDuplicates: true })]
+            : []),
+        ]
+      : []),
+    ...(next
+      ? [
+          db.teachingLink.deleteMany({ where: { previousId: groupId, nextId: { notIn: next } } }),
+          ...(next.length
+            ? [db.teachingLink.createMany({ data: next.map((id) => ({ previousId: groupId, nextId: id })), skipDuplicates: true })]
+            : []),
+        ]
+      : []),
+  ];
 };
 
 const publishedTeachings = async () => {
@@ -212,17 +257,21 @@ export const createTeaching = async ({
   content,
   comment,
   featuredRank,
+  previous,
+  next,
 }: createTeachingParams) => {
   await requireTeacher();
   const slot = featuredSlot(featuredRank);
   const pictures = await checkImages(images, coverImage);
+  const groupId = crypto.randomUUID();
+  const links = await linkOperations(groupId, previous ?? [], next ?? []);
   const [, created] = await db.$transaction([
     db.teachings.updateMany({ where: { featuredRank: slot ?? -1 }, data: { featuredRank: null } }),
     db.teachings.create({
       data: {
         title,
         slug: createSlug(title),
-        transactionGroupId: crypto.randomUUID(),
+        transactionGroupId: groupId,
         bannerColour: imageColor,
         images: pictures.images,
         image: pictures.cover,
@@ -235,6 +284,7 @@ export const createTeaching = async ({
       },
       select: { id: true },
     }),
+    ...links,
   ]);
   return created.id;
 };
@@ -318,6 +368,31 @@ export const getTeacherTeachings = async () => {
   return allTeachings;
 };
 
+export const getLinkOptions = async (groupId?: string) => {
+  await requireTeacher();
+  const [teachings, links] = await Promise.all([
+    db.teachings.findMany({
+      where: { transactionGroupId: groupId ? { not: groupId } : { not: null } },
+      select: { transactionGroupId: true, title: true, isTranslated: true },
+      orderBy: { createdAt: "desc" },
+    }),
+    groupId
+      ? db.teachingLink.findMany({
+          where: { OR: [{ previousId: groupId }, { nextId: groupId }] },
+          select: { previousId: true, nextId: true },
+          orderBy: { createdAt: "asc" },
+        })
+      : Promise.resolve([]),
+  ]);
+  return {
+    teachings: teachings.flatMap((t) =>
+      t.transactionGroupId ? [{ groupId: t.transactionGroupId, title: t.title, published: t.isTranslated }] : [],
+    ),
+    previous: links.filter((link) => link.nextId === groupId).map((link) => link.previousId),
+    next: links.filter((link) => link.previousId === groupId).map((link) => link.nextId),
+  };
+};
+
 export const getTeachingsTitleandDesc = async () => {
   const { table, where } = await publishedTeachings();
   return table.findMany({
@@ -363,6 +438,8 @@ export const updateTeaching = async ({
   priorityRank,
   comment,
   featuredRank,
+  previous,
+  next,
 }: updateTeachingParams) => {
   await requireTeacher();
   const slot = featuredSlot(featuredRank);
@@ -378,6 +455,7 @@ export const updateTeaching = async ({
     (title !== undefined && title !== current.title) ||
     (description !== undefined && description !== current.description) ||
     (mainContent !== undefined && mainContent !== current.mainContent);
+  const links = groupId ? await linkOperations(groupId, previous, next) : [];
 
   await db.$transaction([
     ...(slot ? [db.teachings.updateMany({ where: { featuredRank: slot, NOT: { id } }, data: { featuredRank: null } })] : []),
@@ -406,6 +484,7 @@ export const updateTeaching = async ({
             : [];
         })
       : []),
+    ...links,
   ]);
   await deleteUnusedImages(current.images.filter((key) => !pictures.images.includes(key)), id);
   revalidatePath("/", "layout");

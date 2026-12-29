@@ -116,5 +116,10 @@
     "teachings": "Ajaran",
     "viewPopularQuestions": "Lihat soalan popular",
     "logOut": "Log keluar"
+  },
+  "TeachingLinks": {
+    "previousPart": "Bahagian sebelumnya",
+    "nextPart": "Bahagian seterusnya",
+    "readMore": "Baca lagi"
   }
 }

@@ -116,5 +116,10 @@
     "teachings": "Mafundisho",
     "viewPopularQuestions": "Tazama maswali maarufu",
     "logOut": "Toka"
+  },
+  "TeachingLinks": {
+    "previousPart": "Sehemu iliyotangulia",
+    "nextPart": "Sehemu inayofuata",
+    "readMore": "Soma zaidi"
   }
 }

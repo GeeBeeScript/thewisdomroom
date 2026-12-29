@@ -116,5 +116,10 @@
     "teachings": "가르침",
     "viewPopularQuestions": "인기 질문 보기",
     "logOut": "로그아웃"
+  },
+  "TeachingLinks": {
+    "previousPart": "이전 편",
+    "nextPart": "다음 편",
+    "readMore": "더 읽기"
   }
 }

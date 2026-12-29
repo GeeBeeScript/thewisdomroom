@@ -7,8 +7,9 @@ import IndexNavigation from "@/components/IndexNavigation";
 import CommentSection from "../../../[components]/CommentSection";
 import GoHomeSection from "../../(components)/GoHomeSection";
 import TeachingGallery from "@/components/TeachingGallery";
+import TeachingLinks from "@/components/TeachingLinks";
 import { paths } from "@/app/paths";
-import { loadTeaching } from "@/lib/seo-data";
+import { loadTeaching, loadTeachingLinks } from "@/lib/seo-data";
 import { imageUrl } from "@/lib/teaching-images";
 import { SITE_NAME, absoluteUrl, excerpt, jsonLd, localePath, ogImagePath, pageMetadata } from "@/lib/seo";
 import { readTableFor } from "@/ai/translation-tables";
@@ -75,7 +76,7 @@ const ViewTeachingPage = async ({ params }: viewTeachingPageProps) => {
     permanentRedirect(localePath(locale, canonical));
   }
 
-  const tList = await getTranslations("QuestionsComp");
+  const [tList, links] = await Promise.all([getTranslations("QuestionsComp"), loadTeachingLinks(teachingId, locale)]);
   const pageUrl = absoluteUrl(localePath(locale, canonical));
   const cover = teaching.image ? imageUrl(teaching.image) : null;
   const structuredData = pageUrl
@@ -144,9 +145,21 @@ const ViewTeachingPage = async ({ params }: viewTeachingPageProps) => {
             </div>
           ) : null}
 
+          {links.previous.length ? (
+            <div className="mt-8 w-full">
+              <TeachingLinks kind="previous" items={links.previous} />
+            </div>
+          ) : null}
+
           <div className="mt-8 w-full flex flex-col items-start mb-5">
             <p className="leading-8 not-first:mt-6 text-[#222] whitespace-pre-wrap">{teaching.mainContent}</p>
           </div>
+
+          {links.next.length ? (
+            <div className="mb-8 w-full">
+              <TeachingLinks kind="next" items={links.next} />
+            </div>
+          ) : null}
 
           <Separator className="bg-[#bebebe]" />
 

@@ -116,5 +116,10 @@
     "teachings": "教导",
     "viewPopularQuestions": "查看热门问题",
     "logOut": "退出登录"
+  },
+  "TeachingLinks": {
+    "previousPart": "上一部分",
+    "nextPart": "下一部分",
+    "readMore": "阅读更多"
   }
 }

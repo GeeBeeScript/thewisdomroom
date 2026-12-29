@@ -41,8 +41,22 @@ model Teachings {
   transactionGroupId String? @unique
   isTranslated Boolean @default(false)
   featuredRank Int? @unique
+  nextLinks TeachingLink[] @relation("LinkPrevious")
+  previousLinks TeachingLink[] @relation("LinkNext")
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+
+model TeachingLink {
+  id String @id @default(cuid())
+  previousId String
+  nextId String
+  createdAt DateTime @default(now())
+  previous Teachings @relation("LinkPrevious", fields: [previousId], references: [transactionGroupId], onDelete: Cascade)
+  next Teachings @relation("LinkNext", fields: [nextId], references: [transactionGroupId], onDelete: Cascade)
+
+  @@unique([previousId, nextId])
+  @@index([nextId])
 }
 
 model Questions {

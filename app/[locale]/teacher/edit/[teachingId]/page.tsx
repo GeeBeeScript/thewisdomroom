@@ -29,7 +29,7 @@ import { toast } from "sonner";
 import { useState, useRef, useEffect, use } from "react";
 
 import { Textarea } from "@/components/ui/textarea";
-import { getTeacherTeaching, publishTeaching, updateTeaching } from "@/actions/teaching-actions";
+import { getLinkOptions, getTeacherTeaching, publishTeaching, updateTeaching } from "@/actions/teaching-actions";
 import { languages } from "@/actions/action-helpers";
 import { runTranslations, translationCodes, type TranslationStatus } from "@/lib/run-translations";
 import { useRouter } from "next/navigation";
@@ -46,6 +46,7 @@ import {
 } from "../../[components]/TeacherUi";
 import TranslationProgress from "../../[components]/TranslationProgress";
 import TeachingImagesField from "../../[components]/TeachingImagesField";
+import TeachingLinksField, { type LinkOption } from "../../[components]/TeachingLinksField";
 import { discardUploadedImages } from "@/actions/image-actions";
 import { savedImageItems, uploadImages, type ImageItem } from "@/lib/upload-images";
 import { imageUrl } from "@/lib/teaching-images";
@@ -71,6 +72,9 @@ const EditTeaching = ({ params }: editPageProps) => {
   const contentRef = useRef<HTMLTextAreaElement>(null);
   const commentRef = useRef<HTMLTextAreaElement>(null);
   const [priorityValue, setPriorityValue] = useState<number>(2);
+  const [linkOptions, setLinkOptions] = useState<LinkOption[] | null>(null);
+  const [previousLinks, setPreviousLinks] = useState<string[]>([]);
+  const [nextLinks, setNextLinks] = useState<string[]>([]);
 
   const router = useRouter();
 
@@ -186,6 +190,7 @@ const EditTeaching = ({ params }: editPageProps) => {
       mainContent: contentRef?.current?.value,
       comment: commentRef?.current?.value,
       featuredRank: featuredValue ? +featuredValue : null,
+      ...(linkOptions ? { previous: previousLinks, next: nextLinks } : {}),
     };
     try {
       return await updateTeaching(fields);
@@ -214,6 +219,15 @@ const EditTeaching = ({ params }: editPageProps) => {
       setImageItems(savedImageItems(particularTeaching.images));
       setCoverId(particularTeaching.image);
       setFeaturedValue(particularTeaching.featuredRank ? String(particularTeaching.featuredRank) : "");
+      if (particularTeaching.transactionGroupId) {
+        getLinkOptions(particularTeaching.transactionGroupId)
+          .then(({ teachings, previous, next }) => {
+            setPreviousLinks(previous);
+            setNextLinks(next);
+            setLinkOptions(teachings);
+          })
+          .catch(() => setLinkOptions(null));
+      }
     };
 
     getField();
@@ -317,6 +331,19 @@ const EditTeaching = ({ params }: editPageProps) => {
                   }}
                   disabled={busy}
                 />
+                {teachingItems.transactionGroupId && (
+                  <TeachingLinksField
+                    id="edit-teaching-links"
+                    options={linkOptions}
+                    previous={previousLinks}
+                    next={nextLinks}
+                    onChange={(previous, next) => {
+                      setPreviousLinks(previous);
+                      setNextLinks(next);
+                    }}
+                    disabled={busy}
+                  />
+                )}
                 <Field>
                   <FieldLabel htmlFor="edit-teaching-content">Content</FieldLabel>
                   <Textarea
@@ -425,7 +452,8 @@ const EditTeaching = ({ params }: editPageProps) => {
                         make modifications. If you changed the title, description
                         or content, all {languages.length} translations will be redone.
                         This can take a few minutes. Images you removed or replaced
-                        are deleted.
+                        are deleted. Changing only the linked parts updates the links
+                        without any re-translation.
                       </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>

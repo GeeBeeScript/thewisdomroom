@@ -116,5 +116,10 @@
     "teachings": "Учения",
     "viewPopularQuestions": "Популярные вопросы",
     "logOut": "Выйти"
+  },
+  "TeachingLinks": {
+    "previousPart": "Предыдущая часть",
+    "nextPart": "Следующая часть",
+    "readMore": "Читать далее"
   }
 }

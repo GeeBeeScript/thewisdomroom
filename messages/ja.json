@@ -116,5 +116,10 @@
     "teachings": "教え",
     "viewPopularQuestions": "人気の質問を見る",
     "logOut": "ログアウト"
+  },
+  "TeachingLinks": {
+    "previousPart": "前のパート",
+    "nextPart": "次のパート",
+    "readMore": "続きを読む"
   }
 }

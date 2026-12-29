@@ -12,11 +12,13 @@ import { Input } from "@/components/ui/input";
 import { MoveRight } from "lucide-react";
 import { useRouter } from "next/navigation";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { SELECTOPTIONS } from "../../new-question/page";
 import { paths } from "@/app/paths";
 import { FEATURED_OPTIONS, FormCard, selectClassName } from "../../[components]/TeacherUi";
 import TeachingImagesField from "../../[components]/TeachingImagesField";
+import TeachingLinksField, { type LinkOption } from "../../[components]/TeachingLinksField";
+import { getLinkOptions } from "@/actions/teaching-actions";
 import type { ImageItem } from "@/lib/upload-images";
 
 function randomHexColor(): string {
@@ -37,7 +39,16 @@ const AddTeachingFirst = (props: AddTeachingFirstProps) => {
   const descriptionRef = useRef<HTMLInputElement>(null);
   const [featuredValue, setFeaturedValue] = useState<string>("");
   const [priorityValue, setPriorityValue] = useState<number>(2);
+  const [linkOptions, setLinkOptions] = useState<LinkOption[] | null>(null);
+  const [previousLinks, setPreviousLinks] = useState<string[]>([]);
+  const [nextLinks, setNextLinks] = useState<string[]>([]);
   const router = useRouter();
+
+  useEffect(() => {
+    getLinkOptions()
+      .then(({ teachings }) => setLinkOptions(teachings))
+      .catch(() => setLinkOptions([]));
+  }, []);
 
   const onSelectOptionChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     setPriorityValue(+e.target.value);
@@ -56,6 +67,8 @@ const AddTeachingFirst = (props: AddTeachingFirstProps) => {
         (item) => item.priorityRank === priorityValue,
       )?.priority,
       priorityRank: priorityValue,
+      previous: previousLinks,
+      next: nextLinks,
     });
     props.switchPage(true);
   };
@@ -101,6 +114,17 @@ const AddTeachingFirst = (props: AddTeachingFirstProps) => {
               onChange={(items, cover) => {
                 setImageItems(items);
                 setCoverId(cover);
+              }}
+            />
+
+            <TeachingLinksField
+              id="new-teaching-links"
+              options={linkOptions}
+              previous={previousLinks}
+              next={nextLinks}
+              onChange={(previous, next) => {
+                setPreviousLinks(previous);
+                setNextLinks(next);
               }}
             />
 

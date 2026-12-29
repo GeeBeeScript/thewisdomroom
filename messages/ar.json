@@ -116,5 +116,10 @@
     "teachings": "التعاليم",
     "viewPopularQuestions": "عرض الأسئلة الأكثر تداولًا",
     "logOut": "تسجيل الخروج"
+  },
+  "TeachingLinks": {
+    "previousPart": "الجزء السابق",
+    "nextPart": "الجزء التالي",
+    "readMore": "اقرأ المزيد"
   }
 }

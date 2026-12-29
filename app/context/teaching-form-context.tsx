@@ -20,6 +20,8 @@ interface TeacherFormType {
     featuredRank,
     priority,
     priorityRank,
+    previous,
+    next,
   }: firstPostContent) => void;
   postSecondContent: ({ content, comment }: secondPostContent) => void;
   submitPostContent: (onImageProgress?: (done: number, total: number) => void) => Promise<string>;
@@ -40,6 +42,8 @@ interface firstPostContent {
   featuredRank?: number | null;
   priority?: string,
   priorityRank?: number,
+  previous?: string[];
+  next?: string[];
 }
 
 interface secondPostContent {
@@ -56,6 +60,8 @@ interface TeachingFormData {
   featuredRank: number | null;
   priority: string,
   priorityRank: number,
+  previous: string[];
+  next: string[];
   content: string;
   comment: string;
 }
@@ -75,8 +81,10 @@ export const TeacherFormContextProvider = ({
     featuredRank,
     priority,
     priorityRank,
+    previous,
+    next,
   }: firstPostContent) => {
-    setPostContent({ title, imageItems, coverId, imageColor, description, featuredRank, priority, priorityRank });
+    setPostContent({ title, imageItems, coverId, imageColor, description, featuredRank, priority, priorityRank, previous, next });
   };
 
   const postSecondContent = ({ content, comment }: secondPostContent) => {

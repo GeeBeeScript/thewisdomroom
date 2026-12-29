@@ -116,5 +116,10 @@
     "teachings": "শিক্ষা",
     "viewPopularQuestions": "জনপ্রিয় প্রশ্ন দেখুন",
     "logOut": "লগ আউট"
+  },
+  "TeachingLinks": {
+    "previousPart": "আগের পর্ব",
+    "nextPart": "পরের পর্ব",
+    "readMore": "আরও পড়ুন"
   }
 }

@@ -116,5 +116,10 @@
     "teachings": "शिक्षाएँ",
     "viewPopularQuestions": "लोकप्रिय प्रश्न देखें",
     "logOut": "लॉग आउट"
+  },
+  "TeachingLinks": {
+    "previousPart": "पिछला भाग",
+    "nextPart": "अगला भाग",
+    "readMore": "और पढ़ें"
   }
 }

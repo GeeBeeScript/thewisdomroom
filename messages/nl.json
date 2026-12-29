@@ -116,5 +116,10 @@
     "teachings": "Leringen",
     "viewPopularQuestions": "Bekijk populaire vragen",
     "logOut": "Uitloggen"
+  },
+  "TeachingLinks": {
+    "previousPart": "Vorig deel",
+    "nextPart": "Volgend deel",
+    "readMore": "Lees meer"
   }
 }

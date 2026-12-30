@@ -1,6 +1,6 @@
 "use client"
 
-import { getQuestions } from "@/actions/teaching-actions";
+import { getPublicQuestions } from "@/actions/question-actions";
 import {
   Accordion,
   AccordionContent,
@@ -19,25 +19,14 @@ import { ArrowRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { paths } from "@/app/paths";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { Link as LocaleLink } from "@/i18n/navigation";
+import { Button } from "@/components/ui/button";
 
 
-type itemValues = {
- id: string;
- title: string;
- content: string;
-}[]
-
-type Questions = {
-    title: string;
-    id: string;
-    content: string;
-    priority: string | null;
-    priorityRank: number | null;
-    linkId: string | null;
-    createdAt: Date;
-    updatedAt: Date;
-}[]
+type QuestionItem = Pick<Awaited<ReturnType<typeof getPublicQuestions>>[number], "id" | "title" | "content"> & {
+  source?: Awaited<ReturnType<typeof getPublicQuestions>>[number]["source"]
+}
 
 export const INITIALQUESTIONITEMS = [
   {
@@ -62,12 +51,13 @@ export const INITIALQUESTIONITEMS = [
 ];
 
 const MainPopQuestionsItem = () => {
-  const [questionsArr, setQuestionsArr] = useState<Questions | itemValues>(INITIALQUESTIONITEMS)
+  const [questionsArr, setQuestionsArr] = useState<QuestionItem[]>(INITIALQUESTIONITEMS)
   const [contentAmt, setContentAmt] = useState<number>(3)
   const [readMoreIdArr, setReadMoreIdArr] = useState<string[]>([])
 
   const tPopular = useTranslations("PopularQuestions")
   const tQuestions = useTranslations("QuestionsPage")
+  const locale = useLocale()
 
   const toggleReadMore = (queId: string) => {
    if (readMoreIdArr.includes(queId)) {
@@ -88,12 +78,12 @@ const MainPopQuestionsItem = () => {
 
   useEffect(() => {
     const storeReqQuestions = async () => {
-      const questions = await getQuestions(10)
+      const questions = await getPublicQuestions(locale, 10)
       setQuestionsArr(questions)
     }
 
     storeReqQuestions()
-  }, [])
+  }, [locale])
   return (
     <Card className="w-full bg-gray-50/50 my-10">
       <CardHeader>
@@ -105,19 +95,26 @@ const MainPopQuestionsItem = () => {
         <Accordion type="single" collapsible className="font-manrope">
           {questionsArr.filter((item, index) => index < contentAmt).map(item => 
             <AccordionItem key={item.id} value={String(item.id)}>
-              <AccordionTrigger>{item.title}</AccordionTrigger>
+              <AccordionTrigger className="wrap-anywhere">{item.title}</AccordionTrigger>
               <AccordionContent className="text-[#666] ">
-                <div className="relative">
-                  <div className={`${!readMoreValue(item.id) ? "line-clamp-7 md:line-clamp-3" : ""}`}>{item.content}</div>
-                  {readMoreValue(item.id) ? (
-                    <div onClick={() => toggleReadMore(item.id)} className="font-bold bg-gray-50/50 shadow-2xl px-3 absolute bottom-0 right-0 cursor-pointer">
-                    {tQuestions('readLess')}
-                  </div>
-                  ) : (
-                    <div onClick={() => toggleReadMore(item.id)} className="font-bold bg-gray-50/50 shadow-2xl px-3 absolute bottom-0 right-0 cursor-pointer">
-                    {tQuestions('readMore')}
-                  </div>
-                  )}
+                <div className={`wrap-anywhere ${!readMoreValue(item.id) ? "line-clamp-7 md:line-clamp-3" : ""}`}>{item.content}</div>
+                <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-3">
+                  <button
+                    type="button"
+                    onClick={() => toggleReadMore(item.id)}
+                    aria-expanded={readMoreValue(item.id)}
+                    className="font-bold text-[#444] underline underline-offset-4 hover:text-[#222] cursor-pointer"
+                  >
+                    {readMoreValue(item.id) ? tQuestions('readLess') : tQuestions('readMore')}
+                  </button>
+                  {item.source ? (
+                    <Button asChild className="ms-auto">
+                      <LocaleLink href={paths.main.viewTeaching(item.source.groupId, item.source.slug)}>
+                        <span>{tQuestions('readSource')}</span>
+                        <ArrowRight className="rtl:rotate-180" />
+                      </LocaleLink>
+                    </Button>
+                  ) : null}
                 </div>
               </AccordionContent>
             </AccordionItem>

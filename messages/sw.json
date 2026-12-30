@@ -28,7 +28,8 @@
   "QuestionsPage": {
     "title": "Maswali",
     "readLess": "Onyesha kidogo",
-    "readMore": "Soma zaidi"
+    "readMore": "Soma zaidi",
+    "readSource": "Soma fundisho la chanzo"
   },
   "VideosComp": {
     "videos": "Video"

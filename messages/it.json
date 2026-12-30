@@ -28,7 +28,8 @@
   "QuestionsPage": {
     "title": "Domande",
     "readLess": "Mostra meno",
-    "readMore": "Leggi di più"
+    "readMore": "Leggi di più",
+    "readSource": "Leggi l'insegnamento di origine"
   },
   "VideosComp": {
     "videos": "Video"

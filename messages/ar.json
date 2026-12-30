@@ -28,7 +28,8 @@
   "QuestionsPage": {
     "title": "الأسئلة",
     "readLess": "عرض أقل",
-    "readMore": "اقرأ المزيد"
+    "readMore": "اقرأ المزيد",
+    "readSource": "اقرأ التعليم المصدر"
   },
   "VideosComp": {
     "videos": "فيديوهات"

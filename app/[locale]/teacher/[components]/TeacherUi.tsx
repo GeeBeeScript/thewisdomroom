@@ -3,6 +3,13 @@ import { ArrowLeft } from "lucide-react";
 import { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
+export const SELECTOPTIONS = [
+  { priority: "Very high", priorityRank: 1 },
+  { priority: "High", priorityRank: 2 },
+  { priority: "Moderate", priorityRank: 3 },
+  { priority: "Low", priorityRank: 4 },
+];
+
 export const FEATURED_OPTIONS = [
   { value: "", label: "Not featured" },
   { value: "1", label: "Slot 1 (main card)" },

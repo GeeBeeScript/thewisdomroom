@@ -33,6 +33,9 @@ const teacherPageRoutes = {
     newQuestionPage() {
         return '/teacher/new-question'
     },
+    editQuestionPage(questionId: string) {
+        return `/teacher/edit-question/${questionId}`
+    },
     newTeachingPage() {
         return '/teacher/new-teaching'
     },

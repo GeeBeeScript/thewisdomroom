@@ -28,7 +28,8 @@
   "QuestionsPage": {
     "title": "问题",
     "readLess": "收起",
-    "readMore": "阅读更多"
+    "readMore": "阅读更多",
+    "readSource": "阅读来源教导"
   },
   "VideosComp": {
     "videos": "视频"

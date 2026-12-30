@@ -10,11 +10,11 @@ import { Button } from "./ui/button";
 import { paths } from "@/app/paths";
 import SearchPage from "@/app/[locale]/main/[components]/SearchPage";
 import { useTranslations } from "next-intl";
-import LanguageSwitcher from "./LanguageSwitcher";
+import LanguageSwitcher, { type LocalePaths } from "./LanguageSwitcher";
 import { UserAuth } from "@/app/context/auth-context";
 import { useRouter } from "next/navigation";
 
-const IndexNavigation = () => {
+const IndexNavigation = ({ localePaths }: { localePaths?: LocalePaths }) => {
   const [menuIsOpen, setMenuIsOpen] = useState<boolean>(false);
   const [searchIsOpen, setSearchIsOpen] = useState<boolean>(false);
 
@@ -64,7 +64,7 @@ const IndexNavigation = () => {
             >
               TheWisdomRoom
             </Link>
-            <LanguageSwitcher />
+            <LanguageSwitcher localePaths={localePaths} />
           </div>
         </li>
 

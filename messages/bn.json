@@ -28,7 +28,8 @@
   "QuestionsPage": {
     "title": "প্রশ্ন",
     "readLess": "কম দেখান",
-    "readMore": "আরও পড়ুন"
+    "readMore": "আরও পড়ুন",
+    "readSource": "মূল শিক্ষাটি পড়ুন"
   },
   "VideosComp": {
     "videos": "ভিডিও"

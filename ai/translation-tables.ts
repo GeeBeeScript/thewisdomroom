@@ -20,7 +20,32 @@ export const translationTables = {
   tr: db.turkishTeachings,
 } as const;
 
+export const questionTables = {
+  fr: db.frenchQuestions,
+  ar: db.arabicQuestions,
+  es: db.spanishQuestions,
+  pt: db.portugueseQuestions,
+  de: db.germanQuestions,
+  ru: db.russianQuestions,
+  ms: db.malayQuestions,
+  sw: db.swahiliQuestions,
+  it: db.italianQuestions,
+  nl: db.dutchQuestions,
+  ja: db.japaneseQuestions,
+  ko: db.koreanQuestions,
+  zh: db.mandarinQuestions,
+  hi: db.hindiQuestions,
+  bn: db.bengaliQuestions,
+  sv: db.swedishQuestions,
+  tr: db.turkishQuestions,
+} as const;
+
 export type TranslationTable = typeof db.frenchTeachings;
+
+export type QuestionTranslationTable = typeof db.frenchQuestions;
+
+export const questionTableFor = (code: string) =>
+  questionTables[code as keyof typeof questionTables] as unknown as QuestionTranslationTable | undefined;
 
 export const tableFor = (code: string) =>
   translationTables[code as keyof typeof translationTables] as unknown as TranslationTable | undefined;

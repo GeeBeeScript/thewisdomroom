@@ -28,7 +28,8 @@
   "QuestionsPage": {
     "title": "Soalan",
     "readLess": "Tunjuk kurang",
-    "readMore": "Baca lagi"
+    "readMore": "Baca lagi",
+    "readSource": "Baca ajaran sumber"
   },
   "VideosComp": {
     "videos": "Video"

@@ -33,6 +33,15 @@ const body = z.object({
   content: z.string().min(1),
 });
 
+const question = z.object({
+  title: z.string().min(1),
+  content: z.string().min(1),
+});
+
+const questionHead = z.object({
+  title: z.string().min(1),
+});
+
 type Lang = {
   code: string;
   name: string;
@@ -95,6 +104,25 @@ export async function translateTeaching(src: Source, lang: Lang, cacheKey: strin
     const [h, parts] = await Promise.all([
         call(head, context, lang, cacheKey),
         mapWithLimit(chunks, 4, (chunk) => call(body, { ...context, content: chunk }, lang, cacheKey))
+    ])
+
+    const content = parts.map((p) => p.content.trim()).join("\n\n")
+    checkLength(src.content, content, lang.code)
+    return { ...h, content }
+}
+
+export async function translateQuestion(src: { title: string; content: string }, lang: Lang, cacheKey: string) {
+    const chunks = splitIntoChunks(src.content)
+
+    if (chunks.length === 1) {
+        const out = await call(question, src, lang, cacheKey)
+        checkLength(src.content, out.content, lang.code)
+        return out
+    }
+
+    const [h, parts] = await Promise.all([
+        call(questionHead, { title: src.title }, lang, cacheKey),
+        mapWithLimit(chunks, 4, (chunk) => call(body, { title: src.title, content: chunk }, lang, cacheKey))
     ])
 
     const content = parts.map((p) => p.content.trim()).join("\n\n")

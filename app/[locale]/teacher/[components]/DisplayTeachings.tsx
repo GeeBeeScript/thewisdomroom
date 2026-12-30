@@ -9,8 +9,7 @@ import { BookOpen, Plus, Search, X } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import TeachingCard from "./TeachingCard";
-import { selectClassName } from "./TeacherUi";
-import { SELECTOPTIONS } from "../new-question/page";
+import { SELECTOPTIONS, selectClassName } from "./TeacherUi";
 
 export type TeachingRecord = Awaited<ReturnType<typeof getTeacherTeachings>>[number];
 

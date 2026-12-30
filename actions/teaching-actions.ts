@@ -45,14 +45,6 @@ interface updateTeachingParams {
   next?: string[];
 }
 
-interface addQuestionParams {
-  title: string;
-  content: string;
-  linkId?: string;
-  priority?: string;
-  priorityRank?: number;
-}
-
 const featuredSlot = (rank: number | null | undefined) => {
   if (rank === undefined || rank === null) return rank;
   if (![1, 2, 3].includes(rank)) throw new Error("Invalid featured slot");
@@ -216,35 +208,6 @@ const responseSchema = {
     console.log(err.message)
   }
 }
-
-export const addQuestion = async (questionValues: addQuestionParams) => {
-  await requireTeacher();
-  const { title, content, linkId, priority, priorityRank } = questionValues;
-  await db.questions.create({
-    data: {
-      title: title,
-      content: content,
-      linkId: linkId,
-      priority: priority,
-      priorityRank: priorityRank,
-    },
-  });
-};
-
-export const getQuestions = async (amount?: number) => {
-  const allQuestions = await db.questions.findMany({
-    orderBy: [
-      {
-        priorityRank: "asc",
-      },
-      {
-        updatedAt: "desc",
-      },
-    ],
-    take: amount ? amount : undefined,
-  });
-  return allQuestions;
-};
 
 export const createTeaching = async ({
   title,

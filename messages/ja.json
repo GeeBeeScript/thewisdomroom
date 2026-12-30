@@ -28,7 +28,8 @@
   "QuestionsPage": {
     "title": "質問",
     "readLess": "閉じる",
-    "readMore": "続きを読む"
+    "readMore": "続きを読む",
+    "readSource": "元の教えを読む"
   },
   "VideosComp": {
     "videos": "動画"

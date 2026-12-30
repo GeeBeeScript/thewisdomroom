@@ -13,9 +13,8 @@ import { MoveRight } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 import { useEffect, useRef, useState } from "react";
-import { SELECTOPTIONS } from "../../new-question/page";
 import { paths } from "@/app/paths";
-import { FEATURED_OPTIONS, FormCard, selectClassName } from "../../[components]/TeacherUi";
+import { FEATURED_OPTIONS, FormCard, SELECTOPTIONS, selectClassName } from "../../[components]/TeacherUi";
 import TeachingImagesField from "../../[components]/TeachingImagesField";
 import TeachingLinksField, { type LinkOption } from "../../[components]/TeachingLinksField";
 import { getLinkOptions } from "@/actions/teaching-actions";

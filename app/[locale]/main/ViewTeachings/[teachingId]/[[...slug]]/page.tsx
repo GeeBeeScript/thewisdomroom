@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { notFound, permanentRedirect } from "next/navigation";
+import { cache } from "react";
+import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { Separator } from "@/components/ui/separator";
@@ -23,15 +24,7 @@ interface viewTeachingPageProps {
   }>;
 }
 
-const decode = (value: string) => {
-  try {
-    return decodeURIComponent(value);
-  } catch {
-    return value;
-  }
-};
-
-const slugsFor = async (teachingId: string) => {
+const slugsFor = cache(async (teachingId: string) => {
   const rows = await Promise.all(
     routing.locales.map(async (locale) => ({
       locale,
@@ -39,7 +32,7 @@ const slugsFor = async (teachingId: string) => {
     })),
   );
   return Object.fromEntries(rows.map(({ locale, row }) => [locale, row?.slug ?? null]));
-};
+});
 
 export async function generateMetadata({ params }: viewTeachingPageProps): Promise<Metadata> {
   const { locale, teachingId } = await params;
@@ -65,18 +58,22 @@ export async function generateMetadata({ params }: viewTeachingPageProps): Promi
 }
 
 const ViewTeachingPage = async ({ params }: viewTeachingPageProps) => {
-  const { locale, teachingId, slug } = await params;
+  const { locale, teachingId } = await params;
   setRequestLocale(locale);
 
   const teaching = await loadTeaching(teachingId, locale);
   if (!teaching) notFound();
 
   const canonical = paths.main.viewTeaching(teachingId, teaching.slug);
-  if (teaching.slug && (slug?.length !== 1 || decode(slug[0]) !== teaching.slug)) {
-    permanentRedirect(localePath(locale, canonical));
-  }
 
-  const [tList, links] = await Promise.all([getTranslations("QuestionsComp"), loadTeachingLinks(teachingId, locale)]);
+  const [tList, links, slugs] = await Promise.all([
+    getTranslations("QuestionsComp"),
+    loadTeachingLinks(teachingId, locale),
+    slugsFor(teachingId),
+  ]);
+  const localePaths = Object.fromEntries(
+    routing.locales.map((code) => [code, paths.main.viewTeaching(teachingId, slugs[code])]),
+  );
   const pageUrl = absoluteUrl(localePath(locale, canonical));
   const cover = teaching.image ? imageUrl(teaching.image) : null;
   const structuredData = pageUrl
@@ -121,7 +118,7 @@ const ViewTeachingPage = async ({ params }: viewTeachingPageProps) => {
       {structuredData.map((data, index) => (
         <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(data) }} />
       ))}
-      <IndexNavigation />
+      <IndexNavigation localePaths={localePaths} />
       <main className="min-h-screen flex flex-col items-center gap-6 sm:gap-8 font-chivo">
         <GoHomeSection />
         <article className="relative flex-1 w-full max-w-3xl mx-auto flex flex-col items-center px-5 sm:px-6 pb-4 sm:my-2">

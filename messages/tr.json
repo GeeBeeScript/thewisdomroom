@@ -28,7 +28,8 @@
   "QuestionsPage": {
     "title": "Sorular",
     "readLess": "Daha az göster",
-    "readMore": "Devamını oku"
+    "readMore": "Devamını oku",
+    "readSource": "Kaynak öğretiyi oku"
   },
   "VideosComp": {
     "videos": "Videolar"

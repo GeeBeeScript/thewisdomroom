@@ -33,7 +33,6 @@ import { getLinkOptions, getTeacherTeaching, publishTeaching, updateTeaching } f
 import { languages } from "@/actions/action-helpers";
 import { runTranslations, translationCodes, type TranslationStatus } from "@/lib/run-translations";
 import { useRouter } from "next/navigation";
-import { SELECTOPTIONS } from "../../new-question/page";
 import { paths } from "@/app/paths";
 import Link from "next/link";
 import { ExternalLink, Eye } from "lucide-react";
@@ -43,6 +42,7 @@ import {
   formatDate,
   selectClassName,
   FEATURED_OPTIONS,
+  SELECTOPTIONS,
 } from "../../[components]/TeacherUi";
 import TranslationProgress from "../../[components]/TranslationProgress";
 import TeachingImagesField from "../../[components]/TeachingImagesField";

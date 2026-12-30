@@ -15,6 +15,8 @@ import {
 
 type Locale = (typeof routing.locales)[number];
 
+export type LocalePaths = Partial<Record<string, string>>;
+
 const LANGUAGES: Record<Locale, { name: string; flag: string }> = {
   en: { name: "English", flag: "gb" },
   fr: { name: "Français", flag: "fr" },
@@ -40,7 +42,7 @@ const Flag = ({ code }: { code: string }) => (
   <span className={`fi fi-${code} shrink-0 rounded-[2px] shadow-[0_0_0_1px_rgba(0,0,0,0.08)]`} aria-hidden />
 );
 
-const LanguageSwitcher = () => {
+const LanguageSwitcher = ({ localePaths }: { localePaths?: LocalePaths }) => {
   const locale = useLocale() as Locale;
   const pathname = usePathname();
   const router = useRouter();
@@ -49,7 +51,7 @@ const LanguageSwitcher = () => {
 
   const changeLanguage = (next: Locale) => {
     if (next === locale) return;
-    startTransition(() => router.replace(pathname, { locale: next }));
+    startTransition(() => router.replace(localePaths?.[next] ?? pathname, { locale: next }));
   };
 
   return (

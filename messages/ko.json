@@ -28,7 +28,8 @@
   "QuestionsPage": {
     "title": "질문",
     "readLess": "접기",
-    "readMore": "더 읽기"
+    "readMore": "더 읽기",
+    "readSource": "원본 가르침 읽기"
   },
   "VideosComp": {
     "videos": "동영상"

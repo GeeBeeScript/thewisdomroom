@@ -28,7 +28,8 @@
   "QuestionsPage": {
     "title": "Vragen",
     "readLess": "Minder tonen",
-    "readMore": "Lees meer"
+    "readMore": "Lees meer",
+    "readSource": "Lees de bronlering"
   },
   "VideosComp": {
     "videos": "Video's"
